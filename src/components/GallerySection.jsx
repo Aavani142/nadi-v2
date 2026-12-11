@@ -4,8 +4,9 @@ import { ChevronLeft, ChevronRight, Expand, X } from 'lucide-react'
 import { photos, contact } from '../data/nadi.js'
 import { lockScroll } from '../lib/SmoothScroll.jsx'
 import { useMedia } from '../lib/intro.js'
-import { Eyebrow, Img, Lines } from './ui.jsx'
+import { Img } from './ui.jsx'
 import PaperBackdrop from './PaperBackdrop.jsx'
+import ThreadHead from './thread/ThreadHead.jsx'
 
 // Every photograph is from NADI's Annual Report 2025–2026; captions describe what it documents.
 const ITEMS = [
@@ -35,7 +36,7 @@ function Column({ items, offset, progress, onOpen }) {
     <motion.div style={{ y }} className="flex flex-col gap-3 sm:gap-4">
       {items.map(({ item, i }) => (
         <button key={i} type="button" onClick={() => onOpen(i)} aria-label={`Open photo: ${item.caption}`}
-          className="paper-edge group relative block overflow-hidden rounded-[14px] bg-white/5 text-left focus-visible:outline-mustard">
+          className="paper-edge group relative block overflow-hidden rounded-[6px] bg-surface text-left">
           <Img photo={item.photo} sizes="(min-width:1024px) 24vw, 48vw" className="!h-auto transition-transform duration-[1s] ease-out group-hover:scale-[1.06]" />
           <span className="pointer-events-none absolute inset-0 bg-gradient-to-t from-navy-deep/85 via-transparent to-transparent opacity-0 transition-opacity duration-500 group-hover:opacity-100" />
           <span className="pointer-events-none absolute inset-x-3 bottom-3 flex translate-y-3 items-end justify-between gap-3 text-[12.5px] font-semibold leading-snug text-ivory opacity-0 transition-all duration-500 group-hover:translate-y-0 group-hover:opacity-100">
@@ -84,7 +85,7 @@ function Lightbox({ index, onClose, onStep }) {
   )
 }
 
-export default function GallerySection() {
+export default function GallerySection({ n }) {
   const ref = useRef(null)
   const wide = useMedia('(min-width: 1024px)')
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
@@ -98,17 +99,14 @@ export default function GallerySection() {
   const offsets = wide ? [40, 110, 20, 90] : [20, 60]
 
   return (
-    <section id="gallery" ref={ref} aria-label="Gallery" className="relative overflow-hidden bg-navy-deep pb-28 pt-24 text-ivory sm:pt-32 lg:pb-40 lg:pt-40">
-      <PaperBackdrop tone="dark" seed={7} />
+    <section id="gallery" ref={ref} aria-label="Gallery" className="g-ivory relative overflow-hidden pb-28 pt-24 sm:pt-32 lg:pb-40 lg:pt-40">
+      <PaperBackdrop tone="light" seed={7} />
       <div className="frame">
-        <Eyebrow tone="text-mustard">Gallery</Eyebrow>
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
-          <Lines className="display text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[0.9] lg:col-span-8"
-            lines={['Moments,', <span key="a" className="accent text-mustard">in frame.</span>]} />
-          <p className="text-[15.5px] leading-relaxed text-ivory/65 lg:col-span-4 lg:pt-5">
-            Photographs from NADI's programmes, documented in the Annual Report 2025–2026. Select any photo to view it larger. More on Instagram at <a href={contact.socials[0].href} target="_blank" rel="noopener noreferrer" className="link-u text-ivory">{contact.socials[0].handle}</a>.
+        <ThreadHead n={n} label="Gallery" motif="camera" lines={['Moments,', 'in frame.']}>
+          <p className="text-[16px] leading-relaxed text-fg/75 lg:text-[17px]">
+            Photographs from NADI's programmes, documented in the Annual Report 2025–2026. Select any photo to view it larger. More on Instagram at <a href={contact.socials[0].href} target="_blank" rel="noopener noreferrer" className="link-u text-heading">{contact.socials[0].handle}</a>.
           </p>
-        </div>
+        </ThreadHead>
         <div className={`mt-16 grid gap-3 sm:gap-4 lg:mt-24 ${wide ? 'grid-cols-4' : 'grid-cols-2'}`}>
           {columns.map((c, k) => <Column key={k} items={c} offset={offsets[k]} progress={scrollYProgress} onOpen={setOpen} />)}
         </div>

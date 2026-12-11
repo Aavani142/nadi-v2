@@ -5,10 +5,10 @@ import { ctas, frameworks, contact } from '../data/nadi.js'
 import { ImageReveal, Reveal } from '../lib/Motion.jsx'
 import { useMedia } from '../lib/intro.js'
 import { Eyebrow, Img, Lines, PillLink } from './ui.jsx'
-import { Doodled, Doodle } from './Doodle.jsx'
 import PaperBackdrop from './PaperBackdrop.jsx'
+import ThreadHead from './thread/ThreadHead.jsx'
 
-export default function PartnershipSection() {
+export default function PartnershipSection({ n = '11' }) {
   const fine = useMedia('(hover: hover) and (pointer: fine)')
   const listRef = useRef(null)
   const [hover, setHover] = useState(null)
@@ -20,26 +20,20 @@ export default function PartnershipSection() {
   }
 
   return (
-    <section id="support" aria-label="Donate and support NADI" className="relative overflow-hidden bg-blue pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+    <section id="support" aria-label="Donate and support NADI" className="g-terracotta relative overflow-hidden pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
       <PaperBackdrop tone="dark" seed={13} />
       <div className="frame relative">
-        <Eyebrow tone="text-mustard-light">Donate &amp; support</Eyebrow>
+        <ThreadHead layout="poster" n={n} label="Donate & support" motif="heart" lines={['Support the', 'next wave of change.']}
+          >
+          <p className="display text-[1.6rem] leading-tight text-white" style={{ fontVariationSettings: "'wdth' 90" }}>Progress begins when people come together.</p>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-ivory/80">
+            Students, volunteers, organisations, institutions and partners — there is a place for you in meaningful community development. Reach out to our main office to explore partnership avenues, support our local programmes, or connect with a regional branch near you.
+          </p>
+        </ThreadHead>
 
-        <div className="mt-10 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <Lines className="display text-[clamp(3.4rem,10vw,10.5rem)] leading-[0.88] lg:col-span-9"
-            lines={['Support the', <span key="i" className="accent text-blue-haze">next wave of change.</span>]} />
-          <div className="lg:col-span-3 lg:self-end">
-            <p className="display text-[1.7rem] leading-tight text-white">Progress begins when people come together.</p>
-            <p className="mt-4 text-[15.5px] leading-relaxed text-ivory/80">
-              Students, volunteers, organisations, institutions and partners — there is a place for you in meaningful community development. Reach out to our main office to explore partnership avenues, support our local programmes, or connect with a regional branch near you.
-            </p>
-          </div>
-        </div>
-
-        <Reveal className="mt-12 flex flex-wrap items-center gap-3 sm:gap-4">
+        <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <span className="relative inline-block">
             <PillLink to="/donate" variant="ivory">Donate to NADI</PillLink>
-            <Doodle kind="arrow" delay={0.6} className="absolute -top-14 left-[18%] h-12 w-24 -scale-x-100 rotate-[200deg] text-[#F7DFC4] sm:-top-16 sm:h-14 sm:w-28" />
           </span>
           <PillLink href={ctas.volunteer.href} variant="ghost">{ctas.volunteer.label}</PillLink>
           <PillLink href={ctas.partner.href} variant="ghost">{ctas.partner.label}</PillLink>

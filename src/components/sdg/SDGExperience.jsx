@@ -9,6 +9,7 @@ import SDGDetails from './SDGDetails.jsx'
 import SDGProjectShowcase from './SDGProjectShowcase.jsx'
 import { Doodled } from '../Doodle.jsx'
 import PaperBackdrop from '../PaperBackdrop.jsx'
+import ThreadHead from '../thread/ThreadHead.jsx'
 
 const INTERVAL = 2.6 // seconds per goal
 const N = SDGS.length
@@ -19,7 +20,7 @@ function nextVerified(a) {
   return VERIFIED.find((i) => i > a) ?? VERIFIED[0]
 }
 
-export default function SDGExperience() {
+export default function SDGExperience({ n = '07' }) {
   const ref = useRef(null)
   const inView = useInView(ref, { amount: 0.25 })
   const reduce = useRef(prefersReducedMotion()).current
@@ -49,7 +50,7 @@ export default function SDGExperience() {
   const goal = SDGS[active]
 
   return (
-    <section id="sdgs" ref={ref} aria-label="Sustainable Development Goals" className="relative overflow-hidden bg-[#FCF8F1] pb-24 pt-24 text-[#1C2634] sm:pt-32 lg:pb-32 lg:pt-36">
+    <section id="sdgs" ref={ref} aria-label="Sustainable Development Goals" className="g-ivory relative overflow-hidden !bg-[#FCF8F1] pb-24 pt-24 text-[#1C2634] sm:pt-32 lg:pb-32 lg:pt-36">
       <PaperBackdrop tone="light" seed={3} />
       {/* the 17 official goal colours as the section's opening band */}
       <div aria-hidden="true" className="absolute inset-x-0 top-0 flex h-2">
@@ -57,16 +58,8 @@ export default function SDGExperience() {
       </div>
 
       <div className="frame relative">
-        <div className="grid gap-8 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <Eyebrow tone="text-accent">The Global Goals</Eyebrow>
-            <Lines className="display mt-6 text-[clamp(2.8rem,6.2vw,6.2rem)] leading-[0.9]"
-              lines={['Local action.', <span key="a" className="accent text-accent"><Doodled kind="underline" delay={0.9}>Global goals.</Doodled></span>]} />
-          </div>
-          <p className="text-[16px] leading-relaxed text-[#1C2634]/70 lg:col-span-4 lg:col-start-9 lg:pt-8">
-            The wheel turns through the {VERIFIED.length} goals NADI's initiatives work towards, as documented in NADI's pamphlet and Annual Report 2025–2026. All 17 United Nations goals remain open to explore: select any one.
-          </p>
-        </div>
+        <ThreadHead layout="split" n={n} label="The global goals" motif="globe" lines={['Local action.', 'Global goals.']}
+          intro={`The wheel turns through the ${VERIFIED.length} goals NADI's initiatives work towards, as documented in NADI's pamphlet and Annual Report 2025–2026. All 17 United Nations goals remain open to explore: select any one.`} />
 
         <div className="mt-12 grid grid-cols-[minmax(0,46%)_minmax(0,1fr)] items-center gap-x-4 gap-y-10 sm:gap-x-8 lg:mt-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6">
           {/* wheel left, goal right — on every screen, so the turning wheel and the changing content are seen together */}

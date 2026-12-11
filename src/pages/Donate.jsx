@@ -1,3 +1,7 @@
+import PageHero from '../components/PageHero.jsx'
+import KineticBand from '../components/motion/KineticBand.jsx'
+import PhotoRiver from '../components/motion/PhotoRiver.jsx'
+import { SeamDefs } from '../components/PaperSeam.jsx'
 import { useEffect, useRef } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
 import { contact, ctas, donation, focusAreas, frameworks, photos } from '../data/nadi.js'
@@ -17,11 +21,6 @@ export default function Donate() {
   const ref = useRef(null)
   useEffect(() => { document.title = 'Donate — NADI Foundation' }, [])
   useGsap(ref, () => {
-    gsap.timeline({ delay: 0.15 })
-      .from('.dn-word', { yPercent: 110, duration: 1.4, stagger: 0.08 })
-      .fromTo('.dn-photo', { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.6, ease: 'expo.inOut' }, 0.3)
-      .fromTo('.dn-photo img', { scale: 1.3 }, { scale: 1, duration: 2.2 }, 0.3)
-      .from('.dn-fade', { y: 20, opacity: 0, duration: 1, stagger: 0.1 }, 0.8)
     revealIn(ref.current)
   })
 
@@ -33,38 +32,25 @@ export default function Donate() {
 
   return (
     <main id="main" ref={ref}>
-      <section className="relative overflow-hidden bg-navy-deep pb-20 pt-32 text-ivory sm:pt-40 lg:pb-28">
-        <div className="frame grid gap-12 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="dn-fade eyebrow flex items-center gap-3 text-[#F2C9A0]"><span aria-hidden="true" className="h-px w-8 bg-current" />Donate</p>
-            <h1 className="display mt-6 text-[clamp(3rem,8.4vw,8.6rem)] leading-[0.86] tracking-[-0.05em]">
-              {['Support', 'the next wave', 'of change.'].map((w, i) => (
-                <span key={w} className={`block overflow-hidden pb-[0.05em] ${i === 1 ? 'accent font-normal text-[#F2C9A0]' : ''}`}><span className="dn-word block">{w}</span></span>
-              ))}
-            </h1>
-            <p className="dn-fade mt-8 max-w-xl text-[17px] leading-relaxed text-ivory/80">
-              Your support helps young people at NADI Foundation take on mental health, education and community development across Kerala. NADI Foundation is 12A &amp; 80G certified.
-            </p>
-            <div className="dn-fade mt-8 flex flex-wrap gap-3">
-              {donation.url
-                ? <PillLink href={donation.url} external variant="ivory">Donate online</PillLink>
-                : <PillLink href={giveMail} variant="ivory">Donate by email</PillLink>}
-              <PillLink href={`tel:+91${contact.phone}`} variant="ghost">Call {contact.phoneDisplay}</PillLink>
-            </div>
-            {!donation.url && (
-              <p className="dn-fade mt-6 max-w-xl text-[13px] leading-relaxed text-ivory/55">
-                Online donations are not yet available on this website. Please contact the NADI office to donate — the team will share how to give.
-              </p>
-            )}
-            {donation.upi && <p className="dn-fade mt-4 text-[15px]">UPI: <span className="font-mono">{donation.upi}</span></p>}
-          </div>
-          <div className="dn-photo aspect-[4/5] overflow-hidden rounded-[6px] lg:col-span-5">
-            <Img photo={photos.learningPlay} sizes="(min-width:1024px) 40vw, 92vw" priority />
-          </div>
+      <SeamDefs />
+      <PageHero photo={photos.learningPlay} next="#1C3557" crumbs={['Donate']} eyebrow="Donate · 12A & 80G certified"
+        title={['Support the', 'next wave of change.']}
+        intro="Your support helps young people at NADI Foundation take on mental health, education and community development across Kerala.">
+        <div className="flex flex-wrap gap-3">
+          {donation.url
+            ? <PillLink href={donation.url} external variant="ivory">Donate online</PillLink>
+            : <PillLink href={giveMail} variant="ivory">Donate by email</PillLink>}
+          <PillLink href={`tel:+91${contact.phone}`} variant="ghost">Call {contact.phoneDisplay}</PillLink>
         </div>
-      </section>
-
-      <section aria-labelledby="where-title" className="g-ivory pb-24 pt-24 sm:pt-32 lg:pb-32">
+        {!donation.url && (
+          <p className="mt-5 max-w-xl text-[13px] leading-relaxed text-[#FFF8EF]/70">
+            Online donations are not yet available on this website. Please contact the NADI office to donate — the team will share how to give.
+          </p>
+        )}
+        {donation.upi && <p className="mt-4 text-[15px]">UPI: <span className="font-mono">{donation.upi}</span></p>}
+      </PageHero>
+      <KineticBand tone="ink" words={["Mental health","Tribal education","Youth & community"]} words2={["12A & 80G certified","Every rupee, accounted for"]} label="Where your support goes" />
+      <section aria-labelledby="where-title" className="g-ivory relative pb-24 pt-24 sm:pt-32 lg:pb-32">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow flex items-center gap-3 text-accent"><span aria-hidden="true" className="h-px w-8 bg-current" />Where support goes</p>
@@ -87,7 +73,7 @@ export default function Donate() {
         </div>
       </section>
 
-      <section aria-labelledby="how-title" className="bg-navy pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
+      <section aria-labelledby="how-title" className="g-blue relative pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
         <div className="frame">
           <p className="eyebrow flex items-center gap-3 text-[#F2C9A0]"><span aria-hidden="true" className="h-px w-8 bg-current" />How to give</p>
           <h2 id="how-title" data-reveal-lines className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.92]">
@@ -110,7 +96,7 @@ export default function Donate() {
         </div>
       </section>
 
-      <section aria-labelledby="other-title" className="relative overflow-hidden bg-blue pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
+      <section aria-labelledby="other-title" className="g-blue relative overflow-hidden pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
         <div className="frame">
           <p className="eyebrow flex items-center gap-3 text-[#F7DFC4]"><span aria-hidden="true" className="h-px w-8 bg-current" />Other ways to help</p>
           <h2 id="other-title" className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.92]">Give time. <span className="accent font-normal text-[#F7DFC4]">Or a platform.</span></h2>

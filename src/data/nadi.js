@@ -80,12 +80,12 @@ export const criticalImages = [logos.onDark]
 export const nav = [
   { id: 'home', label: 'Home', section: 'top', path: '/' },
   { id: 'about', label: 'About', path: '/about', page: true },
-  { id: 'work', label: 'Our Work', section: 'work' },
-  { id: 'network', label: 'Our Network', section: 'network' },
-  { id: 'research', label: 'Research', section: 'research' },
-  { id: 'stories', label: 'Stories', section: 'stories' },
-  { id: 'gallery', label: 'Gallery', section: 'gallery' },
-  { id: 'team', label: 'Team', section: 'team' },
+  { id: 'work', label: 'Our Work', section: 'work', path: '/work', page: true },
+  { id: 'network', label: 'Our Network', section: 'network', path: '/network', page: true },
+  { id: 'research', label: 'Research', section: 'research', path: '/research', page: true },
+  { id: 'stories', label: 'Stories', section: 'stories', path: '/stories', page: true },
+  { id: 'gallery', label: 'Gallery', section: 'gallery', path: '/gallery', page: true },
+  { id: 'team', label: 'Team', section: 'team', path: '/team', page: true },
   { id: 'donate', label: 'Donate', path: '/donate', page: true, cta: true },
 ]
 export const navHref = (item) => (item.page ? item.path : `#${item.section}`)

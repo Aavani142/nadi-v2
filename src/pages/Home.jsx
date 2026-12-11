@@ -2,6 +2,8 @@ import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
 import NadiHero from '../components/NadiHero.jsx'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
+import KineticBand from '../components/motion/KineticBand.jsx'
+import PhotoRiver from '../components/motion/PhotoRiver.jsx'
 
 // the grounds of the section each seam rises into (see the g-* tokens in index.css and tailwind.config.js)
 const IVORY = 'rgb(246 239 228)', NAVY_DEEP = 'rgb(66 84 124)', NAVY = 'rgb(78 98 140)', BLUE = '#4A5E88', DONATE = '#4C6A96', PAPER = '#FCF8F1'
@@ -13,10 +15,7 @@ import SDGExperience from '../components/sdg/SDGExperience.jsx'
 import EventsSection from '../components/events/EventsSection.jsx'
 import ImpactSection from '../components/ImpactSection.jsx'
 import NetworkSection from '../components/NetworkSection.jsx'
-import ResearchSection from '../components/ResearchSection.jsx'
 import StoriesSection from '../components/StoriesSection.jsx'
-import GallerySection from '../components/GallerySection.jsx'
-import TeamSection from '../components/TeamSection.jsx'
 import SupportSection from '../components/PartnershipSection.jsx'
 import { useRevealed } from '../lib/intro.js'
 import { scrollToHash } from '../lib/SmoothScroll.jsx'
@@ -66,29 +65,30 @@ export default function Home() {
       <SeamDefs />
       <NadiHero />
       <PaperSeam to={IVORY} seed={2} />
-      <EventsSection />
-      {/* no seam into Vision: its frame is pinned, and a seam would scroll across the fixed photograph */}
+      {/* 02 · who we are — straight after the landing, on its own paper; it rises out of the landing as the next sheet of paper */}
       <VisionMissionScroll id="vision" />
-      <PaperSeam to={IVORY} seed={8} />
+      <PaperSeam to="#B2583A" seed={21} />
+      <KineticBand tone="terracotta" words={["Mental health","Tribal education","Youth action","Community care"]} words2={["Equity","Equality","Innovation","Since 2022"]} label="What NADI works on" />
+      <PaperSeam to={IVORY} seed={22} />
       <FocusSection />
       <InitiativesSection />
-      <PaperSeam to={IVORY} seed={3} />
+      <PaperSeam to="#F2B27E" seed={6} />
+      <ImpactSection />
+      <PaperSeam to="#0F6E67" seed={3} />
       <DirectorSection />
+      <PaperSeam to="#1C3557" seed={23} />
+      <PhotoRiver />
       <PaperSeam to={PAPER} seed={11} />
       <SDGExperience />
-      <PaperSeam to={BLUE} seed={6} />
-      <ImpactSection />
       <PaperSeam to={IVORY} seed={9} />
+      <EventsSection />
+      <PaperSeam to={BLUE} seed={4} />
       <NetworkSection />
-      <PaperSeam to={NAVY} seed={4} />
-      <ResearchSection />
-      <PaperSeam to={IVORY} seed={12} />
+      <PaperSeam to={IVORY} seed={7} />
       <StoriesSection />
-      <PaperSeam to={NAVY_DEEP} seed={7} />
-      <GallerySection />
-      <PaperSeam to={IVORY} seed={10} />
-      <TeamSection />
-      <PaperSeam to={DONATE} seed={13} />
+      <PaperSeam to="#1C3557" seed={24} />
+      <KineticBand tone="ink" words={["Volunteer","Partner","Donate","Collaborate"]} words2={["Join the current","Shape what comes next"]} label="Get involved" />
+      <PaperSeam to="#B2583A" seed={13} />
       <SupportSection />
     </main>
   )

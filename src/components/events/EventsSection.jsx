@@ -10,6 +10,7 @@ import EventCard from './EventCard.jsx'
 import EventDetails from './EventDetails.jsx'
 import { Doodled } from '../Doodle.jsx'
 import PaperBackdrop from '../PaperBackdrop.jsx'
+import ThreadHead from '../thread/ThreadHead.jsx'
 
 /** Loads events through the data layer. Replace `getEvents` with a Supabase query later — same shape. */
 function useEvents() {
@@ -55,7 +56,7 @@ function Rail({ events, onOpen }) {
   )
 }
 
-export default function EventsSection() {
+export default function EventsSection({ n = '08' }) {
   const { upcoming, recent, loading } = useEvents()
   const [tab, setTab] = useState(null)
   const [open, setOpen] = useState(null)
@@ -64,7 +65,7 @@ export default function EventsSection() {
   // the featured date drops in and the rail cards rise once events have loaded
   useGsap(ref, () => {
     if (loading) return
-    gsap.from('.ev-date', { y: -40, rotate: -12, opacity: 0, duration: 1.2, ease: 'back.out(1.6)', scrollTrigger: { trigger: '.ev-date', start: 'top 90%', once: true } })
+    gsap.from('.ev-date', { y: -24, opacity: 0, duration: 1.2, ease: 'expo.out', scrollTrigger: { trigger: '.ev-date', start: 'top 90%', once: true } })
   }, [loading, tab])
 
   // Default to Upcoming only when there is something upcoming; otherwise lead with recent activity.
@@ -81,19 +82,10 @@ export default function EventsSection() {
     <section id="events" ref={ref} aria-label="What's happening at NADI" className="g-ivory relative overflow-hidden pb-24 pt-24 sm:pt-32 lg:pb-36 lg:pt-40">
       <PaperBackdrop tone="light" seed={2} />
       <div className="frame relative">
-        <div className="grid gap-8 border-b border-fg/10 pb-10 lg:grid-cols-12 lg:items-end">
-          <div className="relative lg:col-span-8">
-            <p className="eyebrow flex items-center gap-3 text-accent"><span aria-hidden="true" className="h-px w-8 bg-current" />Events, ideas &amp; impact</p>
-            <Lines className="display mt-5 text-[clamp(2.8rem,6.2vw,6rem)] leading-[0.92] text-heading"
-              lines={["What's happening", <span key="a" className="accent text-accent">at <Doodled kind="circle" delay={0.9}>NADI.</Doodled></span>]} />
-          </div>
-          <div className="lg:col-span-4">
-            <p className="text-[16px] leading-relaxed text-fg/70">
-              Discover the conversations, initiatives and experiences bringing communities together.
-            </p>
-            <ViewAll className="mt-4" />
-          </div>
-        </div>
+        <ThreadHead n={n} label="Events, ideas & impact" motif="megaphone" lines={["What's happening", 'at NADI.']}
+          intro="Discover the conversations, initiatives and experiences bringing communities together." className="border-b border-fg/10 pb-10">
+          <ViewAll className="mt-4" />
+        </ThreadHead>
 
         <div role="tablist" aria-label="Event timeline" className="mt-8 flex flex-wrap gap-2">
           {tabs.map((t) => (

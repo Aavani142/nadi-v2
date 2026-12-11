@@ -46,12 +46,19 @@ export default function Navbar() {
   const { scrollY } = useScroll()
   const dark = useDarkMode()
 
+  // the landing is pinned for its whole story: stay transparent until it has been read
+  const heroEnd = () => {
+    const t = document.getElementById('top')
+    if (!home || !t) return 140
+    const box = t.parentElement?.classList.contains('pin-spacer') ? t.parentElement : t
+    return box.offsetTop + box.offsetHeight - 90
+  }
   useMotionValueEvent(scrollY, 'change', (y) => {
     const prev = scrollY.getPrevious() ?? 0
-    setSolid(y > window.innerHeight * 0.75 || !home)
-    setHidden((h) => (y > 700 && y > prev + 2 ? true : y < prev - 2 ? false : h))
+    setSolid(y > heroEnd())
+    setHidden((h) => (y > Math.max(700, heroEnd()) && y > prev + 2 ? true : y < prev - 2 ? false : h))
   })
-  useEffect(() => { setSolid(!home || window.scrollY > window.innerHeight * 0.75) }, [home])
+  useEffect(() => { setSolid(window.scrollY > heroEnd()) }, [home]) // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => { lockScroll(open) }, [open])
   useEffect(() => { setOpen(false) }, [pathname])
   useEffect(() => {
@@ -70,8 +77,8 @@ export default function Navbar() {
         initial={{ y: -100 }} animate={{ y: !revealed ? -100 : hidden && !open ? -100 : 0 }}
         transition={{ duration: 0.7, ease: EASE, delay: firstIn.current ? 0.9 : 0 }}
         onAnimationComplete={() => { if (revealed) firstIn.current = false }}>
-        <div className={`transition-[background-color,box-shadow] duration-500 ${solid && !open ? 'bg-navy-deep/[.97] shadow-[0_1px_0_rgba(255,255,255,0.06)]' : 'bg-transparent'}`}>
-          {!solid && !open && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-navy-deep/60 to-transparent" />}
+        <div className={`transition-[background-color,box-shadow] duration-500 ${solid && !open ? 'bg-[#1C3557]/[.92] shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md' : 'bg-transparent'}`}>
+          {!solid && !open && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#1C3557]/70 to-transparent" />}
           <nav aria-label="Primary" className={`frame flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-500 ${solid ? 'h-16' : 'h-20'}`}>
             {/* transparent logo: ivory wordmark over the dark hero / open menu, full colour on the light bar */}
             <a href="#top" onClick={(e) => onAnchor(e, '#top')} className="relative z-[60] grid shrink-0" aria-label="NADI Foundation — home">

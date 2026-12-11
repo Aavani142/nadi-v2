@@ -1,31 +1,24 @@
 import { research } from '../data/network.js'
 import { photos } from '../data/nadi.js'
 import { CountUp, ImageReveal, Reveal } from '../lib/Motion.jsx'
-import { Eyebrow, Img, Lines } from './ui.jsx'
+import { Img } from './ui.jsx'
 import { Doodled, Doodle } from './Doodle.jsx'
 import PaperBackdrop from './PaperBackdrop.jsx'
+import ThreadHead from './thread/ThreadHead.jsx'
 
 /** Research & field learning — how NADI's youth study community realities first-hand. */
-export default function ResearchSection() {
+export default function ResearchSection({ n }) {
   return (
-    <section id="research" aria-label="Research" className="relative overflow-hidden bg-navy pb-24 pt-24 text-ivory sm:pt-32 lg:pb-36 lg:pt-40">
+    <section id="research" aria-label="Research" className="g-blue relative overflow-hidden pb-24 pt-24 sm:pt-32 lg:pb-36 lg:pt-40">
       <PaperBackdrop tone="dark" seed={4} />
       <div className="frame relative">
-        <Eyebrow tone="text-mustard">Research</Eyebrow>
-        <div className="mt-8 grid gap-10 lg:grid-cols-12 lg:gap-8">
-          <div className="lg:col-span-7">
-            <Lines className="display text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[0.9]"
-              lines={['Learning from', <span key="a" className="accent text-mustard"><Doodled kind="squiggle" delay={0.9}>the field.</Doodled></span>]} />
-            <Reveal>
-              <p className="mt-8 max-w-2xl text-[17px] leading-relaxed text-ivory/80">{research.lede}</p>
-            </Reveal>
+        <Reveal className="mt-14 grid gap-2 border-t border-white/15 pt-8 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-8 lg:ml-[41.666%]">
+          <p className="display text-[clamp(4rem,16vw,7rem)] leading-[0.85] text-accent"><CountUp to={research.stat.v} suffix={research.stat.s} /></p>
+          <div className="pb-2">
+            <p className="eyebrow text-accent">{research.stat.context}</p>
+            <p className="mt-2 text-[15px] text-ivory/80">{research.stat.l}</p>
           </div>
-          <Reveal className="lg:col-span-4 lg:col-start-9 lg:self-end">
-            <p className="eyebrow text-mustard">{research.stat.context}</p>
-            <p className="display mt-3 text-[clamp(4rem,8vw,7rem)] leading-[0.85]"><CountUp to={research.stat.v} suffix={research.stat.s} /></p>
-            <p className="mt-2 text-[15px] text-ivory/75">{research.stat.l}</p>
-          </Reveal>
-        </div>
+        </Reveal>
 
         <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
           <div className="grid grid-cols-5 gap-3 lg:col-span-5">
@@ -38,7 +31,7 @@ export default function ResearchSection() {
           <ol className="lg:col-span-6 lg:col-start-7">
             {research.points.map((p, k) => (
               <Reveal as="li" key={p.k} delay={k * 0.08} className="grid grid-cols-[2.5rem_1fr] gap-x-4 border-t border-white/15 py-6">
-                <span className="text-[12px] font-semibold tabular-nums text-mustard">0{k + 1}</span>
+                <span className="text-[12px] font-semibold tabular-nums text-accent">0{k + 1}</span>
                 <div>
                   <p className="font-display text-[1.6rem] font-bold leading-tight tracking-[-0.03em]">{p.k}</p>
                   <p className="mt-2 text-[15px] leading-relaxed text-ivory/70">{p.v}</p>
@@ -51,7 +44,7 @@ export default function ResearchSection() {
         <div className="mt-20 border-t border-white/15 pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <p className="display text-[clamp(1.8rem,3vw,2.6rem)]">Publications</p>
-            <p className="eyebrow text-mustard">{research.publications.length ? `${research.publications.length} published` : 'Coming soon'}</p>
+            <p className="eyebrow text-accent">{research.publications.length ? `${research.publications.length} published` : 'Coming soon'}</p>
           </div>
           {research.publications.length ? (
             <ul className="mt-8 grid gap-4 md:grid-cols-2">

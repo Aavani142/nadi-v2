@@ -5,7 +5,7 @@ import { motion, animate, useInView, useMotionValue, useScroll, useSpring, useTr
 export function Reveal({ children, delay = 0, y = 28, className = '', as = 'div' }) {
   const M = motion[as]
   return (
-    <M className={className} initial={{ opacity: 0, y, rotate: -1.2 }} whileInView={{ opacity: 1, y: 0, rotate: 0 }} style={{ transformOrigin: '0% 100%' }}
+    <M className={className} initial={{ opacity: 0, y }} whileInView={{ opacity: 1, y: 0 }}
       viewport={{ once: true, margin: '-60px 0px' }} transition={{ duration: 1.1, delay, ease: [0.16, 1, 0.3, 1] }}>
       {children}
     </M>
@@ -61,18 +61,19 @@ export function Parallax({ children, offset = 60, className = '' }) {
  * down as it scrolls in: it rises with a slight tilt that settles flat, the picture easing in beneath.
  * The same gesture as the landing's paper layers rising into place.
  */
-export function ImageReveal({ children, className = '', delay = 0, from = 'bottom' }) {
-  const tilt = { bottom: -1.8, left: -2.6, right: 2.6 }[from] ?? -1.8
+export function ImageReveal({ children, className = '', delay = 0 }) {
+  // a curtain reveal: the frame wipes open from the bottom while the picture settles from a slow zoom.
+  // The in-view trigger sits on the unclipped outer box — Chrome never reports a fully clipped element as visible.
   return (
-    <motion.div className={`${/\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'} paper-lift ${className}`}
-      style={{ transformOrigin: from === 'right' ? '100% 100%' : '0% 100%' }} initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.12 }}
-      variants={{ hidden: { opacity: 0, y: 70, rotate: tilt }, show: { opacity: 1, y: 0, rotate: 0, transition: { duration: 1.5, delay, ease: [0.16, 1, 0.3, 1] } } }}>
-      <div className="paper-edge absolute inset-0 overflow-hidden" style={{ borderRadius: 'inherit' }}>
+    <motion.div data-cursor="View" className={`${/\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'} ${className}`}
+      initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
+      <motion.div className="absolute inset-0 overflow-hidden" style={{ borderRadius: 'inherit' }}
+        variants={{ hidden: { clipPath: 'inset(100% 0% 0% 0%)' }, show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.5, delay, ease: [0.76, 0, 0.24, 1] } } }}>
         <motion.div className="h-full w-full"
-          variants={{ hidden: { scale: 1.18 }, show: { scale: 1, transition: { duration: 1.8, delay, ease: [0.22, 1, 0.36, 1] } } }}>
+          variants={{ hidden: { scale: 1.28 }, show: { scale: 1, transition: { duration: 2, delay: delay + 0.15, ease: [0.16, 1, 0.3, 1] } } }}>
           {children}
         </motion.div>
-      </div>
+      </motion.div>
     </motion.div>
   )
 }

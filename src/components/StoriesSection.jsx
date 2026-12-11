@@ -1,11 +1,12 @@
 // Stories: featured field stories, press coverage and NADI's public social channels.
 import { motion } from 'framer-motion'
+import { Link } from 'react-router-dom'
 import { ArrowUpRight, Instagram } from 'lucide-react'
 import { stories, press, instagramPosts, contact, initiatives } from '../data/nadi.js'
 import { ImageReveal, Reveal } from '../lib/Motion.jsx'
 import { Eyebrow, Img, Lines, EASE } from './ui.jsx'
-import { Doodled, Doodle } from './Doodle.jsx'
 import PaperBackdrop from './PaperBackdrop.jsx'
+import ThreadHead from './thread/ThreadHead.jsx'
 
 function Story({ s, className = '', aspect = 'aspect-[4/3]', sizes = '(min-width:1024px) 33vw, 92vw', delay = 0 }) {
   return (
@@ -106,21 +107,13 @@ function Social() {
   )
 }
 
-export default function StoriesSection() {
+export default function StoriesSection({ n = '10', full = false }) {
   const [g0, g1, g2, g3, g4] = stories.grid
   const f = stories.featured
   return (
     <section id="stories" className="g-ivory relative pb-28 pt-24 sm:pt-32 lg:pb-40 lg:pt-40">
       <PaperBackdrop tone="light" seed={12} />
       <div className="frame">
-        <Eyebrow>Stories</Eyebrow>
-        <div className="mt-10 grid gap-8 lg:grid-cols-12">
-          <Lines className="display text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[0.95] lg:col-span-8"
-            lines={['Stories from', <span key="i" className="accent text-accent"><Doodled kind="underline" delay={0.9}>the ground.</Doodled></span>]} />
-          <p className="text-[15.5px] leading-relaxed text-fg/65 lg:col-span-4 lg:pt-5">
-            Moments from NADI's programmes across Kerala, as documented in the Annual Report 2025–2026.
-          </p>
-        </div>
 
         {/* asymmetric editorial grid */}
         <div className="mt-16 grid gap-x-8 gap-y-16 lg:mt-24 lg:grid-cols-12 lg:gap-y-24">
@@ -147,7 +140,14 @@ export default function StoriesSection() {
       </div>
 
       <Press />
-      <Social />
+      {full ? <Social /> : (
+        <div className="frame mt-20">
+          <Link to="/stories" className="group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-heading py-2 pl-6 pr-2 text-[14px] font-semibold text-ivory">
+            More stories, press &amp; updates
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
+          </Link>
+        </div>
+      )}
     </section>
   )
 }

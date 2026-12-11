@@ -41,16 +41,16 @@ export function revealIn(scope) {
   const k = distanceScale()
   // paper set down: rise with a slight tilt that settles flat — the landing's layers rising into place
   gsap.utils.toArray('[data-reveal]', scope).forEach((el) => {
-    gsap.from(el, { y: 40 * k, rotate: -1.2, transformOrigin: '0% 100%', opacity: 0, duration: 1.3, ease: 'expo.out', delay: Number(el.dataset.delay || 0),
+    gsap.from(el, { y: 36 * k, opacity: 0, duration: 1.2, ease: 'expo.out', delay: Number(el.dataset.delay || 0),
       scrollTrigger: { trigger: el, start: 'top 88%', once: true } })
   })
-  // photographs: a torn sheet laid down, the picture easing in beneath
+  // photographs: a curtain reveal — the frame wipes open from the bottom while the picture settles from a zoom
   gsap.utils.toArray('[data-reveal-img]', scope).forEach((el) => {
     const img = el.querySelector('img')
-    el.classList.add('paper-edge')
-    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 85%', once: true }, delay: Number(el.dataset.delay || 0) })
-    tl.from(el, { y: 70 * k, rotate: el.dataset.revealImg === 'left' ? -2.6 : -1.8, transformOrigin: '0% 100%', opacity: 0, duration: 1.5, ease: 'expo.out' })
-    if (img) tl.fromTo(img, { scale: 1.18 }, { scale: 1, duration: 1.8, ease: 'expo.out' }, 0)
+    el.dataset.cursor ??= 'View'
+    const tl = gsap.timeline({ scrollTrigger: { trigger: el, start: 'top 88%', once: true }, delay: Number(el.dataset.delay || 0) })
+    tl.fromTo(el, { clipPath: 'inset(100% 0% 0% 0%)' }, { clipPath: 'inset(0% 0% 0% 0%)', duration: 1.5, ease: 'expo.inOut', clearProps: 'clipPath' })
+    if (img) tl.fromTo(img, { scale: 1.28 }, { scale: 1, duration: 2, ease: 'expo.out' }, 0.15)
   })
   gsap.utils.toArray('[data-reveal-lines]', scope).forEach((el) => {
     gsap.from(el.querySelectorAll('[data-line]'), { yPercent: 110, duration: 1.2, stagger: 0.08,

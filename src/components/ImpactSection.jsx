@@ -5,29 +5,23 @@ import { CountUp, ImageReveal, Reveal } from '../lib/Motion.jsx'
 import { Eyebrow, Img, Lines } from './ui.jsx'
 import { Doodled, Doodle } from './Doodle.jsx'
 import PaperBackdrop from './PaperBackdrop.jsx'
+import PaperSeam from './PaperSeam.jsx'
+import ThreadHead from './thread/ThreadHead.jsx'
 
 function Source({ children, className = '' }) {
   return <p className={`eyebrow inline-flex items-center gap-2 ${className}`}><span className="h-px w-6 bg-current opacity-60" />{children}</p>
 }
 
-export default function ImpactSection() {
+export default function ImpactSection({ n = '05' }) {
   const ref = useRef(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
   const yPhoto = useTransform(scrollYProgress, [0, 1], [60, -60])
   const [beneficiaries, volunteers, staff] = impact.profile.items
 
   return (
-    <section id="impact" ref={ref} aria-label="Impact" className="g-blue relative overflow-hidden pt-24 sm:pt-32 lg:pt-40">
+    <section id="impact" ref={ref} aria-label="Impact" className="g-saffron relative overflow-hidden pt-24 sm:pt-32 lg:pt-40">
       <PaperBackdrop tone="dark" seed={6} />
       <div className="frame">
-        <Eyebrow tone="text-accent">Impact</Eyebrow>
-        <div className="mt-8 grid gap-8 lg:grid-cols-12">
-          <Lines className="display text-[clamp(2.8rem,6.4vw,6.4rem)] leading-[0.9] lg:col-span-8"
-            lines={['Real people.', <span key="i" className="accent text-accent"><Doodled kind="underline" delay={0.9}>Real numbers.</Doodled></span>]} />
-          <p className="text-[15.5px] leading-relaxed text-fg/75 lg:col-span-4 lg:pt-5">
-            Figures as reported in the NADI Foundation Annual Report 2025–2026. Each set is shown in the context it was reported in, and the sets are not added together.
-          </p>
-        </div>
 
         {/* Organisation profile */}
         <div className="mt-16 grid items-end gap-12 lg:mt-24 lg:grid-cols-12 lg:gap-8">
@@ -47,7 +41,7 @@ export default function ImpactSection() {
             </dl>
           </div>
           <motion.div style={{ y: yPhoto }} className="lg:col-span-4 lg:col-start-9">
-            <ImageReveal className="aspect-[4/5] rounded-t-full">
+            <ImageReveal className="cut-bank aspect-[4/5]">
               <Img photo={photos.ekatvaBanner} sizes="(min-width:1024px) 30vw, 90vw" />
             </ImageReveal>
           </motion.div>
@@ -55,15 +49,16 @@ export default function ImpactSection() {
       </div>
 
       {/* Youth for Action */}
-      <div className="relative mt-24 overflow-hidden rounded-t-[36px] bg-navy-deep py-20 text-ivory sm:rounded-t-[56px] lg:mt-36 lg:py-28">
+      <PaperSeam to="#1C3557" seed={19} />
+      <div className="g-ink relative mt-24 py-20 lg:mt-36 lg:py-28">
         <div className="frame relative">
           <div className="grid gap-6 lg:grid-cols-12">
             <div className="lg:col-span-5">
-              <Source className="text-blue-mist">{impact.yfa.context}</Source>
+              <Source className="text-accent">{impact.yfa.context}</Source>
               <p className="display mt-5 text-[clamp(2rem,3.6vw,3.4rem)] leading-[0.98]">{impact.yfa.note}.</p>
             </div>
             <div className="lg:col-span-6 lg:col-start-7">
-              <ImageReveal className="aspect-[16/9] rounded-[24px]">
+              <ImageReveal className="cut-current aspect-[16/9]">
                 <Img photo={photos.volunteersMural} sizes="(min-width:1024px) 45vw, 92vw" />
               </ImageReveal>
             </div>
@@ -74,7 +69,7 @@ export default function ImpactSection() {
               <Reveal key={s.l} delay={(k % 3) * 0.08}
                 className="group relative flex flex-col-reverse justify-end border-b border-white/10 py-8 sm:pr-8 sm:[&:nth-child(even)]:border-l sm:[&:nth-child(even)]:pl-8 lg:[&:nth-child(even)]:border-l-0 lg:[&:nth-child(even)]:pl-0 lg:[&:not(:nth-child(3n+1))]:border-l lg:[&:not(:nth-child(3n+1))]:pl-8">
                 <dt className="mt-4 max-w-[16rem] text-[14.5px] font-medium leading-snug text-ivory/70">{s.l}</dt>
-                <dd className="display text-[clamp(3.4rem,5.6vw,5.6rem)] leading-none transition-colors duration-500 group-hover:text-blue-mist">
+                <dd className="display text-[clamp(3.4rem,5.6vw,5.6rem)] leading-none transition-colors duration-500 group-hover:text-accent">
                   <CountUp to={s.v} suffix={s.s} />
                 </dd>
               </Reveal>

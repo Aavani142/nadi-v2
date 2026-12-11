@@ -1,18 +1,14 @@
-import { useRef } from 'react'
-import { gsap, useGsap } from '../lib/gsap.js'
-
 /**
- * A cut-paper ridgeline between two homepage sections — the landing's layered hills, carried down the
- * page. The section below rises over the one above as torn-paper hills (a fainter ridge behind, the
- * solid one in front), with fibre grain and a soft shadow cast upward. Some seams carry a palm.
+ * Where one sheet of paper is laid over the last — the cut edge of the section below, rising over the
+ * bottom of the section above as a low ridgeline (the landing's hills, carried down the page).
  *
- * It lives *between* sections (most of them clip their overflow), as a zero-height row whose drawing
- * hangs upward over the bottom padding of the section above.
+ * Deliberately static: a plain filled path with a CSS drop shadow, rasterised once. No SVG filters and
+ * no scroll-driven motion — the previous animated, filtered seams were a measurable scrolling cost.
  */
 
 /** Gentle hills from a seed: a few slow sines, so every seam has its own skyline. */
 export function ridge(seed, lo, hi) {
-  const n = 48, pts = []
+  const n = 32, pts = []
   for (let i = 0; i <= n; i++) {
     const x = (1600 * i) / n
     const t = x / 1600
@@ -27,45 +23,21 @@ export function ridge(seed, lo, hi) {
   return { d: `${d} L1600 ${pts.at(-1)[1].toFixed(1)} L1660 ${pts.at(-1)[1].toFixed(1)} L1660 110 Z`, at: (x) => pts[Math.round((x / 1600) * n)][1] }
 }
 
-/** One shared filter for every seam (cut edge and upward shadow — the site-wide grain supplies the fibre). Render once on the page. */
-export function SeamDefs() {
-  return (
-    <svg width="0" height="0" className="absolute" aria-hidden="true" focusable="false">
-      <filter id="seam-paper" x="-2%" y="-60%" width="104%" height="180%" colorInterpolationFilters="sRGB">
-        <feTurbulence type="fractalNoise" baseFrequency="0.04" numOctaves="2" seed="4" result="warp" />
-        <feDisplacementMap in="SourceGraphic" in2="warp" scale="5" xChannelSelector="R" yChannelSelector="G" result="torn" />
-        <feDropShadow in="torn" dx="0" dy="-3" stdDeviation="4" floodColor="#1c140c" floodOpacity="0.18" />
-      </filter>
-    </svg>
-  )
-}
+/** Kept for compatibility — the seams no longer need a shared filter. */
+export function SeamDefs() { return null }
 
 /**
  * @param to    colour of the section below (the paper that rises)
  * @param seed  varies the skyline
- *
- * As the seam scrolls into view its two ridges rise into place at different speeds — the back one
- * slower, the front one further — like the landing's hills, at every section boundary.
  */
 export default function PaperSeam({ to, seed = 1 }) {
-  const ref = useRef(null)
   const back = ridge(seed + 7, 6, 40), front = ridge(seed, 26, 58)
-  useGsap(ref, () => {
-    const st = { trigger: ref.current, start: 'top bottom', end: 'top 55%', scrub: 0.6 }
-    gsap.fromTo(ref.current.querySelector('.seam-back'), { yPercent: 38 }, { yPercent: 0, ease: 'none', scrollTrigger: st })
-    gsap.fromTo(ref.current.querySelector('.seam-front'), { yPercent: 70 }, { yPercent: 0, ease: 'none', scrollTrigger: st })
-  })
-  // each ridge is its own <svg>, so moving it is a plain composited transform — the paper filter never re-runs
-  const layer = (cls, d, opacity) => (
-    <svg viewBox="0 0 1600 80" preserveAspectRatio="none" className={`${cls} absolute inset-x-0 -bottom-[3px] h-[clamp(34px,4.6vw,72px)] w-full overflow-visible will-change-transform`}>
-      <clipPath id={`${cls}-clip-${seed}`}><rect x="-200" y="-200" width="2000" height="280" /></clipPath>
-      <g clipPath={`url(#${cls}-clip-${seed})`}><path d={d} fill={to} opacity={opacity} filter="url(#seam-paper)" /></g>
-    </svg>
-  )
   return (
-    <div ref={ref} aria-hidden="true" className="pointer-events-none relative z-20 h-0">
-      {layer('seam-back', back.d, 0.5)}
-      {layer('seam-front', front.d, 1)}
+    <div aria-hidden="true" className="pointer-events-none relative z-20 h-0">
+      <svg viewBox="0 0 1600 80" preserveAspectRatio="none" className="absolute inset-x-0 -bottom-[2px] h-[clamp(30px,4vw,64px)] w-full overflow-visible">
+        <path d={back.d} fill={to} opacity="0.45" />
+        <path d={front.d} fill={to} className="seam-cut" />
+      </svg>
     </div>
   )
 }

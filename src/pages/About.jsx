@@ -12,9 +12,12 @@ import AnnualReportsSection from '../components/reports/AnnualReportsSection.jsx
 import VisionMissionJourney from '../components/VisionMissionJourney.jsx'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
 import PaperBackdrop from '../components/PaperBackdrop.jsx'
+import PageHero from '../components/PageHero.jsx'
+import KineticBand from '../components/motion/KineticBand.jsx'
+import PhotoRiver from '../components/motion/PhotoRiver.jsx'
 
 // grounds each seam rises into — the same palette as the homepage
-const IVORY = 'rgb(246 239 228)', NAVY_DEEP = 'rgb(66 84 124)', NAVY = 'rgb(78 98 140)', DONATE = '#4C6A96'
+const IVORY = 'rgb(246 239 228)', NAVY_DEEP = '#4A5E88', NAVY = '#4A5E88', DONATE = '#4A5E88'
 
 const Eyebrow = ({ children, className = 'text-accent' }) => (
   <p className={`eyebrow flex items-center gap-3 ${className}`}><span aria-hidden="true" className="h-px w-8 bg-current" /><span className="ab-scramble">{children}</span></p>
@@ -55,14 +58,6 @@ export default function About() {
 
   useGsap(ref, () => {
     const cleanups = []
-    // A · hero — letters flip up from the centre out; photos open like blinds
-    flipChars('.ab-word', { delay: 0.2, stagger: 0.035 })
-    cleanups.push(blinds(ref.current.querySelector('.ab-photo-main'), { slats: 9, delay: 0.45, trigger: null }))
-    cleanups.push(blinds(ref.current.querySelector('.ab-photo-side'), { slats: 5, delay: 0.9, trigger: null, vertical: false }))
-    gsap.from('.ab-fade', { x: -30, opacity: 0, filter: 'blur(8px)', duration: 1.1, stagger: 0.1, delay: 0.8, ease: 'expo.out', clearProps: 'filter' })
-    gsap.to('.ab-photo-main img', { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.ab-hero', start: 'top top', end: 'bottom top', scrub: true } })
-    // the river — a single line drawn down the page as you read
-    gsap.fromTo('.ab-river path', { drawSVG: '0%' }, { drawSVG: '100%', ease: 'none', scrollTrigger: { trigger: ref.current, start: 'top top', end: 'bottom bottom', scrub: 0.6 } })
     // E · approach statement brightens word by word
     gsap.fromTo('.ab-ap-word', { opacity: 0.2 }, { opacity: 1, stagger: 0.1, ease: 'none', scrollTrigger: { trigger: '.ab-ap-text', start: 'top 80%', end: 'bottom 50%', scrub: true } })
     // G · director — portrait opens in horizontal slats, quote words sharpen in from the left
@@ -89,39 +84,12 @@ export default function About() {
   return (
     <main id="main" ref={ref} className="relative">
       <SeamDefs />
-      <div aria-hidden="true" className="pointer-events-none absolute bottom-0 left-[4px] top-[92svh] z-[5] w-4 sm:left-[10px] sm:w-6 lg:left-[18px]">
-        <svg viewBox="0 0 24 1200" preserveAspectRatio="none" fill="none" className="ab-river block h-full w-full text-[#F2B27E] opacity-60">
-          <path d={RIVER} stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-        </svg>
-      </div>
-      {/* A · Hero */}
-      <section className="ab-hero relative overflow-hidden bg-navy-deep pb-20 pt-32 text-ivory sm:pt-40 lg:pb-28">
-        <PaperBackdrop tone="dark" seed={21} />
-        <div className="frame">
-          <p className="ab-fade eyebrow flex items-center gap-3 text-[#F2C9A0]"><span aria-hidden="true" className="h-px w-8 bg-current" />About us</p>
-          <h1 className="display mt-6 text-[clamp(3.2rem,10.5vw,11rem)] leading-[0.84] tracking-[-0.05em]">
-            {['About NADI', 'Foundation'].map((w, i) => (
-              <span key={w} className={`block pb-[0.04em] ${i === 1 ? 'text-[#F2C9A0]' : ''}`}><span className="ab-word block">{w}</span></span>
-            ))}
-          </h1>
-          <div className="mt-14 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-8">
-            <div className="paper-edge ab-photo-main relative aspect-[16/10] overflow-hidden rounded-[6px] lg:col-span-8">
-              <Img photo={photos.teamNight} sizes="(min-width:1024px) 62vw, 92vw" priority />
-            </div>
-            <div className="flex flex-col lg:col-span-4">
-              <p className="ab-fade text-[clamp(1.25rem,1.8vw,1.55rem)] font-medium leading-snug">
-                A youth-driven, ISO 9001:2015 certified non-governmental organisation in Thiruvananthapuram, building resilient communities across Kerala.
-              </p>
-              <p className="ab-fade mt-5 text-[15.5px] leading-relaxed text-ivory/70">{org.intro}</p>
-              <div className="paper-edge ab-photo-side mt-8 aspect-[4/3] overflow-hidden rounded-[6px] lg:mt-auto">
-                <Img photo={photos.volunteersMural} sizes="(min-width:1024px) 30vw, 92vw" />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
+      <PageHero photo={photos.teamNight} next="#B2583A" crumbs={['About']} eyebrow="About us"
+        title={['About NADI', 'Foundation.']}
+        intro="A youth-driven, ISO 9001:2015 certified non-governmental organisation in Thiruvananthapuram, building resilient communities across Kerala." />
 
       {/* B · Who we are */}
+      <KineticBand tone="terracotta" words={["Youth-driven","ISO 9001:2015","Since 2022","Kerala"]} words2={["Equity","Equality","Innovation"]} label="About NADI" />
       <PaperSeam to={IVORY} seed={22} />
       <section aria-labelledby="who-title" className="relative g-ivory pb-24 pt-24 sm:pt-32 lg:pb-32 lg:pt-40">
         <PaperBackdrop tone="light" seed={22} />
@@ -153,7 +121,7 @@ export default function About() {
 
       {/* D · Three core focus areas */}
       <PaperSeam to={NAVY_DEEP} seed={23} />
-      <section aria-labelledby="areas-title" className="relative bg-navy-deep pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+      <section aria-labelledby="areas-title" className="g-blue relative pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
         <PaperBackdrop tone="dark" seed={23} />
         <div className="frame">
           <Eyebrow className="text-[#F2C9A0]">Our three core focus areas</Eyebrow>
@@ -201,7 +169,7 @@ export default function About() {
 
       {/* F · Our initiatives */}
       <PaperSeam to={NAVY} seed={25} />
-      <section aria-labelledby="initiatives-title" className="relative bg-navy pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+      <section aria-labelledby="initiatives-title" className="g-blue relative pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
         <PaperBackdrop tone="dark" seed={25} />
         <div className="frame">
           <Eyebrow className="text-[#F2C9A0]">Our initiatives</Eyebrow>
@@ -279,7 +247,7 @@ export default function About() {
 
       {/* G2 · Founders */}
       <PaperSeam to={NAVY_DEEP} seed={27} />
-      <section id="founders" aria-labelledby="founders-title" className="relative bg-navy-deep pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+      <section id="founders" aria-labelledby="founders-title" className="g-blue relative pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
         <PaperBackdrop tone="dark" seed={27} />
         <div className="frame">
           <Eyebrow className="text-[#F2C9A0]">Founders</Eyebrow>
@@ -307,12 +275,14 @@ export default function About() {
       </section>
 
       {/* H · Annual reports & publications */}
+      <PaperSeam to="#1C3557" seed={30} />
+      <PhotoRiver />
       <PaperSeam to={IVORY} seed={29} />
       <AnnualReportsSection />
 
       {/* I · Closing CTA */}
       <PaperSeam to={DONATE} seed={28} />
-      <section aria-labelledby="cta-title" className="relative overflow-hidden bg-blue pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+      <section aria-labelledby="cta-title" className="g-blue relative overflow-hidden pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
         <PaperBackdrop tone="dark" seed={28} />
         <div className="frame grid gap-10 lg:grid-cols-12 lg:items-end">
           <h2 id="cta-title" data-reveal-lines className="display text-[clamp(2.8rem,7.4vw,7.6rem)] leading-[0.88] lg:col-span-9">

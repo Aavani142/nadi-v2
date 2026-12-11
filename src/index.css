@@ -17,8 +17,8 @@
 .g-ivory { --c-page: 246 239 228; --c-surface: 237 226 210; --c-paper: 252 248 241; --c-tint: 242 228 210; --c-line: 222 208 190; --c-fg: 44 40 48; --c-heading: 28 53 87; --c-accent: 178 88 58; }
 .g-blue  { --c-page: 74 94 136;  --c-surface: 66 86 126;  --c-paper: 90 110 152;  --c-tint: 62 80 118;   --c-line: 130 144 176; --c-fg: 244 238 228; --c-heading: 255 250 242; --c-accent: 246 190 140; }
 /* the dusk sky itself: navy deepening to slate-lavender, as above the landing's hills */
-.g-blue { background-image: linear-gradient(180deg, #4A5E88 0%, #56679A 60%, #61709E 100%); }
-.g-ivory, .g-blue { background-color: rgb(var(--c-page)); color: rgb(var(--c-fg)); }
+
+
 
 /* Legacy festival grounds — used only by the old /sdgs page. */
 .g-sun   { --c-page: 245 179 1;  --c-surface: 236 166 0;  --c-paper: 255 222 120; --c-tint: 255 205 70;  --c-line: 196 134 0;  --c-fg: 28 22 8;   --c-heading: 10 25 45;  --c-accent: 200 40 30; }
@@ -28,7 +28,7 @@
 .g-sun, .g-coral, .g-leaf, .g-sky { background-color: rgb(var(--c-page)); color: rgb(var(--c-fg)); }
 
 html { overflow-x: clip; -webkit-text-size-adjust: 100%; }
-body { background-color: rgb(var(--c-page)); color: rgb(var(--c-fg)); font-family: Manrope, system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
+body { background-color: rgb(var(--c-page)); color: rgb(var(--c-fg)); font-family: "Instrument Sans", system-ui, sans-serif; -webkit-font-smoothing: antialiased; overflow-x: clip; }
 ::selection { background: #F2B27E; color: #1C3557; }
 :focus-visible { outline: 2px solid #2A86C6; outline-offset: 3px; border-radius: 2px; }
 img { -webkit-user-drag: none; }
@@ -45,11 +45,11 @@ html.lenis, html.lenis body { height: auto; }
   @media (min-width: 640px) { .frame { padding-left: 2rem; padding-right: 2rem; } }
   @media (min-width: 1024px) { .frame { padding-left: 3rem; padding-right: 3rem; } }
   .eyebrow { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.18em; }
-  /* Oversized display type — Bricolage Grotesque, slightly condensed */
-  .display { font-family: 'Bricolage Grotesque', system-ui, sans-serif; font-weight: 700; letter-spacing: -0.035em; font-variation-settings: 'opsz' 96, 'wdth' 88; }
-  /* Editorial accent — Fraunces italic, used for single phrases inside display lines */
-  .accent { font-family: Fraunces, Georgia, serif; font-style: italic; font-weight: 300; letter-spacing: -0.02em; font-variation-settings: normal; }
-  .label { font-family: Manrope, system-ui, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; } /* legacy pages */
+  /* Display type — Archivo, heavy and a little condensed: confident, grown-up, made to be read on a phone */
+  .display { font-family: Archivo, system-ui, sans-serif; font-weight: 800; letter-spacing: -0.03em; font-variation-settings: 'wdth' 84; }
+  /* Editorial accent — Instrument Serif italic, for single phrases inside display lines */
+  .accent { font-family: "Instrument Serif", Georgia, serif; font-style: italic; font-weight: 400; letter-spacing: -0.01em; font-variation-settings: normal; }
+  .label { font-family: "Instrument Sans", system-ui, sans-serif; font-size: 11px; font-weight: 600; text-transform: uppercase; letter-spacing: 0.14em; } /* legacy pages */
 }
 
 /* Fraunces: keep large italics soft */
@@ -163,37 +163,10 @@ html.lenis, html.lenis body { height: auto; }
 .nh.is-off .rs-ripple, .nh.is-off .rs-rock { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .rs-ripple, .rs-rock { animation: none; } }
 
-/* ── A touch of the river, site-wide ─────────────────────────────────────────
-   The italic word in every section heading carries the landing's flowing water: deep river blues on
-   light grounds, pale aqua and foam on dark ones. Plus a whisper of paper grain over the whole site. */
-:root { --water-deep: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'700'%20height%3D'300'%3E%3Cfilter%20id%3D'w'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006%200.04'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D'table'%20tableValues%3D'0%200.01%200.04%200.12%200.30'%2F%3E%3CfeFuncG%20type%3D'table'%20tableValues%3D'0.10%200.18%200.28%200.40%200.56'%2F%3E%3CfeFuncB%20type%3D'table'%20tableValues%3D'0.20%200.30%200.42%200.54%200.68'%2F%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23w)'%2F%3E%3C%2Fsvg%3E"); --water-light: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'700'%20height%3D'300'%3E%3Cfilter%20id%3D'w'%20x%3D'0'%20y%3D'0'%20width%3D'100%25'%20height%3D'100%25'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.006%200.04'%20numOctaves%3D'4'%20seed%3D'7'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'saturate'%20values%3D'0'%2F%3E%3CfeComponentTransfer%3E%3CfeFuncR%20type%3D'table'%20tableValues%3D'0.42%200.62%200.80%200.93%201'%2F%3E%3CfeFuncG%20type%3D'table'%20tableValues%3D'0.70%200.82%200.92%200.98%201'%2F%3E%3CfeFuncB%20type%3D'table'%20tableValues%3D'0.80%200.89%200.96%200.99%201'%2F%3E%3CfeFuncA%20type%3D'linear'%20slope%3D'0'%20intercept%3D'1'%2F%3E%3C%2FfeComponentTransfer%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23w)'%2F%3E%3C%2Fsvg%3E"); }
-h2 .accent {
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  --water: var(--water-deep);
-  background-image: var(--water); background-size: 700px 300px; background-color: rgb(var(--c-accent));
-  /* italic overhangs (f, g, y) reach past the box — pad the painted area so they keep their water */
-  padding: 0 0.1em 0.14em 0.04em; margin: 0 -0.1em -0.14em -0.04em;
-  -webkit-box-decoration-break: clone; box-decoration-break: clone;
-  animation: water-flow 48s linear infinite;
-}
-:is(.g-blue, .g-sky, .g-coral, .g-leaf, .bg-navy, .bg-navy-deep, .bg-blue, [class*='bg-[#0'], [class*='bg-[#1'], [class*='text-ivory'], [class*='text-white']) h2 .accent {
-  --water: var(--water-light); background-image: var(--water); background-color: #CFE7F0;
-}
-/* headings split into animated letters (About page): each letter carries the water itself, since a
-   clipped background on the word cannot paint through transformed children */
-h2 .accent:has(.ab-char) { background-image: none; background-color: transparent; }
-h2 .accent .ab-char {
-  color: transparent; -webkit-background-clip: text; background-clip: text;
-  background-image: var(--water); background-size: 700px 300px; background-color: #CFE7F0;
-  padding: 0 0.1em 0.14em 0.04em; margin: 0 -0.1em -0.14em -0.04em;
-}
-@keyframes water-flow { to { background-position: -700px 0; } }
-@media (prefers-reduced-motion: reduce) { h2 .accent { animation: none; } }
+/* the italic phrase in a heading takes the section accent: sunset terracotta on paper, peach on dusk */
+h2 .accent, h2 .accent .ab-char { color: rgb(var(--c-accent)); }
 
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 9990; pointer-events: none;
-  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'240'%20height%3D'240'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.85'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20type%3D'matrix'%20values%3D'0%200%200%200%200.16%20%200%200%200%200%200.11%20%200%200%200%200%200.07%20%200%200%200%20-1.6%201.05'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E"); opacity: 0.07;
-}
+/* (the full-screen grain overlay was retired: grain now lives in the section grounds, static) */
 
 /* ── Paper, all through the site ──────────────────────────────────────────────
    Photographs are torn from sheets of paper (a deckled edge) and lie on the page with a soft lifted
@@ -204,10 +177,7 @@ body::after {
 .paper-sheet { box-shadow: 0 1px 0 rgba(255, 255, 255, .6) inset, 7px 8px 0 -2px rgb(var(--c-tint)), 7px 8px 0 -1px rgba(60, 40, 20, .1), 0 18px 30px -20px rgba(40, 28, 16, .45); }
 
 
-/* every card is a sheet of paper, with another sheet tucked under it (cards: rounded 10–39px with a ground) */
-main section:not(#top):not(#work) :is(article, li, div, a, button):is([class*='rounded-[1'], [class*='rounded-[2'], [class*='rounded-[3']):is([class*='bg-paper'], [class*='bg-white'], [class*='bg-blue'], [class*='bg-ivory'], [class*='bg-surface'], [class*='bg-['], [class*='bg-navy']):not(.paper-edge):not(.paper-sheet) {
-  box-shadow: 0 1px 0 rgba(255, 255, 255, .45) inset, 6px 7px 0 -2px rgb(var(--c-tint)), 6px 7px 0 -1px rgba(60, 40, 20, .1), 0 16px 28px -20px rgba(40, 28, 16, .45);
-}
+
 
 /* sections are their own stacking context, so their paper backdrops (-z-10) sit above the ground, below content */
 main > section { isolation: isolate; }
@@ -224,3 +194,63 @@ main > section { isolation: isolate; }
 @keyframes ps-glint { 0%, 100% { opacity: .35; transform: scaleX(.7) } 50% { opacity: .9; transform: scaleX(1.08) } }
 .nh.is-off .ps-glint { animation-play-state: paused; }
 @media (prefers-reduced-motion: reduce) { .ps-glint { animation: none; opacity: .7; } }
+
+/* collaborator wall: a row pauses while you look at it; reduced motion shows a still grid without the loop copies */
+.pw-row:hover .pw-track, .pw-row:focus-within .pw-track { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .pw-track { animation: none !important; } .pw-track > [aria-hidden] { display: none; } }
+
+/* the thread's rail: halfway into the page margin, in line with .frame's padding at every width */
+.rail-x { left: calc((max(0px, (100% - 1440px) / 2) + 1.25rem) / 2); }
+@media (min-width: 640px) { .rail-x { left: calc((max(0px, (100% - 1440px) / 2) + 2rem) / 2); } }
+@media (min-width: 1024px) { .rail-x { left: calc((max(0px, (100% - 1440px) / 2) + 3rem) / 2); } }
+/* the landing's thread draws in once the scene has settled */
+.nh-thread-line { stroke-dasharray: 1; stroke-dashoffset: 1; animation: nh-thread 1.8s cubic-bezier(.65,0,.35,1) 2.4s forwards; }
+@keyframes nh-thread { to { stroke-dashoffset: 0; } }
+@media (prefers-reduced-motion: reduce) { .nh-thread-line { animation: none; stroke-dashoffset: 0; } }
+
+
+/* ═══════════════════════ THE CURRENT — NADI's visual system ═══════════════════════
+   One concept: NADI means river. The site reads as a printed publication made of paper sheets,
+   with three recurring devices — the Current (an organic river shape that photographs are cut into
+   and that runs through colour fields), the Thread (one line that draws each section's sign), and
+   Folio typography (running heads, giant condensed headlines, a serif voice). Colour comes from the
+   landing's sunset as flat festival fields. Everything here is static CSS: no live filters. */
+
+/* the colour fields */
+.g-terracotta { --c-page: 178 88 58;  --c-surface: 160 76 48;  --c-paper: 192 104 72;  --c-tint: 150 70 44;  --c-line: 214 140 110; --c-fg: 255 244 232; --c-heading: 255 248 239; --c-accent: 247 211 160; }
+.g-saffron    { --c-page: 242 178 126; --c-surface: 232 160 106; --c-paper: 248 200 156; --c-tint: 226 150 98;  --c-line: 200 130 90;  --c-fg: 44 32 28;    --c-heading: 28 53 87;   --c-accent: 143 67 41; }
+.g-teal       { --c-page: 15 110 103;  --c-surface: 12 96 90;    --c-paper: 30 126 118;  --c-tint: 10 86 80;    --c-line: 80 160 150;  --c-fg: 236 246 242; --c-heading: 255 250 242; --c-accent: 247 211 160; }
+.g-ink        { --c-page: 28 53 87;    --c-surface: 36 62 98;    --c-paper: 44 72 110;   --c-tint: 22 44 74;    --c-line: 80 100 140;  --c-fg: 238 234 226; --c-heading: 255 250 242; --c-accent: 244 185 138; }
+/* every ground is paper: its colour plus a fixed fibre grain, painted once */
+.g-ivory, .g-blue, .g-terracotta, .g-saffron, .g-teal, .g-ink {
+  background-color: rgb(var(--c-page)); color: rgb(var(--c-fg));
+  background-image: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20width%3D'220'%20height%3D'220'%3E%3Cfilter%20id%3D'n'%3E%3CfeTurbulence%20type%3D'fractalNoise'%20baseFrequency%3D'0.8'%20numOctaves%3D'3'%20stitchTiles%3D'stitch'%2F%3E%3CfeColorMatrix%20values%3D'0%200%200%200%200.16%20%200%200%200%200%200.11%20%200%200%200%200%200.07%20%200%200%200%200.16%20-0.03'%2F%3E%3C%2Ffilter%3E%3Crect%20width%3D'100%25'%20height%3D'100%25'%20filter%3D'url(%23n)'%2F%3E%3C%2Fsvg%3E"); background-size: 220px 220px;
+}
+
+/* the cut edge of each sheet casts a soft shadow upward (static) */
+.seam-cut { filter: drop-shadow(0 -3px 5px rgba(28, 20, 12, .16)); }
+
+/* the Current: photographs cut into river shapes — three cuts, used across the site */
+.cut-current { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%207%20C18%200%2034%2011%2052%206%20C70%201%2086%200%20100%205%20L100%2093%20C82%20100%2066%2089%2048%2095%20C30%20100%2014%2099%200%2094%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%207%20C18%200%2034%2011%2052%206%20C70%201%2086%200%20100%205%20L100%2093%20C82%20100%2066%2089%2048%2095%20C30%20100%2014%2099%200%2094%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.cut-stone   { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M7%2020%20C13%205%2038%200%2062%202%20C87%205%20100%2022%2098%2049%20C96%2077%2083%2097%2055%2098%20C27%20100%204%2088%202%2060%20C0%2043%203%2030%207%2020%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M7%2020%20C13%205%2038%200%2062%202%20C87%205%20100%2022%2098%2049%20C96%2077%2083%2097%2055%2098%20C27%20100%204%2088%202%2060%20C0%2043%203%2030%207%2020%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+.cut-bank    { -webkit-mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%20100%20L0%2038%20C0%2015%2022%200%2050%200%20C78%200%20100%2015%20100%2038%20L100%2091%20C80%2099%2064%2090%2044%2095%20C26%20100%2012%2097%200%20100%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; mask: url("data:image/svg+xml,%3Csvg%20xmlns%3D'http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg'%20viewBox%3D'0%200%20100%20100'%20preserveAspectRatio%3D'none'%3E%3Cpath%20d%3D'M0%20100%20L0%2038%20C0%2015%2022%200%2050%200%20C78%200%20100%2015%20100%2038%20L100%2091%20C80%2099%2064%2090%2044%2095%20C26%20100%2012%2097%200%20100%20Z'%2F%3E%3C%2Fsvg%3E") center / 100% 100% no-repeat; }
+
+/* folio running head: N° · section · rule · NADI */
+.folio { font-family: 'IBM Plex Mono', ui-monospace, monospace; font-size: 11px; font-weight: 500; letter-spacing: .18em; text-transform: uppercase; }
+
+/* reveals: transform/opacity only */
+.rv { opacity: 0; transform: translateY(28px); transition: opacity 1s cubic-bezier(.22,1,.36,1), transform 1.1s cubic-bezier(.22,1,.36,1); transition-delay: var(--d, 0s); }
+.rv.is-in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) { .rv { opacity: 1; transform: none; transition: none; } }
+
+
+
+/* emblems: a pictogram printed on a square of paper (sections' signs) */
+.emblem { background: rgb(var(--c-heading)); stroke: rgb(var(--c-page)); padding: 0; border-radius: 4px;
+  box-shadow: 0 1px 0 rgba(255,255,255,.18) inset, 0 14px 24px -14px rgba(20,14,8,.5); transition: transform .5s cubic-bezier(.22,1,.36,1); }
+.emblem:hover { transform: translateY(-4px) rotate(-2deg); }
+
+/* Where we work — the chosen place's pin breathes */
+@keyframes km-pulse { from { transform: scale(.7); opacity: .95 } to { transform: scale(2.1); opacity: 0 } }
+.km-ring { transform-box: fill-box; transform-origin: center; animation: km-pulse 2.4s cubic-bezier(.16,1,.3,1) infinite; }
+@media (prefers-reduced-motion: reduce) { .km-ring { animation: none; } }
