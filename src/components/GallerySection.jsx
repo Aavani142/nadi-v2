@@ -104,7 +104,7 @@ export default function GallerySection({ n }) {
       <div className="frame">
         <ThreadHead n={n} label="Gallery" motif="camera" lines={['Moments,', 'in frame.']}>
           <p className="text-[16px] leading-relaxed text-fg/75 lg:text-[17px]">
-            Photographs from NADI's programmes, documented in the Annual Report 2025–2026. Select any photo to view it larger. More on Instagram at <a href={contact.socials[0].href} target="_blank" rel="noopener noreferrer" className="link-u text-heading">{contact.socials[0].handle}</a>.
+            Photographs from NADI's programmes. Select any photo to view it larger. More on Instagram at <a href={contact.socials[0].href} target="_blank" rel="noopener noreferrer" className="link-u text-heading">{contact.socials[0].handle}</a>.
           </p>
         </ThreadHead>
         <div className={`mt-16 grid gap-3 sm:gap-4 lg:mt-24 ${wide ? 'grid-cols-4' : 'grid-cols-2'}`}>

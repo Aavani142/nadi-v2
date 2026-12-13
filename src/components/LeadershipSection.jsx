@@ -39,7 +39,7 @@ export default function LeadershipSection() {
               <WordsOnScroll text={L.quote} className="font-serif text-[clamp(1.6rem,2.8vw,2.6rem)] font-light leading-[1.18] tracking-[-0.02em]" />
               <Reveal>
                 <p className="mt-6 max-w-lg text-[15.5px] leading-relaxed text-fg/65">“{L.message}”</p>
-                <footer className="eyebrow mt-5 text-fg/50">— Director’s Message, Annual Report 2025–2026</footer>
+                <footer className="eyebrow mt-5 text-fg/50">— Director’s Message</footer>
               </Reveal>
             </blockquote>
 

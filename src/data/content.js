@@ -74,7 +74,7 @@ export const projects = [
 
 // Figures exactly as supplied (Annual Report 2025–2026 / pamphlet). Never combine across groups.
 export const impact = {
-  source: 'Reported in the 2025–2026 Annual Report',
+  source: 'Reported by NADI Foundation, 2025–2026',
   org: [
     { v: 5000, s: '+', l: 'Beneficiaries reached' },
     { v: 1000, s: '+', l: 'Active volunteers' },

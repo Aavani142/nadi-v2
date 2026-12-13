@@ -27,7 +27,7 @@ export const places = [
     id: 'pathanamthitta', name: 'Pathanamthitta', where: 'Operational district', x: 204.9, y: 368, side: 'left',
     photo: photos.communityVisit, caption: 'A community field visit',
     work: [
-      { tag: 'NADI', text: 'One of the four districts where NADI Foundation operates, as recorded in its Annual Report 2025–26.' },
+      { tag: 'NADI', text: 'One of the four districts where NADI Foundation operates.' },
     ],
   },
   {

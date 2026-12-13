@@ -46,7 +46,7 @@ function ByInitiative() {
       <div className="frame">
         <div className="grid gap-4 lg:grid-cols-12 lg:items-end">
           <h2 id="sg-by" className="scroll-mt-28 display fs-h2 leading-[0.95] text-heading lg:col-span-7">Five initiatives, <span className="accent text-[#006EB5]">one map of goals.</span></h2>
-          <p className="max-w-[44ch] text-[15.5px] leading-[1.6] text-fg/75 lg:col-span-5">Each project, and the goals it is documented as contributing to in NADI’s pamphlet and Annual Report. Point at a goal to read what the project does towards it.</p>
+          <p className="max-w-[44ch] text-[15.5px] leading-[1.6] text-fg/75 lg:col-span-5">Each project, and the goals it contributes to. Point at a goal to read what the project does towards it.</p>
         </div>
 
         <ol className="mt-10 border-b border-heading/15">
@@ -114,7 +114,7 @@ export default function SDGs() {
               <a href="#sg-by" className="inline-flex min-h-[48px] items-center gap-2 rounded-full bg-[#006EB5] px-6 text-[15px] font-bold text-white transition-colors hover:bg-[#004A80]">See them by initiative</a>
               <a href="#sdgs" className="inline-flex min-h-[48px] items-center rounded-full border border-heading/25 px-6 text-[15px] font-bold text-heading transition-colors hover:bg-heading hover:text-white">Explore all 17</a>
             </div>
-            <p className="sg-in mt-8 flex items-center gap-2 text-[12.5px] text-fg/55"><span className="h-2.5 w-2.5 rounded-full bg-[#006EB5]" aria-hidden="true" />Marked goals: documented in NADI’s pamphlet and Annual Report 2025–2026.</p>
+            <p className="sg-in mt-8 flex items-center gap-2 text-[12.5px] text-fg/55"><span className="h-2.5 w-2.5 rounded-full bg-[#006EB5]" aria-hidden="true" />Marked goals: the ones NADI works towards.</p>
           </div>
           <div className="lg:col-span-7"><Mosaic /></div>
         </div>

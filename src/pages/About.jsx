@@ -160,7 +160,7 @@ export default function About() {
                 <div className="flex items-start justify-between gap-4 border-b border-[#164B72]/25 pb-4">
                   <div>
                     <p className="font-display text-[1.5rem] leading-none text-heading">NADI Foundation</p>
-                    <p className="mt-1.5 text-[12.5px] text-fg/60">On record, from the pamphlet and Annual Report 2025–2026</p>
+                    <p className="mt-1.5 text-[12.5px] text-fg/60">On record</p>
                   </div>
                 </div>
                 <dl className="mt-3">
@@ -293,7 +293,7 @@ export default function About() {
               <footer className="mt-8 clear-both">
                 <p className="font-display text-[1.9rem] italic leading-none text-heading">{L.director.name}</p>
                 <p className="mt-2 text-[13.5px] font-semibold text-accent">{L.director.role}, NADI Foundation</p>
-                <p className="mt-5 text-[12.5px] text-fg/55">Excerpts from the Director’s Message, NADI Foundation Annual Report 2025–2026. The full message will be published here once NADI shares the approved text.</p>
+                <p className="mt-5 text-[12.5px] text-fg/55">Excerpts from the Director’s Message. The full message will be published here once NADI shares the approved text.</p>
               </footer>
             </blockquote>
           </article>
@@ -307,7 +307,6 @@ export default function About() {
           <div className="lg:col-span-4">
             <Label className="text-[#E9D47E]">Founders</Label>
             <Heading id="founders-title" a="Meet the" b="founders." className="mt-4" accent="text-[#E9D47E]" />
-            <p data-reveal className="mt-6 max-w-[26rem] text-[13px] text-ivory/70">Names and roles as published in the NADI Foundation Annual Report 2025–2026.</p>
           </div>
           <ul className="grid grid-cols-3 gap-3 sm:gap-6 lg:col-span-8">
             {[L.director, ...L.cofounders].map((p, i) => (

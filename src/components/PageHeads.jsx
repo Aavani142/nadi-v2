@@ -137,7 +137,7 @@ export function NetworkHead({ crumbs, eyebrow, title, intro, next = '#F7F5EF' })
         </div>
         {/* the network at a glance: how the collaborators named in the report divide */}
         <div className="pg-in rounded-[22px] bg-[#F7F5EF] p-6 text-[#183D31] sm:p-8 lg:col-span-5 lg:col-start-8">
-          <p className="flex items-baseline gap-3"><span className="display text-[clamp(3rem,5vw,4.2rem)] leading-none">{total}</span><span className="text-[14px] font-semibold leading-snug text-[#183D31]/70">collaborators named in the<br />Annual Report 2025–2026</span></p>
+          <p className="flex items-baseline gap-3"><span className="display text-[clamp(3rem,5vw,4.2rem)] leading-none">{total}</span><span className="text-[14px] font-semibold leading-snug text-[#183D31]/70">collaborators<br />across Kerala and beyond</span></p>
           <div className="nw-bar mt-6 flex h-4 overflow-hidden rounded-full" aria-hidden="true">
             {network.map((g) => <span key={g.id} style={{ width: `${(g.names.length / total) * 100}%`, background: SECTOR_TONE[g.id] }} />)}
           </div>

@@ -231,7 +231,7 @@ export function ResearchMethod() {
           </Reveal>
           <div className="lg:col-span-7">
             <StepPath steps={y.flow} label="Youth for Action learning journey" className="!max-w-[680px] lg:ml-auto" />
-            <p className="mt-4 text-[12.5px] text-fg/55 lg:text-right">Youth for Action learning journey, Annual Report 2025–2026.</p>
+            <p className="mt-4 text-[12.5px] text-fg/55 lg:text-right">Youth for Action learning journey.</p>
           </div>
         </div>
       </div>
@@ -243,7 +243,7 @@ export function YfaFigures() {
   return (
     <Block id="figures" ground="paper" label="figures-title">
       <div className="frame">
-        <Head id="figures-title" kicker={impact.yfa.context} title="The year in figures" intro={`${impact.yfa.note}. Source: NADI Foundation Annual Report 2025–2026.`} />
+        <Head id="figures-title" kicker={impact.yfa.context} title="The year in figures" intro={`${impact.yfa.note}.`} />
         <dl className="mt-10 grid grid-cols-2 border-l border-t border-heading/15 lg:grid-cols-3">
           {impact.yfa.items.map((x) => (
             <Reveal key={x.l} className="border-b border-r border-heading/15 p-5 sm:p-7">
@@ -290,7 +290,7 @@ export function SectorBands() {
   return (
     <Block id="sectors" label="sectors-title">
       <div className="frame">
-        <Head id="sectors-title" kicker="Directory" title="Who we work with" intro="Listed under the Annual Report's own headings. Logos are shown where the report prints them." />
+        <Head id="sectors-title" kicker="Directory" title="Who we work with" intro="Grouped by sector, with logos where available." />
         <div className="mt-12 grid gap-6">
           {network.map((g) => {
             const names = [...g.names].sort((a, b) => a.localeCompare(b))
@@ -389,7 +389,6 @@ export function PressList() {
           <ul className="mt-6 border-t border-heading/15">
             {press.outlets.map((o) => <li key={o} className="border-b border-heading/15 py-3 font-display text-[1.25rem] text-heading">{o}</li>)}
           </ul>
-          <p className="mt-3 text-[12.5px] text-fg/55">Annual Report 2025–2026, pp. 33–35.</p>
         </div>
         <ul className="grid grid-cols-2 gap-4 lg:col-span-7 lg:col-start-6">
           {press.clippings.map((c) => (
@@ -475,7 +474,7 @@ export function TeamFacts() {
   return (
     <Block id="numbers" label="numbers-title">
       <div className="frame">
-        <Head id="numbers-title" kicker={impact.profile.context} title="The size of the team" intro="Figures from the organisation profile in the Annual Report 2025–2026." />
+        <Head id="numbers-title" kicker={impact.profile.context} title="The size of the team" intro="Figures from NADI's organisation profile." />
         <dl className="mt-10 grid gap-4 sm:grid-cols-3">
           {rows.map((x, k) => (
             <Reveal key={x.l} className="rounded-[18px] bg-white p-6">

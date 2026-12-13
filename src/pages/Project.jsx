@@ -165,7 +165,7 @@ export default function Project() {
         <div className="frame relative">
           {p.stats && (
             <>
-              <Label className="pj-reveal text-[#E9D47E]">{p.name} at a glance, from the Annual Report 2025–2026</Label>
+              <Label className="pj-reveal text-[#E9D47E]">{p.name} at a glance</Label>
               <ul className={`pj-figs mt-6 grid grid-cols-2 gap-x-6 gap-y-8 ${p.stats.length > 4 ? 'lg:grid-cols-6' : 'lg:grid-cols-4'}`}>
                 {p.stats.map((s) => (
                   <li key={s.l} className="overflow-hidden border-l border-[#F7F5EF]/20 pl-4">
@@ -275,7 +275,7 @@ export default function Project() {
                     </li>
                   ))}
                 </ul>
-                <p className="pj-reveal mt-3 text-[13px] text-fg/60">Clippings on Kappiness, as collected in the Annual Report 2025–2026.</p>
+                <p className="pj-reveal mt-3 text-[13px] text-fg/60">Clippings on Kappiness.</p>
               </div>
             )}
           </div>

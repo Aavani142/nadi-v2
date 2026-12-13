@@ -64,7 +64,6 @@ export default function DirectorSection({ n = '06' }) {
                 <p data-reveal className="text-[16px] leading-relaxed text-fg/75">“{L.message}”</p>
                 <p data-reveal data-delay="0.1" className="text-[16px] leading-relaxed text-fg/75">“{org.commitment}”</p>
               </div>
-              <footer data-reveal className="mt-8 text-[12.5px] text-fg/50">Excerpts from the Director's Message, NADI Foundation Annual Report 2025–2026.</footer>
             </blockquote>
             <Link data-reveal to="/about#director" className="group mt-8 inline-flex min-h-[48px] items-center gap-2 text-[15px] font-semibold text-accent">
               Read more on the About page

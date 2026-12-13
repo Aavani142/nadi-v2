@@ -11,7 +11,7 @@ export default function Team() {
       <SeamDefs />
       <TeamHead next="#F7F5EF" crumbs={['Team']} eyebrow="Founded & led by young people"
         title={['Our team.', 'Young, and leading.']}
-        intro="Founded and led by young people — a staff of 18 and 998+ active volunteers across Kerala (Annual Report 2025–2026)." />
+        intro="Founded and led by young people — a staff of 18 and 998+ active volunteers across Kerala." />
       <TeamFacts />
       <PaperSeam to="#B8C5B2" seed={61} />
       <JoinTeam />

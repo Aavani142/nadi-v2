@@ -65,7 +65,7 @@ export const LOCATIONS = [
     stories: [
       {
         kind: 'project', category: 'NADI Foundation', title: 'An operational district',
-        text: 'Pathanamthitta is one of the four districts where NADI Foundation operates, as recorded in its Annual Report 2025–26. Project-level stories for this district have not been published yet.',
+        text: 'Pathanamthitta is one of the four districts where NADI Foundation operates. Project-level stories for this district have not been published yet.',
         date: null, venue: 'Pathanamthitta', photo: photos.communityVisit, photo2: null,
         caption: 'A NADI community field visit', to: '/about', linkLabel: 'About NADI',
       },

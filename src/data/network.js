@@ -54,7 +54,7 @@ export const research = {
     { k: 'Capacity building', v: 'Proposal drafting, project planning, community assessment, field documentation and NGO proposal development training.' },
     { k: 'Academic alliances', v: 'Partnerships with academic institutions to build youth leadership through practical field research and workshops.' },
   ],
-  stat: { v: 1000, s: '+', l: 'Community visits & field engagements', context: 'Youth for Action at a glance, Annual Report 2025–2026' },
+  stat: { v: 1000, s: '+', l: 'Community visits & field engagements', context: 'Youth for Action at a glance' },
   /**
    * Published research, papers and reports. Empty until NADI supplies verified publications — never add
    * fictional entries. Shape: { title, authors, publishedOn: 'YYYY-MM-DD', summary, url, type: 'Report' | 'Paper' | 'Brief' }

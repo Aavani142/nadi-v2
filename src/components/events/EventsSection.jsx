@@ -132,7 +132,7 @@ export default function EventsSection() {
         </div>
 
         <div className="mt-10 flex flex-wrap items-center justify-between gap-4 text-[13.5px] text-fg/70">
-          <p>Sourced from NADI's public Instagram posts and the Annual Report 2025–2026. Registration links appear only when NADI publishes one.</p>
+          <p>Sourced from NADI's public Instagram posts. Registration links appear only when NADI publishes one.</p>
           <ViewAll />
         </div>
       </div>

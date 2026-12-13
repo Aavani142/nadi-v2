@@ -50,7 +50,7 @@ export default function TeamSection({ n }) {
             </li>
           ))}
         </ul>
-        <p data-reveal className="mt-14 text-[12.5px] text-fg/50">Names and roles as published in the NADI Foundation Annual Report 2025–2026. Further team profiles will be added as NADI supplies them.</p>
+        <p data-reveal className="mt-14 text-[12.5px] text-fg/50">Further team profiles will be added as NADI supplies them.</p>
       </div>
     </section>
   )

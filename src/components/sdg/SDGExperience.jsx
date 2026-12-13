@@ -59,7 +59,7 @@ export default function SDGExperience({ n = '07' }) {
 
       <div className="frame relative">
         <ThreadHead layout="split" n={n} label="The global goals" motif="globe" lines={['Eight of the', '17 global goals.']}
-          intro={`The wheel turns through the ${VERIFIED.length} goals NADI's initiatives work towards, as documented in NADI's pamphlet and Annual Report 2025–2026. All 17 United Nations goals remain open to explore: select any one.`} />
+          intro={`The wheel turns through the ${VERIFIED.length} goals NADI's initiatives work towards. All 17 United Nations goals remain open to explore: select any one.`} />
 
         <div className="mt-12 grid grid-cols-[minmax(0,46%)_minmax(0,1fr)] items-center gap-x-4 gap-y-10 sm:gap-x-8 lg:mt-20 lg:grid-cols-12 lg:gap-x-10 lg:gap-y-6">
           {/* wheel left, goal right — on every screen, so the turning wheel and the changing content are seen together */}
@@ -84,7 +84,7 @@ export default function SDGExperience({ n = '07' }) {
           </div>
         </div>
 
-        <p className="mt-12 text-[12px] text-[#10291F]/60">Official UN Sustainable Development Goal icons and colours. NADI mappings: pamphlet and Annual Report 2025–2026.</p>
+        <p className="mt-12 text-[12px] text-[#10291F]/60">Official UN Sustainable Development Goal icons and colours.</p>
       </div>
     </section>
   )

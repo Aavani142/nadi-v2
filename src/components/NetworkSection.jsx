@@ -59,7 +59,7 @@ export default function NetworkSection({ n = '09', wall = true, full = false }) 
             </motion.div>
           </AnimatePresence>
         </div>
-        <p className="mt-10 text-[12.5px] text-fg/60">Transcribed from the Annual Report 2025–2026 (pp. 39–43). Logos whose names could not be read with certainty are not listed.</p>
+        <p className="mt-10 text-[12.5px] text-fg/60">Logos whose names could not be read with certainty are not listed.</p>
         </>) : (
           <Link to="/network" className="group mt-12 inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[#F7F5EF] py-2 pl-6 pr-2 text-[14px] font-semibold text-[#183D31]">
             All {network.reduce((a, g) => a + g.names.length, 0)} collaborators

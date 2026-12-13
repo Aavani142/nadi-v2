@@ -39,7 +39,7 @@ export default function PartnerWall({ className = '' }) {
     <div className={className}>
       <div className="flex flex-wrap items-baseline justify-between gap-3">
         <p className="eyebrow text-accent">Collaborators &amp; institutions</p>
-        <p className="text-[12.5px] text-fg/60">{partners.length} organisations NADI has worked with · Annual Report 2025–26</p>
+        <p className="text-[12.5px] text-fg/60">{partners.length} organisations NADI has worked with</p>
       </div>
       {/* edges fade into the section, so the plates drift in and out of the paper */}
       <div className="pw relative -mx-5 mt-5 sm:-mx-8 lg:-mx-12 [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">

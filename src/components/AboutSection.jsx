@@ -68,7 +68,7 @@ export default function AboutSection() {
               </div>
             ))}
           </dl>
-          <p className="mt-4 text-[12px] text-fg/45">Affiliated with the Ministry of Youth Affairs and Sports. Source: NADI Foundation pamphlet and Annual Report 2025–2026.</p>
+          <p className="mt-4 text-[12px] text-fg/45">Affiliated with the Ministry of Youth Affairs and Sports.</p>
         </Reveal>
       </div>
     </section>

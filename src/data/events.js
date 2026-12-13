@@ -193,7 +193,7 @@ export const EVENTS = [
     registration: null,
     postedOn: null,
     priority: 0,
-    source: 'Annual Report 2025–2026',
+    source: 'NADI Foundation',
   },
 ]
 

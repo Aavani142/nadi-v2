@@ -65,7 +65,7 @@ export default function ImpactSection() {
               ))}
             </dl>
             <p className="mt-6 max-w-md text-[13px] leading-relaxed text-white/70">
-              {impact.yfa.note}. Kappiness and EKATVA figures appear with each initiative. Source: NADI Foundation Annual Report 2025–2026.
+              {impact.yfa.note}. Kappiness and EKATVA figures appear with each initiative.
             </p>
           </div>
         </div>

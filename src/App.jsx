@@ -1,6 +1,5 @@
-import { lazy, Suspense, useCallback, useEffect, useState } from 'react'
+import { lazy, Suspense, useEffect, useLayoutEffect } from 'react'
 import { Navigate, Route, Routes, useLocation } from 'react-router-dom'
-import IntroLoader from './components/IntroLoader.jsx'
 import Navbar from './components/Navbar.jsx'
 import Footer from './components/Footer.jsx'
 import ViewCursor from './components/motion/ViewCursor.jsx'
@@ -17,13 +16,21 @@ const About = lazy(() => import('./pages/About.jsx'))
 const Donate = lazy(() => import('./pages/Donate.jsx'))
 import { ScrollTrigger } from './lib/gsap.js'
 import SmoothScroll from './lib/SmoothScroll.jsx'
-import { IntroContext, introSeen, markIntroSeen } from './lib/intro.js'
+import { IntroContext } from './lib/intro.js'
 
 function ScrollToTop() {
   const { pathname, hash } = useLocation()
-  useEffect(() => { if (!hash) window.scrollTo(0, 0) }, [pathname, hash])
+  useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [pathname, hash])
   // new page = new layout: re-measure every scroll animation once it has rendered
   useEffect(() => { const id = requestAnimationFrame(() => ScrollTrigger.refresh()); return () => cancelAnimationFrame(id) }, [pathname])
+  return null
+}
+
+/** Pages load on demand: once the new page has actually rendered, start it at the top (the short
+ *  loading placeholder would otherwise leave the browser anchored at the footer). */
+function TopOnReady() {
+  const { pathname, hash } = useLocation()
+  useLayoutEffect(() => { if (!hash) window.scrollTo({ top: 0, left: 0, behavior: 'instant' }) }, [pathname, hash])
   return null
 }
 
@@ -31,23 +38,10 @@ function ScrollToTop() {
 // `page: true` on its entry in data/nadi.js → nav; navigation then links to it automatically.
 
 export default function App() {
-  const { pathname } = useLocation()
-  // The intro plays once per browser session, and only when the visit starts on the homepage.
-  const [intro, setIntro] = useState(() => pathname === '/' && !introSeen())
-  const [revealed, setRevealed] = useState(() => !intro)
-
-  const reveal = useCallback(() => { setRevealed(true); markIntroSeen() }, [])
-  const done = useCallback(() => setIntro(false), [])
-
-  useEffect(() => {
-    document.documentElement.style.overflow = intro && !revealed ? 'hidden' : ''
-    if (intro && !revealed) window.scrollTo(0, 0)
-  }, [intro, revealed])
-
+  // no loading screen: the page is shown straight away
   return (
-    <IntroContext.Provider value={revealed}>
-      <SmoothScroll paused={intro && !revealed} />
-      {intro && <IntroLoader onReveal={reveal} onDone={done} />}
+    <IntroContext.Provider value={true}>
+      <SmoothScroll paused={false} />
       <ScrollToTop />
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
       <Navbar />
@@ -67,6 +61,7 @@ export default function App() {
         <Route path="/team" element={<Team />} />
         <Route path="*" element={<Navigate to="/" replace />} />
       </Routes>
+      <TopOnReady />
       </Suspense>
       <Footer />
       <ViewCursor />

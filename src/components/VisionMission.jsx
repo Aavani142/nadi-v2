@@ -59,7 +59,7 @@ export default function VisionMission() {
         </ImageReveal>
         <figcaption className="frame flex items-center justify-between py-4 text-[12.5px] text-fg/60">
           <span>Youth for Action volunteers, Thiruvananthapuram</span>
-          <span className="hidden sm:inline">NADI Foundation · Annual Report 2025–2026</span>
+          <span className="hidden sm:inline">NADI Foundation</span>
         </figcaption>
       </figure>
 
@@ -75,7 +75,7 @@ export default function VisionMission() {
             <p className="mt-6 max-w-xl text-[16px] leading-relaxed text-fg/70">
               NADI works to build resilient community structures through professional, measurable development programmes — rooted in empathy, inclusion and social justice.
             </p>
-            <p className="mt-4 text-[12px] text-fg/50">Director's Message, Annual Report 2025–2026 · NADI Foundation pamphlet</p>
+            <p className="mt-4 text-[12px] text-fg/50">Director's Message · NADI Foundation</p>
           </Reveal>
         </div>
       </div>

@@ -17,7 +17,7 @@ export const CHAPTERS = [
     key: 'mission', label: 'Mission', motif: 'compass', statement: org.mission + '.', photo: photos.campus, r: 1.8,
     body: 'Building resilient community structures through professional, measurable development programmes — at the grassroots, held to standards of transparency, accountability and long-term impact.',
   },
-  { key: 'commitment', label: 'Commitment', motif: 'knot', statement: `“${org.commitment}”`, body: "From the Director's Message, NADI Foundation Annual Report 2025–2026.", photo: photos.learningPlay, r: -1.2 },
+  { key: 'commitment', label: 'Commitment', motif: 'knot', statement: `“${org.commitment}”`, body: "From the Director's Message.", photo: photos.learningPlay, r: -1.2 },
 ]
 const N = CHAPTERS.length
 const pad = (n) => String(n).padStart(2, '0')

@@ -77,7 +77,7 @@ function HeadlinePage({ k, onOpen, onPick, current }) {
         <p className="mt-5 text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#A84E42]">{c.outlet || 'Newspaper feature'}</p>
         <h3 className="mt-2 font-display text-[clamp(1.35rem,1.8vw,1.75rem)] leading-[1.1] [display:-webkit-box] [-webkit-box-orient:vertical] [-webkit-line-clamp:3] overflow-hidden">{c.headline}</h3>
         <div className="mt-3 columns-2 gap-5 text-[13px] leading-[1.55] text-[#212D34]/80 [column-rule:1px_solid_rgba(33,45,52,.2)]">
-          <p className="first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-[2.6rem] first-letter:leading-[0.8]">{c.photo.alt}, as reproduced in the NADI Foundation Annual Report 2025–2026.</p>
+          <p className="first-letter:float-left first-letter:mr-1.5 first-letter:font-display first-letter:text-[2.6rem] first-letter:leading-[0.8]">{c.photo.alt}.</p>
           <p className="mt-2">Coverage of Kappiness and NADI Foundation’s work in Kerala’s press.</p>
         </div>
         <button type="button" onClick={() => onOpen(k)} className="mt-3 inline-flex min-h-[40px] items-center self-start text-[13px] font-bold underline decoration-[#A84E42] decoration-2 underline-offset-4">Read the full clipping</button>
@@ -218,10 +218,10 @@ export default function PressReview() {
           <header className="flex flex-col border-t-[3px] border-[#212D34] pt-1 lg:col-span-4">
             <div className="border-t border-[#212D34] pt-3">
               <p className="flex flex-wrap justify-between gap-x-4 text-[11px] font-bold uppercase tracking-[0.16em] text-[#212D34]/70">
-                <span>Annual Report 2025–2026</span><span>Thiruvananthapuram</span>
+                <span>NADI Foundation</span><span>Thiruvananthapuram</span>
               </p>
               <h2 id="pr-title" className="pr-mast mt-3 font-display text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[0.95] tracking-[-0.015em]">In the Press</h2>
-              <p className="mt-3 max-w-[40ch] text-[14px] italic leading-snug text-[#212D34]/75">Coverage of Kappiness and NADI Foundation’s work, as reproduced in the Annual Report.</p>
+              <p className="mt-3 max-w-[40ch] text-[14px] italic leading-snug text-[#212D34]/75">Coverage of Kappiness and NADI Foundation’s work in Kerala’s press.</p>
             </div>
             <div className="pr-index mt-auto hidden pt-6 lg:block">
               <p className="text-[11.5px] font-bold uppercase tracking-[0.16em] text-[#A84E42]">Covered by</p>
