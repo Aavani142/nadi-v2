@@ -1,4 +1,5 @@
-import { useState } from 'react'
+import { useRef, useState } from 'react'
+import { gsap, useGsap } from '../lib/gsap.js'
 import { motion } from 'framer-motion'
 import { Link } from 'react-router-dom'
 import { ArrowUpRight } from 'lucide-react'
@@ -38,18 +39,94 @@ export function Eyebrow({ n, children, className = '', tone = 'text-accent' }) {
   )
 }
 
-export function SdgChips({ list, className = '', light = false }) {
+export function SdgChips({ list, className = '', light = false, size = 'md' }) {
+  const sm = size === 'sm'
+  // Small square tiles in the official goal colours, modelled on the UN SDG icons.
   return (
-    <ul className={`flex flex-wrap items-center gap-1.5 ${className}`} aria-label="Sustainable Development Goals">
+    <ul className={`flex flex-wrap items-stretch gap-1.5 ${className}`} aria-label="Sustainable Development Goals">
       {list.map((n) => (
-        <li key={n} title={`SDG ${n} · ${sdgNames[n]}`}
-          className={`inline-flex items-center gap-1.5 rounded-full border py-1 pl-1 pr-2.5 text-[11px] font-semibold ${light ? 'border-white/20 text-white/80' : 'border-current/15 border-black/10'}`}>
-          <span className="grid h-5 w-5 place-items-center rounded-full text-[10px] font-bold text-white" style={{ background: sdgColors[n] }}>{n}</span>
-          <span className="hidden sm:inline">{sdgNames[n]}</span>
-          <span className="sm:hidden">SDG {n}</span>
+        <li key={n} title={`SDG ${n}: ${sdgNames[n]}`}
+          className={`flex flex-col justify-between text-white ${sm ? 'w-[70px] gap-1 p-1.5' : 'w-[84px] gap-2 p-2 sm:w-[92px]'} ${light ? 'ring-1 ring-white/15' : ''}`}
+          style={{ background: sdgColors[n], minHeight: sm ? 66 : 84 }}>
+          <span className="flex items-baseline gap-1 leading-none">
+            <span className="text-[9px] font-bold tracking-[0.08em] opacity-80">SDG</span>
+            <span className={`font-display leading-none ${sm ? 'text-[1.25rem]' : 'text-[1.6rem]'}`}>{n}</span>
+          </span>
+          <span className={`font-semibold leading-[1.1] ${sm ? 'text-[9px]' : 'text-[10.5px]'}`}>{sdgNames[n]}</span>
         </li>
       ))}
     </ul>
+  )
+}
+
+/**
+ * A programme's steps as a small staircase graph. A line-drawn figure climbs it one step at a time
+ * when it scrolls into view, and each step's name brightens as the figure reaches it; a pennant marks
+ * the top. Without motion (or under reduced motion) the figure simply stands on the top step.
+ */
+const SW = 100, RISE = 19, BASE = 118
+const treadY = (k) => BASE - (k + 1) * RISE
+export function StepPath({ steps, label = 'Steps', color = '#164B72', className = '' }) {
+  const ref = useRef(null)
+  const n = steps.length
+  const W = n * SW
+  let d = `M0 ${BASE}`
+  steps.forEach((_, k) => { d += ` L${k * SW} ${treadY(k)} L${(k + 1) * SW} ${treadY(k)}` })
+  const fx = (k) => k * SW + SW / 2, fy = (k) => treadY(k)
+
+  useGsap(ref, () => {
+    const q = gsap.utils.selector(ref.current)
+    const fig = q('.sp-fig')[0], legs = q('.sp-leg'), names = q('.sp-name')
+    gsap.set(fig, { x: fx(0), y: fy(0) })
+    gsap.set(names, { opacity: 0.4 })
+    gsap.set(names[0], { opacity: 1 })
+    gsap.set(q('.sp-flag'), { scaleY: 0, transformOrigin: '50% 100%' })
+    const tl = gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 80%', once: true }, delay: 0.3 })
+    tl.from(q('.sp-stair'), { drawSVG: '0%', duration: 1.1, ease: 'power2.inOut' })
+    for (let k = 1; k < n; k++) {
+      const at = `step${k}`
+      tl.addLabel(at, k === 1 ? '+=0.15' : '+=0.25')
+        .to(fig, { x: fx(k), duration: 0.6, ease: 'sine.inOut' }, at)
+        .to(fig, { y: fy(k) - 9, duration: 0.3, ease: 'power2.out' }, at)
+        .to(fig, { y: fy(k), duration: 0.3, ease: 'power2.in' }, `${at}+=0.3`)
+        .to(legs, { rotate: (i) => (i ? -22 : 22), duration: 0.3, yoyo: true, repeat: 1, ease: 'sine.inOut', transformOrigin: '50% 0%' }, at)
+        .to(names[k], { opacity: 1, duration: 0.35 }, `${at}+=0.35`)
+    }
+    tl.to(q('.sp-flag'), { scaleY: 1, duration: 0.5, ease: 'back.out(2)' }, '+=0.05')
+  })
+
+  return (
+    <figure ref={ref} className={`w-full max-w-[400px] ${className}`}>
+      <svg viewBox={`-4 -6 ${W + 8} ${BASE + 30}`} className="block w-full overflow-visible" role="img" aria-label={`${label}: ${steps.join(', ')}`}>
+        <path d={`${d} L${W} ${BASE} Z`} fill={color} fillOpacity="0.1" />
+        <path className="sp-stair" d={d} fill="none" stroke={color} strokeWidth="2" strokeLinejoin="round" />
+        <line x1="0" y1={BASE} x2={W} y2={BASE} stroke={color} strokeOpacity="0.35" strokeWidth="1" />
+        {steps.map((f, k) => {
+          const words = f.split(' ')
+          return (
+            <text key={f} className="sp-name" x={k * SW + 7} y={treadY(k) + 17} fill={color} style={{ fontSize: 13, fontWeight: 700 }}>
+              {words.length > 1 && f.length > 11
+                ? words.map((w, j) => <tspan key={j} x={k * SW + 7} dy={j ? 14 : 0}>{w}</tspan>)
+                : f}
+            </text>
+          )
+        })}
+        {/* pennant at the top */}
+        <g className="sp-flag" transform={`translate(${W - 14} ${treadY(n - 1)})`}>
+          <line x1="0" y1="0" x2="0" y2="-30" stroke={color} strokeWidth="1.6" />
+          <path d="M0 -30 L14 -25 L0 -20 Z" fill="#E99A91" />
+        </g>
+        {/* the climber: a plain line pictogram */}
+        <g className="sp-fig" transform={`translate(${fx(n - 1) - 20} ${fy(n - 1)})`} stroke={color} strokeWidth="2.2" strokeLinecap="round" fill="none">
+          <circle cx="0" cy="-27" r="4.2" fill={color} stroke="none" />
+          <line x1="0" y1="-21" x2="0" y2="-10" />
+          <line x1="0" y1="-18" x2="-5" y2="-12" />
+          <line x1="0" y1="-18" x2="5" y2="-13" />
+          <line className="sp-leg" x1="0" y1="-10" x2="-3.5" y2="0" />
+          <line className="sp-leg" x1="0" y1="-10" x2="3.5" y2="0" />
+        </g>
+      </svg>
+    </figure>
   )
 }
 
@@ -60,17 +137,18 @@ export function PillLink({ href, to, children, variant = 'blue', className = '',
     ivory: 'bg-ivory text-blue-night hover:bg-white',
     ghost: 'border border-white/30 text-white hover:bg-white hover:text-blue-night',
     ink: 'bg-fg text-ivory hover:bg-blue-deep',
-    mustard: 'bg-mustard text-navy-deep hover:bg-mustard-light',
+    mustard: 'bg-mustard text-forest hover:bg-mustard-light',
+    coral: 'bg-coral text-forest hover:bg-[#F0B0A8]',
     forest: 'bg-forest text-ivory hover:bg-forest-deep',
     'ghost-ink': 'border border-fg/25 text-fg hover:bg-fg hover:text-ivory',
   }[variant]
-  const cls = `group inline-flex min-h-[48px] items-center gap-3 rounded-full py-2 pl-6 pr-2 text-[14px] font-semibold transition-[color,background-color,border-color,transform] duration-300 active:scale-[0.97] ${v} ${className}`
+  const cls = `group inline-flex min-h-[48px] items-center gap-3 rounded-full py-1.5 pl-6 pr-1.5 text-[14.5px] font-bold transition-[color,background-color,border-color] duration-300 ${v} ${className}`
   const Tag = to ? Link : 'a'
   const target = to ? { to } : { href, ...(external ? { target: '_blank', rel: 'noopener noreferrer' } : {}) }
   return (
     <Tag {...target} {...rest} className={cls}>
       <span>{children}</span>
-      <span className="relative grid h-9 w-9 place-items-center overflow-hidden rounded-full" style={{ background: 'color-mix(in srgb, currentColor 14%, transparent)' }}>
+      <span className="relative grid h-[36px] w-[36px] place-items-center overflow-hidden rounded-full" style={{ background: 'color-mix(in srgb, currentColor 16%, transparent)' }}>
         <ArrowUpRight size={16} className="transition-transform duration-500 ease-out group-hover:-translate-y-6 group-hover:translate-x-6" />
         <ArrowUpRight size={16} className="absolute -translate-x-6 translate-y-6 transition-transform duration-500 ease-out group-hover:translate-x-0 group-hover:translate-y-0" />
       </span>
@@ -113,7 +191,7 @@ export function sinePath(w, h, cycles, amp, phase = 0) {
 }
 
 /** Flowing contour lines drawn from the logo's two waves, as a slowly drifting band. */
-export function RiverLines({ className = '', colors = ['#3F7290', '#76B2E0', '#DCEAF4'], width = 1.4, draw = true, show = true, delay = 0, count = 2 }) {
+export function RiverLines({ className = '', colors = ['#164B72', '#76B2E0', '#DCEAF4'], width = 1.4, draw = true, show = true, delay = 0, count = 2 }) {
   const W = 2880, H = 160
   const specs = [[4, 26, 0], [4, 18, 0.9], [2, 30, 2.1], [6, 12, 3.3]].slice(0, count)
   return (

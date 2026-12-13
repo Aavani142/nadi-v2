@@ -46,19 +46,19 @@ function KeralaMap({ active, onPick, wide }) {
 
       <g className="km-shape">
         {/* the sheet's shadow, then the cut sheet with its paper edge */}
-        <path d={KERALA} transform="translate(7 10)" fill="#1C3557" opacity="0.13" />
-        <path d={KERALA} fill="#B2583A" stroke="#FFF8EF" strokeWidth="3.5" strokeLinejoin="round" />
+        <path d={KERALA} transform="translate(7 10)" fill="#183D31" opacity="0.13" />
+        <path d={KERALA} fill="#164B72" stroke="#FFFFFF" strokeWidth="3.5" strokeLinejoin="round" />
       </g>
 
-      <path d={ROUTE} fill="none" stroke="#FFF8EF" strokeWidth="2.2" strokeDasharray="5 6" strokeLinecap="round" mask="url(#km-route-mask)" />
+      <path d={ROUTE} fill="none" stroke="#FFFFFF" strokeWidth="2.2" strokeDasharray="5 6" strokeLinecap="round" mask="url(#km-route-mask)" />
 
       {places.map((p) => {
         const on = p.id === active
         return (
           <g key={p.id} className="km-pin cursor-pointer" onClick={() => onPick(p.id)}>
             <circle cx={p.x} cy={p.y} r="18" fill="transparent" />
-            {on && <circle className="km-ring" cx={p.x} cy={p.y} r="11" fill="none" stroke="#F4B98A" strokeWidth="2" />}
-            <circle cx={p.x} cy={p.y} r={on ? 8 : 5.5} fill={on ? '#1C3557' : '#FFF8EF'} stroke={on ? '#F4B98A' : '#1C3557'} strokeWidth={on ? 3 : 2.4}
+            {on && <circle className="km-ring" cx={p.x} cy={p.y} r="11" fill="none" stroke="#E9D47E" strokeWidth="2" />}
+            <circle cx={p.x} cy={p.y} r={on ? 8 : 5.5} fill={on ? '#183D31' : '#FFFFFF'} stroke={on ? '#E9D47E' : '#183D31'} strokeWidth={on ? 3 : 2.4}
               style={{ transition: 'r .45s cubic-bezier(.16,1,.3,1), fill .3s' }} />
           </g>
         )
@@ -70,7 +70,7 @@ function KeralaMap({ active, onPick, wide }) {
         return (
           <text key={p.id} className="km-label cursor-pointer" onClick={() => onPick(p.id)}
             x={right ? p.x + 15 : p.x - 15} y={p.y + (right ? 14 : 6)} textAnchor={right ? 'start' : 'end'}
-            fill={on ? '#1C3557' : 'rgba(28,53,87,.62)'} stroke="#F6EFE4" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round"
+            fill={on ? '#183D31' : 'rgba(2,31,63,.62)'} stroke="#F7F5EF" strokeWidth="5" paintOrder="stroke" strokeLinejoin="round"
             style={{ font: `800 ${on ? 19 : 16}px Archivo, system-ui, sans-serif`, letterSpacing: '-0.02em', transition: 'fill .3s, font-size .3s' }}>
             {p.name}
           </text>
@@ -95,7 +95,7 @@ function Detail({ p }) {
             : 'text-[clamp(2.1rem,9vw,3.6rem)] lg:text-[clamp(2.3rem,3.6vw,3.6rem)]'}`}>
             <motion.span className="block" variants={{ hide: { y: '105%' }, show: { y: 0, transition: { duration: 0.9, ease: [0.16, 1, 0.3, 1] } } }}>{p.name}</motion.span>
           </h3>
-          <motion.span aria-hidden="true" className="mt-4 block h-[3px] w-24 origin-left rounded-full bg-[#F2B27E]"
+          <motion.span aria-hidden="true" className="mt-4 block h-[3px] w-24 origin-left rounded-full bg-[#EFEBE0]"
             variants={{ hide: { scaleX: 0 }, show: { scaleX: 1, transition: { duration: 0.9, delay: 0.15, ease: [0.76, 0, 0.24, 1] } } }} />
           <ul className="mt-6 grid gap-5">
             {p.work.map((w, i) => (

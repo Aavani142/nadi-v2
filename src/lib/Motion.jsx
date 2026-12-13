@@ -61,17 +61,31 @@ export function Parallax({ children, offset = 60, className = '' }) {
  * down as it scrolls in: it rises with a slight tilt that settles flat, the picture easing in beneath.
  * The same gesture as the landing's paper layers rising into place.
  */
-export function ImageReveal({ children, className = '', delay = 0 }) {
-  // a curtain reveal: the frame wipes open from the bottom while the picture settles from a slow zoom.
+// three ways a photograph opens: up from the bottom, across from the side, or on a diagonal
+const WIPES = [
+  { from: 'polygon(0% 100%, 100% 100%, 100% 100%, 0% 100%)', to: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
+  { from: 'polygon(0% 0%, 0% 0%, 0% 100%, 0% 100%)', to: 'polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%)' },
+  { from: 'polygon(0% 100%, 0% 100%, 0% 100%, 0% 100%)', to: 'polygon(0% -60%, 160% 0%, 100% 100%, 0% 100%)' },
+]
+let wipeCount = 0
+export function ImageReveal({ children, className = '', delay = 0, parallax = true }) {
+  // A photograph opens (one of three wipes, varied down the page), settles from a slow zoom while it
+  // develops from black-and-white into colour, then drifts a little against the scroll.
   // The in-view trigger sits on the unclipped outer box — Chrome never reports a fully clipped element as visible.
+  const ref = useRef(null)
+  const [w] = useState(() => WIPES[wipeCount++ % WIPES.length])
+  const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'end start'] })
+  const y = useTransform(scrollYProgress, [0, 1], parallax ? ['-5%', '5%'] : ['0%', '0%'])
   return (
-    <motion.div data-cursor="View" className={`${/\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'} ${className}`}
-      initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.1 }}>
+    <motion.div ref={ref} data-cursor="View" className={`group ${/\b(absolute|fixed|sticky)\b/.test(className) ? '' : 'relative'} ${className}`}
+      initial="hidden" whileInView="show" viewport={{ once: true, amount: 0.15 }}>
       <motion.div className="absolute inset-0 overflow-hidden" style={{ borderRadius: 'inherit' }}
-        variants={{ hidden: { clipPath: 'inset(100% 0% 0% 0%)' }, show: { clipPath: 'inset(0% 0% 0% 0%)', transition: { duration: 1.5, delay, ease: [0.76, 0, 0.24, 1] } } }}>
-        <motion.div className="h-full w-full"
-          variants={{ hidden: { scale: 1.28 }, show: { scale: 1, transition: { duration: 2, delay: delay + 0.15, ease: [0.16, 1, 0.3, 1] } } }}>
-          {children}
+        variants={{ hidden: { clipPath: w.from }, show: { clipPath: w.to, transition: { duration: 1.4, delay, ease: [0.76, 0, 0.24, 1] } } }}>
+        <motion.div className="absolute inset-x-0 -inset-y-[6%]" style={{ y }}>
+          <motion.div className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]"
+            variants={{ hidden: { scale: 1.3, filter: 'grayscale(1) contrast(1.1)' }, show: { scale: 1, filter: 'grayscale(0) contrast(1)', transition: { scale: { duration: 2.2, delay: delay + 0.1, ease: [0.16, 1, 0.3, 1] }, filter: { duration: 1.8, delay: delay + 0.5, ease: 'easeOut' } } } }}>
+            {children}
+          </motion.div>
         </motion.div>
       </motion.div>
     </motion.div>

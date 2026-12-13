@@ -31,13 +31,13 @@ export default function VisionMissionScroll({ id }) {
 
     gsap.set(labels, { yPercent: (i) => (i ? 110 : 0) })
     gsap.set([...states, ...bodies, ...nums], { autoAlpha: (i, el) => (Number(el.dataset.i) ? 0 : 1) })
-    gsap.set(shots, { autoAlpha: (i) => (i ? 0 : 1), rotate: (i) => CHAPTERS[i].r })
+    gsap.set(shots, { autoAlpha: (i) => (i ? 0 : 1), rotate: 0 })
     gsap.set(motifs, { autoAlpha: (i) => (i ? 0 : 1) })
 
     // as the section rises into view: the first photograph and emblem are laid down
     gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top 85%', end: 'top top', scrub: 0.6 } })
       .from(motifs[0], { autoAlpha: 0, y: 30, rotate: -8, ease: 'power2.out', duration: 0.5 }, 0.2)
-      .from(shots[0], { y: 80, rotate: CHAPTERS[0].r - 6, autoAlpha: 0, ease: 'power2.out', duration: 0.6 }, 0.1)
+      .from(shots[0], { y: 80,  autoAlpha: 0, ease: 'power2.out', duration: 0.6 }, 0.1)
       .from(labels[0], { yPercent: 110, ease: 'power2.out', duration: 0.5 }, 0.3)
 
     const tl = gsap.timeline({
@@ -52,8 +52,8 @@ export default function VisionMissionScroll({ id }) {
         .to([states[i - 1], bodies[i - 1], nums[i - 1]], { autoAlpha: 0, y: -18, duration: 0.25 }, at)
         .fromTo([states[i], bodies[i], nums[i]], { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, at + 0.25)
         // the next photograph falls onto the pile, turning as it lands
-        .fromTo(shots[i], { autoAlpha: 0, y: () => -window.innerHeight * 0.55, rotate: CHAPTERS[i].r + (i % 2 ? 9 : -9) },
-          { autoAlpha: 1, y: 0, rotate: CHAPTERS[i].r, duration: 0.5, ease: 'power2.out' }, at + 0.05)
+        .fromTo(shots[i], { autoAlpha: 0, y: () => -window.innerHeight * 0.55, rotate: 0 },
+          { autoAlpha: 1, y: 0, rotate: 0, duration: 0.5, ease: 'power2.out' }, at + 0.05)
         .to(shots[i - 1], { scale: 0.96, duration: 0.5 }, at + 0.1)
         // the chapter's emblem is laid down over the last
         .to(motifs[i - 1], { autoAlpha: 0, y: -16, duration: 0.25 }, at)
@@ -72,12 +72,12 @@ export default function VisionMissionScroll({ id }) {
           {/* the pile of photographs, and the chapter's number beside it */}
           <div className="relative grid min-h-0 flex-1 grid-cols-[30%_1fr] items-center gap-3 sm:gap-6 lg:order-2 lg:col-span-6 lg:h-[64svh] lg:flex-none lg:grid-cols-[34%_1fr]">
             <div className="vm-mark relative aspect-square w-full self-center" aria-hidden="true">
-              {CHAPTERS.map((c, i) => <span key={c.key} className="vm-emb display absolute inset-0 grid place-items-center text-[clamp(4.6rem,26vw,14rem)] leading-none" style={{ color: 'transparent', WebkitTextStroke: '1.5px rgb(var(--c-accent))' }}>{pad(i + 1)}</span>)}
+              {CHAPTERS.map((c, i) => <span key={c.key} className="vm-emb display absolute inset-0 grid place-items-center text-[clamp(3.6rem,19vw,10rem)] leading-none" style={{ color: 'transparent', WebkitTextStroke: '1.5px rgb(var(--c-accent))' }}>{pad(i + 1)}</span>)}
             </div>
             <div className="relative h-full max-h-[min(38svh,420px)] min-h-[180px] sm:max-h-[min(46svh,560px)] lg:max-h-none">
               {CHAPTERS.map((c, i) => (
                 <figure key={c.key} className="vm-shot paper-lift absolute inset-0 will-change-transform" style={{ zIndex: i }}>
-                  <div className="h-full w-full bg-[#FCF8F1] p-1.5 sm:p-2.5">
+                  <div className="h-full w-full bg-[#F7F5EF] p-1.5 sm:p-2.5">
                     <div className="h-full w-full overflow-hidden"><Img photo={c.photo} sizes="(min-width:1024px) 34vw, 64vw" alt="" /></div>
                   </div>
                 </figure>
@@ -88,7 +88,7 @@ export default function VisionMissionScroll({ id }) {
           {/* the words */}
           <div className="relative mt-[clamp(18px,3.4svh,40px)] lg:order-1 lg:col-span-6 lg:mt-0">
             <div className="flex items-center gap-4">
-              <p className="folio flex items-center gap-3 whitespace-nowrap text-accent"><span className="tabular-nums">N° 02</span><span aria-hidden="true" className="h-px w-6 bg-current opacity-60" /><span>Who we are</span></p>
+              <p className="folio flex items-center gap-3 whitespace-nowrap text-accent"><span aria-hidden="true" className="h-[3px] w-8 bg-[#E9D47E]" /><span>Who we are</span></p>
               <span aria-hidden="true" className="relative h-px flex-1 bg-heading/15"><span className="vm-progress absolute inset-0 origin-left scale-x-0 bg-accent" /></span>
               <p className="eyebrow whitespace-nowrap tabular-nums text-heading/60">
                 <span className="relative inline-block">{CHAPTERS.map((c, i) => <span key={c.key} data-i={i} className="vm-num absolute left-0 top-0">{pad(i + 1)}</span>)}<span className="invisible">00</span></span> / {pad(N)}
@@ -97,14 +97,14 @@ export default function VisionMissionScroll({ id }) {
             <p className="eyebrow mt-4 text-heading/55 lg:mt-8">Our</p>
             <div className="relative mt-1 overflow-hidden pb-[0.06em]">
               {CHAPTERS.map((c, i) => (
-                <p key={c.key} className={`vm-label display uppercase leading-[0.86] text-heading text-[clamp(3rem,15.5vw,8.6rem)] lg:text-[clamp(4rem,7.4vw,8.6rem)] ${i ? 'absolute inset-x-0 top-0' : ''}`}
+                <p key={c.key} className={`vm-label display uppercase leading-[0.86] text-heading fs-h2 ${i ? 'absolute inset-x-0 top-0' : ''}`}
                   style={{ fontVariationSettings: "'wdth' 72" }}>{c.label}</p>
               ))}
             </div>
             <div className="relative mt-3 min-h-[4.7em] text-[clamp(1.45rem,5.6vw,2.6rem)] lg:mt-6">
               {CHAPTERS.map((c, i) => (
                 <p key={c.key} data-i={i} className="vm-state absolute inset-x-0 top-0 font-serif leading-[1.08] text-heading">
-                  {i === 2 ? c.statement : <><span className="italic text-accent">{c.statement.split(' ')[0]}</span> {c.statement.split(' ').slice(1).join(' ')}</>}
+                  {i === 2 ? c.statement : <><span className="text-accent">{c.statement.split(' ')[0]}</span> {c.statement.split(' ').slice(1).join(' ')}</>}
                 </p>
               ))}
             </div>
@@ -121,11 +121,11 @@ export default function VisionMissionScroll({ id }) {
         {CHAPTERS.map((c) => (
           <article key={c.key} className="mt-12 grid gap-6 border-t border-heading/15 pt-8 md:grid-cols-2">
             <div>
-              <p className="display text-[clamp(2.8rem,10vw,5rem)] uppercase leading-none text-heading">{c.label}</p>
+              <p className="display fs-h3 uppercase leading-none text-heading">{c.label}</p>
               <p className="mt-4 font-serif text-[1.7rem] leading-tight text-heading">{c.statement}</p>
               <p className="mt-3 text-[15px] leading-relaxed text-fg/70">{c.body}</p>
             </div>
-            <div className="paper-lift aspect-[4/3] bg-[#FCF8F1] p-2"><Img photo={c.photo} sizes="(min-width:768px) 45vw, 92vw" alt="" /></div>
+            <div className="paper-lift aspect-[4/3] bg-[#F7F5EF] p-2"><Img photo={c.photo} sizes="(min-width:768px) 45vw, 92vw" alt="" /></div>
           </article>
         ))}
       </div>

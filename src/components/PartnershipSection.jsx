@@ -20,48 +20,48 @@ export default function PartnershipSection({ n = '11' }) {
   }
 
   return (
-    <section id="support" aria-label="Donate and support NADI" className="g-terracotta relative overflow-hidden pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32 lg:pt-40">
+    <section id="support" aria-label="Donate and support NADI" className="g-terracotta relative overflow-hidden pb-24 pt-24 text-[#183D31] sm:pt-32 lg:pb-32 lg:pt-40">
       <PaperBackdrop tone="dark" seed={13} />
       <div className="frame relative">
         <ThreadHead layout="poster" n={n} label="Donate & support" motif="heart" lines={['Support the', 'next wave of change.']}
           >
-          <p className="display text-[1.6rem] leading-tight text-white" style={{ fontVariationSettings: "'wdth' 90" }}>Progress begins when people come together.</p>
-          <p className="mt-4 text-[15.5px] leading-relaxed text-ivory/80">
+          <p className="display text-[1.6rem] leading-tight text-[#183D31]" style={{ fontVariationSettings: "'wdth' 90" }}>Progress begins when people come together.</p>
+          <p className="mt-4 text-[15.5px] leading-relaxed text-[#183D31]/80">
             Students, volunteers, organisations, institutions and partners — there is a place for you in meaningful community development. Reach out to our main office to explore partnership avenues, support our local programmes, or connect with a regional branch near you.
           </p>
         </ThreadHead>
 
         <Reveal className="mt-12 flex flex-wrap items-center justify-center gap-3 sm:gap-4">
           <span className="relative inline-block">
-            <PillLink to="/donate" variant="ivory">Donate to NADI</PillLink>
+            <PillLink to="/donate" variant="ink">Donate to NADI</PillLink>
           </span>
-          <PillLink href={ctas.volunteer.href} variant="ghost">{ctas.volunteer.label}</PillLink>
-          <PillLink href={ctas.partner.href} variant="ghost">{ctas.partner.label}</PillLink>
-          <a href={`tel:+91${contact.phone}`} className="ml-1 inline-flex min-h-[48px] items-center gap-2 text-[14px] font-semibold text-ivory/80 hover:text-white">
+          <PillLink href={ctas.volunteer.href} variant="ghost-ink">{ctas.volunteer.label}</PillLink>
+          <PillLink href={ctas.partner.href} variant="ghost-ink">{ctas.partner.label}</PillLink>
+          <a href={`tel:+91${contact.phone}`} className="ml-1 inline-flex min-h-[48px] items-center gap-2 text-[14px] font-semibold text-[#183D31]/80 hover:text-[#183D31]">
             <Phone size={15} /> {contact.phoneDisplay}
           </a>
         </Reveal>
 
         {/* Engagement frameworks [pamphlet] */}
         <div ref={listRef} onMouseMove={fine ? move : undefined} onMouseLeave={() => setHover(null)} className="relative mt-20 lg:mt-28">
-          <p className="eyebrow mb-4 text-ivory/80">Engagement frameworks</p>
-          <ul className="border-t border-white/20">
+          <p className="eyebrow mb-4 text-[#183D31]/80">Engagement frameworks</p>
+          <ul className="border-t border-[#183D31]/25">
             {frameworks.map((f, k) => (
-              <li key={f.k} onMouseEnter={() => setHover(k)} className="border-b border-white/20">
+              <li key={f.k} onMouseEnter={() => setHover(k)} className="border-b border-[#183D31]/25">
                 <a href={ctas[f.cta].href} className="group grid grid-cols-[2.5rem_1fr_auto] items-baseline gap-x-4 gap-y-2 py-7 sm:grid-cols-[3.5rem_1fr_1fr_auto] lg:py-9">
-                  <span className="text-[12px] font-semibold tabular-nums text-mustard-light/90">0{k + 1}</span>
+                  <span className="text-[12px] font-semibold tabular-nums text-[#164B72]">0{k + 1}</span>
                   <span>
                     <span className="block font-display text-[clamp(1.7rem,3.4vw,3.2rem)] font-bold leading-none tracking-[-0.04em] transition-transform duration-500 ease-out group-hover:translate-x-3">{f.k}</span>
-                    <span className="eyebrow mt-3 block text-mustard-light/90">{f.for}</span>
+                    <span className="eyebrow mt-3 block text-[#164B72]">{f.for}</span>
                   </span>
-                  <span className="col-span-2 col-start-2 max-w-md text-[15px] leading-relaxed text-ivory/75 sm:col-span-1 sm:col-start-3">{f.text}</span>
+                  <span className="col-span-2 col-start-2 max-w-md text-[15px] leading-relaxed text-[#183D31]/75 sm:col-span-1 sm:col-start-3">{f.text}</span>
                   {/* touch screens: the photo the cursor would reveal on desktop, revealed in place */}
                   {!fine && (
                     <ImageReveal className="col-span-2 col-start-2 mt-3 aspect-[16/9] max-w-md rounded-[14px] sm:col-start-3 sm:col-span-1">
                       <Img photo={f.photo} sizes="(min-width:640px) 40vw, 80vw" className="transition-transform duration-700 group-active:scale-[1.04]" />
                     </ImageReveal>
                   )}
-                  <span className="row-start-1 col-start-3 grid h-11 w-11 place-items-center rounded-full border border-white/30 transition-colors duration-300 group-hover:bg-white group-hover:text-accent sm:col-start-4">
+                  <span className="row-start-1 col-start-3 grid h-11 w-11 place-items-center rounded-full border border-[#183D31]/25 transition-colors duration-300 group-hover:bg-[#183D31] group-hover:text-white sm:col-start-4">
                     <ArrowUpRight size={18} />
                   </span>
                 </a>
@@ -84,7 +84,7 @@ export default function PartnershipSection({ n = '11' }) {
           )}
         </div>
 
-        <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] text-ivory/80">
+        <p className="mt-10 flex flex-wrap gap-x-6 gap-y-2 text-[12.5px] text-[#183D31]/80">
           <span>12A &amp; 80G certified NGO</span>
           <span>ISO 9001:2015 certified</span>
           <span>Reg. No. TVM/TC/668/2022</span>

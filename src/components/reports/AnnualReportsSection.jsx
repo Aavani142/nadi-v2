@@ -40,7 +40,7 @@ export default function AnnualReportsSection() {
         <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
             <p className="eyebrow flex items-center gap-3 text-accent"><span aria-hidden="true" className="h-px w-8 bg-current" />Transparency</p>
-            <h2 id="reports-title" className="display mt-6 text-[clamp(2.6rem,6vw,5.8rem)] leading-[0.9] text-heading">
+            <h2 id="reports-title" className="display mt-6 fs-h2 leading-[0.9] text-heading">
               <span className="block overflow-hidden pb-[0.05em]"><span className="rp-line block">Annual reports</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span className="rp-line accent block text-accent">&amp; publications.</span></span>
             </h2>

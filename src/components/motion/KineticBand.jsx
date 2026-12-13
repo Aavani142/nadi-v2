@@ -10,10 +10,10 @@ import { gsap, useGsap, ScrollTrigger } from '../../lib/gsap.js'
  * tone: 'terracotta' | 'ink' | 'saffron' | 'paper' — one of the site's colour fields.
  */
 const TONES = {
-  terracotta: { bg: '#B2583A', fg: '#FFF4E8', line: '#F7D3A0', dot: '#F7D3A0' },
-  ink: { bg: '#1C3557', fg: '#FFF8EF', line: '#F4B98A', dot: '#F2B27E' },
-  saffron: { bg: '#F2B27E', fg: '#1C3557', line: '#8F4329', dot: '#B2583A' },
-  paper: { bg: '#F6EFE4', fg: '#1C3557', line: '#B2583A', dot: '#B2583A' },
+  terracotta: { bg: '#164B72', fg: '#FFF4E8', line: '#F2E4A6', dot: '#F2E4A6' },
+  ink: { bg: '#183D31', fg: '#FFFFFF', line: '#E9D47E', dot: '#EFEBE0' },
+  saffron: { bg: '#EFEBE0', fg: '#183D31', line: '#123D5E', dot: '#164B72' },
+  paper: { bg: '#F7F5EF', fg: '#183D31', line: '#164B72', dot: '#164B72' },
 }
 
 function Row({ words, outline, t, className = '' }) {

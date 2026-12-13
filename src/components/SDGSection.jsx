@@ -63,7 +63,7 @@ export default function SDGSection() {
       <div className="mx-auto max-w-[1600px]">
         <SectionHead label="Sustainable Development Goals" />
         <div className="mt-10 grid gap-6 lg:grid-cols-12">
-          <SplitWords text="Goals we report under" className="font-display text-5xl font-extrabold leading-[0.95] tracking-[-0.03em] sm:text-7xl lg:col-span-8" />
+          <SplitWords text="Goals we report under" className="display fs-h2 leading-[0.9] lg:col-span-8" />
           <p className="text-lg text-ink/70 lg:col-span-3 lg:col-start-10">NADI’s initiatives contribute to these United Nations Sustainable Development Goals.</p>
         </div>
 

@@ -10,10 +10,10 @@ export default {
            One deep institutional blue, warm off-white & white grounds, soft greys and a muted blue.
            Older token names (forest / mustard / terracotta) are kept as ALIASES into this blue system
            so every component follows the same restrained palette. */
-        ivory: '#F6EFE4', // warm off-white ground
-        cream: '#EDE2D2', // soft grey surface
-        sand: '#DECFBA', // grey rule / placeholder
-        ink: '#2C2830', // body text
+        ivory: '#F7F5EF', // warm ivory ground
+        cream: '#EFEBE0', // deeper ivory surface
+        sand: '#DAD4C4', // rule / placeholder
+        ink: '#212D34', // body text
         navy: { DEFAULT: v('navy'), deep: v('navy-deep') }, // institutional dark sections (lifted slightly in dark mode)
         /* Theme-aware semantic tokens — values live in src/index.css (:root + prefers-color-scheme: dark) */
         page: v('page'), // page ground
@@ -25,23 +25,23 @@ export default {
         heading: v('heading'), // headings on page grounds
         accent: v('accent'), // brand blue as text/accents on page grounds
         /* Festival accents — used selectively (event categories, frames, highlights). Same in both themes. */
-        sun: '#F5B301',
-        coral: '#EE5A3B',
+        sun: '#E9D47E', ochre: '#E9D47E', aqua: '#A8D8D0', sage: '#B8C5B2', rose: '#E99A91',
+        coral: '#E99A91',
         leaf: '#1E9E62',
         berry: '#C23B7A',
         sky: '#3F7290',
         blue: {
-          DEFAULT: '#4C6A96', // primary — river blue at dusk, from the landing's water
-          wave: '#3F7290', // river teal
-          mist: '#A8B6CC', // dusk haze
-          haze: '#F2E4D2', // warm paper tint
-          deep: '#1C3557',
-          night: '#14243A',
+          DEFAULT: '#164B72', // Nadi blue
+          wave: '#164B72',
+          mist: '#A8D8D0',
+          haze: '#EFEBE0',
+          deep: '#183D31',
+          night: '#10291F',
         },
         // aliases → blue system
-        forest: { DEFAULT: '#2C4838', deep: '#1F3529', light: '#B9C8A6' },
-        mustard: { DEFAULT: '#F2C9A0', light: '#F7DFC4' }, // light muted blue: CTAs & accents on dark grounds
-        terracotta: { DEFAULT: '#B2583A', deep: '#8F4329' }, // eyebrows & accents on light grounds
+        forest: { DEFAULT: '#183D31', deep: '#10291F', light: '#B8C5B2' },
+        mustard: { DEFAULT: '#E9D47E', light: '#F2E4A6' }, // light muted blue: CTAs & accents on dark grounds
+        terracotta: { DEFAULT: '#A84E42', deep: '#8C3F35' }, // eyebrows & accents on light grounds
         // Legacy tokens kept so pre-existing (unused) components still compile
         nadi: {
           deep: '#175B91', royal: '#216FA5', cream: '#FFFBEA', off: '#F8F7F1',
@@ -50,11 +50,11 @@ export default {
         },
       },
       fontFamily: {
-        serif: ['"Instrument Serif"', 'Georgia', 'serif'],
-        sans: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
-        body: ['"Instrument Sans"', 'system-ui', 'sans-serif'],
-        display: ['Archivo', 'system-ui', 'sans-serif'],
-        mono: ['"IBM Plex Mono"', 'ui-monospace', 'monospace'],
+        serif: ['"DM Serif Display"', 'Georgia', 'serif'],
+        sans: ['Manrope', 'system-ui', 'sans-serif'],
+        body: ['Manrope', 'system-ui', 'sans-serif'],
+        display: ['"DM Serif Display"', 'Georgia', 'serif'],
+        mono: ['Manrope', 'system-ui', 'sans-serif'],
       },
       maxWidth: { frame: '1440px' },
       transitionTimingFunction: { out: 'cubic-bezier(0.22, 1, 0.36, 1)', inout: 'cubic-bezier(0.76, 0, 0.24, 1)' },

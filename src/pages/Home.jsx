@@ -1,12 +1,11 @@
 import { useEffect } from 'react'
 import { useLocation } from 'react-router-dom'
-import NadiHero from '../components/NadiHero.jsx'
+import WaterHero from '../components/hero/WaterHero.jsx'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
-import KineticBand from '../components/motion/KineticBand.jsx'
 import PhotoRiver from '../components/motion/PhotoRiver.jsx'
 
 // the grounds of the section each seam rises into (see the g-* tokens in index.css and tailwind.config.js)
-const IVORY = 'rgb(246 239 228)', NAVY_DEEP = 'rgb(66 84 124)', NAVY = 'rgb(78 98 140)', BLUE = '#4A5E88', DONATE = '#4C6A96', PAPER = '#FCF8F1'
+const IVORY = '#F7F5EF', NAVY_DEEP = '#183D31', NAVY = '#164B72', BLUE = '#164B72', DONATE = '#164B72', PAPER = '#F7F5EF'
 import VisionMissionScroll from '../components/VisionMissionScroll.jsx'
 import FocusSection from '../components/FocusSection.jsx'
 import InitiativesSection, { scrollToInitiative } from '../components/InitiativesSection.jsx'
@@ -14,6 +13,7 @@ import DirectorSection from '../components/DirectorSection.jsx'
 import SDGExperience from '../components/sdg/SDGExperience.jsx'
 import EventsSection from '../components/events/EventsSection.jsx'
 import ImpactSection from '../components/ImpactSection.jsx'
+import KeralaMapExperience from '../components/keralamap/KeralaMapExperience.jsx'
 import NetworkSection from '../components/NetworkSection.jsx'
 import StoriesSection from '../components/StoriesSection.jsx'
 import SupportSection from '../components/PartnershipSection.jsx'
@@ -63,32 +63,31 @@ export default function Home() {
     <main id="main">
       {/* each section rises over the last as a cut-paper ridgeline — the landing's hills, carried down the page */}
       <SeamDefs />
-      <NadiHero />
+      <WaterHero />
       <PaperSeam to={IVORY} seed={2} />
       {/* 02 · who we are — straight after the landing, on its own paper; it rises out of the landing as the next sheet of paper */}
       <VisionMissionScroll id="vision" />
-      <PaperSeam to="#B2583A" seed={21} />
-      <KineticBand tone="terracotta" words={["Mental health","Tribal education","Youth action","Community care"]} words2={["Equity","Equality","Innovation","Since 2022"]} label="What NADI works on" />
-      <PaperSeam to={IVORY} seed={22} />
+      <PaperSeam to={BLUE} seed={22} />
       <FocusSection />
+      <PaperSeam to={IVORY} seed={17} />
       <InitiativesSection />
-      <PaperSeam to="#F2B27E" seed={6} />
+      {/* the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it */}
+      <PaperSeam to="#183D31" seed={19} />
+      <KeralaMapExperience />
+      <PaperSeam to="#EFEBE0" seed={6} />
       <ImpactSection />
-      <PaperSeam to="#0F6E67" seed={3} />
+      <PaperSeam to="#164B72" seed={3} />
       <DirectorSection />
-      <PaperSeam to="#1C3557" seed={23} />
+      <PaperSeam to="#183D31" seed={23} />
       <PhotoRiver />
       <PaperSeam to={PAPER} seed={11} />
       <SDGExperience />
-      <PaperSeam to={IVORY} seed={9} />
       <EventsSection />
       <PaperSeam to={BLUE} seed={4} />
       <NetworkSection />
       <PaperSeam to={IVORY} seed={7} />
       <StoriesSection />
-      <PaperSeam to="#1C3557" seed={24} />
-      <KineticBand tone="ink" words={["Volunteer","Partner","Donate","Collaborate"]} words2={["Join the current","Shape what comes next"]} label="Get involved" />
-      <PaperSeam to="#B2583A" seed={13} />
+      <PaperSeam to="#E9D47E" seed={13} />
       <SupportSection />
     </main>
   )

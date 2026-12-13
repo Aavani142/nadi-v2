@@ -28,8 +28,8 @@ export default function ViewCursor() {
   }, [])
   return (
     <div ref={ref} aria-hidden="true"
-      className="pointer-events-none fixed left-0 top-0 z-[95] -ml-11 -mt-11 grid h-[88px] w-[88px] scale-0 place-items-center rounded-full bg-[#F2B27E] opacity-0 mix-blend-normal shadow-[0_10px_30px_-10px_rgba(0,0,0,.4)]">
-      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#1C3557]">View</span>
+      className="pointer-events-none fixed left-0 top-0 z-[95] -ml-11 -mt-11 grid h-[88px] w-[88px] scale-0 place-items-center rounded-full bg-[#EFEBE0] opacity-0 mix-blend-normal shadow-[0_10px_30px_-10px_rgba(0,0,0,.4)]">
+      <span className="font-mono text-[11px] font-medium uppercase tracking-[0.18em] text-[#183D31]">View</span>
     </div>
   )
 }

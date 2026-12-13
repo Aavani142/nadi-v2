@@ -39,7 +39,7 @@ const THEMES = {
   },
   prabodhini: {
     bg: '#140E0A', // Deep obsidian charcoal matching tree trunk
-    fg: '#FAF4EB', // Warm ivory parchment
+    fg: '#F7F5EF', // Warm ivory parchment
     sub: 'rgba(250, 244, 235, 0.74)', // Warm antique oat
     accent: '#D46E20', // Burnt terracotta copper from book leaves
     accentLight: 'rgba(212, 110, 32, 0.22)',
@@ -54,8 +54,8 @@ const THEMES = {
     category: 'Quality Education for Tribal Children',
     btn: {
       bg: '#D46E20',
-      fg: '#FAF4EB',
-      iconBg: '#FAF4EB',
+      fg: '#F7F5EF',
+      iconBg: '#F7F5EF',
       iconFg: '#140E0A',
     },
     visualBg: 'radial-gradient(ellipse at center, rgba(212, 110, 32, 0.22) 0%, rgba(20, 14, 10, 0.85) 100%)',

@@ -4,12 +4,12 @@
  * dignity rather than as cartoons. Each scene: viewBox 440 × 330 (the bridge 520 × 300), ground at the bottom.
  */
 export const C = {
-  tree: '#2F4D3A', tree2: '#3B5E45', roof: '#B2583A', roof2: '#8F4329', wall: '#F3E6D2', wall2: '#E3D2BA',
-  wood: '#5A3F2A', glow: '#F7C66B', ink: '#2C2830',
+  tree: '#2F4D3A', tree2: '#3B5E45', roof: '#164B72', roof2: '#123D5E', wall: '#F3E6D2', wall2: '#E3D2BA',
+  wood: '#5A3F2A', glow: '#F7C66B', ink: '#183D31',
 }
 
 /** A person, feet at (x, y), standing height h. pose: stand | walk | sit | wheel | cane. hair: short | long | bun | hijab | cap | grey. */
-export function Person({ x, y, h = 100, skin = '#9A6A4A', top = '#3F7290', bottom = C.ink, hair = 'short', hairC = '#1E1A18', pose = 'stand', dir = 1, hold }) {
+export function Person({ x, y, h = 100, skin = '#9A6A4A', top = '#164B72', bottom = C.ink, hair = 'short', hairC = '#1E1A18', pose = 'stand', dir = 1, hold }) {
   const r = h * 0.085, sh = h * 0.24
   const seated = pose === 'sit' || pose === 'wheel'
   const hip = seated ? y - h * 0.34 : y - h * 0.47
@@ -83,15 +83,15 @@ export function Cafe() {
       <text x={225} y={215} textAnchor="middle" fontFamily="IBM Plex Mono, monospace" fontSize="10" letterSpacing="2" fill={C.wall}>KAPPINESS</text>
       <rect x={330} y={300} width={96} height={8} fill={C.wood} />
       <path d="M338 308 V330 M418 308 V330" stroke={C.wood} strokeWidth="5" />
-      <Person x={352} y={330} h={92} pose="sit" dir={1} top="#3F7290" hair="hijab" hairC="#B2583A" skin="#8A5A3C" hold="cup" />
-      <Person x={404} y={330} h={96} pose="sit" dir={-1} top="#D9A441" bottom="#4A4560" skin="#6B4A33" />
+      <Person x={352} y={330} h={92} pose="sit" dir={1} top="#164B72" hair="hijab" hairC="#164B72" skin="#8A5A3C" hold="cup" />
+      <Person x={404} y={330} h={96} pose="sit" dir={-1} top="#E9D47E" bottom="#4A4560" skin="#6B4A33" />
     </svg>
   )
 }
 
 /** Tribal education — a village library under a banyan tree (Prabodhini); a mentor reading with students. */
 export function Library() {
-  const books = ['#B2583A', '#3F7290', '#D9A441', '#557358', '#8F4329', '#6B7899', '#C98A73']
+  const books = ['#164B72', '#164B72', '#E9D47E', '#557358', '#123D5E', '#6B7899', '#A8D8D0']
   return (
     <svg viewBox="0 0 440 330" className="block h-auto w-full overflow-visible" aria-hidden="true">
       <rect x={30} y={200} width={230} height={130} fill={C.wall} />
@@ -109,9 +109,9 @@ export function Library() {
       <circle cx={292} cy={178} r={48} fill={C.tree2} />
       <circle cx={398} cy={176} r={50} fill={C.tree2} />
       <circle cx={350} cy={98} r={46} fill={C.tree2} />
-      <rect x={268} y={322} width={168} height={8} rx={2} fill="#D9A441" />
-      <Person x={292} y={326} h={104} pose="sit" dir={1} top="#B2583A" bottom="#3F3A4A" hair="bun" skin="#7A5038" hold="book" />
-      <Person x={360} y={326} h={78} pose="sit" dir={-1} top="#3F7290" skin="#6B4A33" hold="book" />
+      <rect x={268} y={322} width={168} height={8} rx={2} fill="#E9D47E" />
+      <Person x={292} y={326} h={104} pose="sit" dir={1} top="#164B72" bottom="#3F3A4A" hair="bun" skin="#7A5038" hold="book" />
+      <Person x={360} y={326} h={78} pose="sit" dir={-1} top="#164B72" skin="#6B4A33" hold="book" />
       <Person x={410} y={326} h={74} pose="sit" dir={-1} top="#557358" hair="long" skin="#8A5A3C" hold="book" />
     </svg>
   )
@@ -127,11 +127,11 @@ export function Bridge() {
       <path d="M-10 214 Q260 116 530 214" stroke={C.wood} strokeWidth="5" fill="none" />
       {Array.from({ length: 13 }, (_, i) => { const x = i * 42, t = x / 520, k = 4 * 98 * t * (1 - t); return <path key={i} d={`M${x} ${214 - k} L${x} ${248 - k}`} stroke={C.wood} strokeWidth="3" /> })}
       <Person x={92} y={222} h={96} pose="cane" top={C.wall} bottom="#6B7899" hair="grey" skin="#7A5038" />
-      <Person x={166} y={202} h={100} pose="wheel" top="#3F7290" skin="#5E4030" />
-      <Person x={238} y={192} h={108} pose="walk" top="#B2583A" hair="long" skin="#8A5A3C" hold="flag" />
-      <Person x={306} y={192} h={104} pose="walk" top="#D9A441" bottom="#3F3A4A" hair="cap" hairC="#3F7290" skin="#6B4A33" />
+      <Person x={166} y={202} h={100} pose="wheel" top="#164B72" skin="#5E4030" />
+      <Person x={238} y={192} h={108} pose="walk" top="#164B72" hair="long" skin="#8A5A3C" hold="flag" />
+      <Person x={306} y={192} h={104} pose="walk" top="#E9D47E" bottom="#3F3A4A" hair="cap" hairC="#164B72" skin="#6B4A33" />
       <Person x={372} y={202} h={100} pose="walk" top="#557358" hair="hijab" hairC="#6B7899" skin="#9A6A4A" hold="book" />
-      <Person x={438} y={220} h={92} pose="walk" top="#C98A73" hair="bun" skin="#7A5038" />
+      <Person x={438} y={220} h={92} pose="walk" top="#A8D8D0" hair="bun" skin="#7A5038" />
     </svg>
   )
 }

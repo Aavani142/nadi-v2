@@ -7,6 +7,7 @@ import ViewCursor from './components/motion/ViewCursor.jsx'
 import Home from './pages/Home.jsx'
 const SDGs = lazy(() => import('./pages/SDGs.jsx'))
 const Work = lazy(() => import('./pages/Work.jsx'))
+const Project = lazy(() => import('./pages/Project.jsx'))
 const Network = lazy(() => import('./pages/Network.jsx'))
 const Research = lazy(() => import('./pages/Research.jsx'))
 const Stories = lazy(() => import('./pages/Stories.jsx'))
@@ -51,13 +52,14 @@ export default function App() {
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[200] focus:rounded-full focus:bg-fg focus:px-4 focus:py-2 focus:text-ivory">Skip to content</a>
       <Navbar />
       {/* inner pages load on demand; the homepage ships alone */}
-      <Suspense fallback={<div className="min-h-[100svh] bg-[#1C3557]" />}>
+      <Suspense fallback={<div className="min-h-[100svh] bg-[#183D31]" />}>
       <Routes>
         <Route path="/" element={<Home />} />
         <Route path="/about" element={<About />} />
         <Route path="/donate" element={<Donate />} />
         <Route path="/sdgs" element={<SDGs />} />
         <Route path="/work" element={<Work />} />
+        <Route path="/work/:slug" element={<Project />} />
         <Route path="/network" element={<Network />} />
         <Route path="/research" element={<Research />} />
         <Route path="/stories" element={<Stories />} />

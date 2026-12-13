@@ -36,6 +36,8 @@ function NavLink({ item, className, onAnchor, after, children, ...rest }) {
 export default function Navbar() {
   const { pathname } = useLocation()
   const home = pathname === '/'
+  // pages that open on a dark ground: keep the bar on its ivory paper from the start so the links stay legible
+  const darkTop = ['/network', '/gallery', '/work/youth-for-action', '/work/navajeevana'].includes(pathname)
   const revealed = useRevealed()
   const onAnchor = useAnchorClick()
   const active = useActiveSection(home)
@@ -69,7 +71,7 @@ export default function Navbar() {
 
   const links = nav.filter((n) => !n.cta)
   const cta = nav.find((n) => n.cta)
-  const tone = 'text-ivory'
+  const tone = 'text-[#164B72]'
 
   return (
     <>
@@ -77,13 +79,12 @@ export default function Navbar() {
         initial={{ y: -100 }} animate={{ y: !revealed ? -100 : hidden && !open ? -100 : 0 }}
         transition={{ duration: 0.7, ease: EASE, delay: firstIn.current ? 0.9 : 0 }}
         onAnimationComplete={() => { if (revealed) firstIn.current = false }}>
-        <div className={`transition-[background-color,box-shadow] duration-500 ${solid && !open ? 'bg-[#1C3557]/[.92] shadow-[0_1px_0_rgba(255,255,255,0.06)] backdrop-blur-md' : 'bg-transparent'}`}>
-          {!solid && !open && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#1C3557]/70 to-transparent" />}
+        <div className={`transition-[background-color,box-shadow] duration-500 ${(solid || darkTop) && !open ? 'bg-[#F7F5EF]/[.94] shadow-[0_1px_0_rgba(33,45,52,0.10)] backdrop-blur-md' : 'bg-transparent'}`}>
           <nav aria-label="Primary" className={`frame flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-500 ${solid ? 'h-16' : 'h-20'}`}>
             {/* transparent logo: ivory wordmark over the dark hero / open menu, full colour on the light bar */}
             <a href="#top" onClick={(e) => onAnchor(e, '#top')} className="relative z-[60] grid shrink-0" aria-label="NADI Foundation — home">
               {/* the official logo, assembling itself as the header arrives; ripples on hover / tap */}
-              <LogoMotion variant="dark" play={revealed} delay={0.9} ripple
+              <LogoMotion variant={open ? 'dark' : 'light'} play={revealed} delay={0.9} ripple
                 className={`w-auto transition-[height] duration-500 ${solid ? 'h-8 sm:h-9' : 'h-10 sm:h-12'}`} />
             </a>
 
@@ -93,10 +94,10 @@ export default function Navbar() {
                 return (
                   <li key={n.id}>
                     <NavLink item={n} onAnchor={onAnchor} aria-current={isActive ? 'location' : undefined}
-                      className={`group relative block px-2.5 py-2 text-[13.5px] font-semibold transition-opacity ${isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}>
+                      className={`group relative block px-2.5 py-2 text-[14px] font-semibold transition-opacity ${isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}>
                       {n.label}
-                      <span className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 bg-ivory/50`} />
-                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full ${solid ? 'bg-[#F2B27E]' : 'bg-white'}`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                      <span className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 bg-[#164B72]/40`} />
+                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-[#A84E42]`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                     </NavLink>
                   </li>
                 )
@@ -106,12 +107,12 @@ export default function Navbar() {
             <div className="flex items-center gap-2">
               <NavLink item={cta} onAnchor={onAnchor}
                 aria-current={pathname === cta.path ? 'page' : undefined}
-                className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-ivory px-3.5 py-2 text-[13px] max-[359px]:px-3 font-semibold text-navy-deep shadow-[0_8px_24px_-12px_rgba(0,0,0,.5)] transition-colors duration-300 hover:bg-[#F2B27E] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13.5px]">
+                className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full bg-[#164B72] px-3.5 py-2 text-[13px] max-[359px]:px-3 font-semibold text-[#F7F5EF] transition-colors duration-300 hover:bg-[#183D31] sm:gap-2 sm:px-5 sm:py-2.5 sm:text-[13.5px]">
                 {cta.label}
                 <ArrowUpRight size={15} className="max-[359px]:hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </NavLink>
               <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-                className={`relative z-[60] grid h-12 w-12 place-items-center rounded-full transition-colors xl:hidden ${open ? 'bg-ivory text-navy' : 'bg-ivory/15 text-ivory backdrop-blur'}`}>
+                className={`relative z-[60] grid h-12 w-12 place-items-center rounded-full transition-colors xl:hidden ${open ? 'bg-ivory text-navy' : 'bg-[#164B72]/10 text-[#164B72]'}`}>
                 <span className="relative block h-3 w-5">
                   <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
                   <span className={`absolute left-0 h-[1.5px] bg-current transition-all duration-300 ${open ? 'top-1.5 w-5 -rotate-45' : 'top-3 w-3.5'}`} />

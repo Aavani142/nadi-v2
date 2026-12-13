@@ -1,6 +1,4 @@
-import PageHero from '../components/PageHero.jsx'
-import KineticBand from '../components/motion/KineticBand.jsx'
-import PhotoRiver from '../components/motion/PhotoRiver.jsx'
+import { DonateHead } from '../components/PageHeads.jsx'
 import { SeamDefs } from '../components/PaperSeam.jsx'
 import { useEffect, useRef } from 'react'
 import { Mail, MapPin, Phone } from 'lucide-react'
@@ -33,28 +31,27 @@ export default function Donate() {
   return (
     <main id="main" ref={ref}>
       <SeamDefs />
-      <PageHero photo={photos.learningPlay} next="#1C3557" crumbs={['Donate']} eyebrow="Donate · 12A & 80G certified"
+      <DonateHead next="#F7F5EF" crumbs={['Donate']} eyebrow="Donate · 12A & 80G certified"
         title={['Support the', 'next wave of change.']}
         intro="Your support helps young people at NADI Foundation take on mental health, education and community development across Kerala.">
         <div className="flex flex-wrap gap-3">
           {donation.url
-            ? <PillLink href={donation.url} external variant="ivory">Donate online</PillLink>
-            : <PillLink href={giveMail} variant="ivory">Donate by email</PillLink>}
-          <PillLink href={`tel:+91${contact.phone}`} variant="ghost">Call {contact.phoneDisplay}</PillLink>
+            ? <PillLink href={donation.url} external variant="blue">Donate online</PillLink>
+            : <PillLink href={giveMail} variant="blue">Donate by email</PillLink>}
+          <PillLink href={`tel:+91${contact.phone}`} variant="ghost-ink">Call {contact.phoneDisplay}</PillLink>
         </div>
         {!donation.url && (
-          <p className="mt-5 max-w-xl text-[13px] leading-relaxed text-[#FFF8EF]/70">
+          <p className="mt-5 max-w-xl text-[13px] leading-relaxed text-[#183D31]/75">
             Online donations are not yet available on this website. Please contact the NADI office to donate — the team will share how to give.
           </p>
         )}
         {donation.upi && <p className="mt-4 text-[15px]">UPI: <span className="font-mono">{donation.upi}</span></p>}
-      </PageHero>
-      <KineticBand tone="ink" words={["Mental health","Tribal education","Youth & community"]} words2={["12A & 80G certified","Every rupee, accounted for"]} label="Where your support goes" />
+      </DonateHead>
       <section aria-labelledby="where-title" className="g-ivory relative pb-24 pt-24 sm:pt-32 lg:pb-32">
         <div className="frame grid gap-12 lg:grid-cols-12">
           <div className="lg:col-span-4">
             <p className="eyebrow flex items-center gap-3 text-accent"><span aria-hidden="true" className="h-px w-8 bg-current" />Where support goes</p>
-            <h2 id="where-title" data-reveal-lines className="display mt-6 text-[clamp(2.4rem,4.6vw,4.4rem)] leading-[0.92] text-heading">
+            <h2 id="where-title" data-reveal-lines className="display mt-6 fs-h2 leading-[0.92] text-heading">
               <span className="block overflow-hidden pb-[0.05em]"><span data-line className="block">Three core</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span data-line className="accent block text-accent">areas.</span></span>
             </h2>
@@ -75,10 +72,10 @@ export default function Donate() {
 
       <section aria-labelledby="how-title" className="g-blue relative pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
         <div className="frame">
-          <p className="eyebrow flex items-center gap-3 text-[#F2C9A0]"><span aria-hidden="true" className="h-px w-8 bg-current" />How to give</p>
-          <h2 id="how-title" data-reveal-lines className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.92]">
+          <p className="eyebrow flex items-center gap-3 text-[#E9D47E]"><span aria-hidden="true" className="h-px w-8 bg-current" />How to give</p>
+          <h2 id="how-title" data-reveal-lines className="display mt-6 fs-h2 leading-[0.92]">
             <span className="block overflow-hidden pb-[0.05em]"><span data-line className="block">Reach the</span></span>
-            <span className="block overflow-hidden pb-[0.08em]"><span data-line className="accent block text-[#F2C9A0]">NADI office.</span></span>
+            <span className="block overflow-hidden pb-[0.08em]"><span data-line className="accent block text-[#E9D47E]">NADI office.</span></span>
           </h2>
           <div className="mt-14 grid border-y border-white/15 md:grid-cols-3">
             {ways.map((w, i) => (
@@ -98,13 +95,13 @@ export default function Donate() {
 
       <section aria-labelledby="other-title" className="g-blue relative overflow-hidden pb-24 pt-24 text-ivory sm:pt-32 lg:pb-32">
         <div className="frame">
-          <p className="eyebrow flex items-center gap-3 text-[#F7DFC4]"><span aria-hidden="true" className="h-px w-8 bg-current" />Other ways to help</p>
-          <h2 id="other-title" className="display mt-6 text-[clamp(2.4rem,5.4vw,5rem)] leading-[0.92]">Give time. <span className="accent font-normal text-[#F7DFC4]">Or a platform.</span></h2>
+          <p className="eyebrow flex items-center gap-3 text-[#F2E4A6]"><span aria-hidden="true" className="h-px w-8 bg-current" />Other ways to help</p>
+          <h2 id="other-title" className="display mt-6 fs-h2 leading-[0.92]">Give time. <span className="accent font-normal text-[#F2E4A6]">Or a platform.</span></h2>
           <ul className="mt-14 grid gap-12 md:grid-cols-3 md:gap-8">
             {frameworks.slice(0, 3).map((f, i) => (
               <li key={f.k} data-reveal data-delay={i * 0.08} className="group">
                 <div className="aspect-[4/3] overflow-hidden rounded-[6px]"><Img photo={f.photo} sizes="(min-width:768px) 30vw, 92vw" className="transition-transform duration-1000 ease-out group-hover:scale-[1.05]" /></div>
-                <p className="eyebrow mt-5 text-[#F7DFC4]">{f.for}</p>
+                <p className="eyebrow mt-5 text-[#F2E4A6]">{f.for}</p>
                 <h3 className="mt-2 text-[1.5rem] font-semibold tracking-[-0.02em]">{f.k}</h3>
                 <p className="mt-2 text-[15px] leading-relaxed text-ivory/75">{f.text}</p>
                 <a href={ctas[f.cta].href} className="mt-2 inline-flex min-h-[44px] items-center text-[14px] font-semibold underline decoration-ivory/40 underline-offset-4">{ctas[f.cta].label}</a>

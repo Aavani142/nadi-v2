@@ -21,14 +21,14 @@ export default function NetworkSection({ n = '09', wall = true, full = false }) 
         {/* featured relationships documented in the report text */}
         <Reveal className="mt-16 grid gap-4 sm:grid-cols-3 [&>div]:rounded-[18px]">
           {[
-            { k: 'Affiliation', v: 'Ministry of Youth Affairs and Sports', d: 'NADI Foundation is affiliated with the Ministry.', bg: 'bg-[#FCF8F1] text-[#1C3557]' },
-            { k: 'Collaboration', v: 'HLL Lifecare Limited', d: 'EKATVA is implemented in collaboration with HLL Lifecare Limited.', bg: 'bg-[#FCF8F1] text-[#1C3557]' },
-            { k: 'Youth platforms', v: 'NYKS · MY Bharat', d: 'Youth for Action connected young people with Nehru Yuva Kendra, NYKS and MY Bharat.', bg: 'bg-[#FCF8F1] text-[#1C3557]' },
+            { k: 'Affiliation', v: 'Ministry of Youth Affairs and Sports', d: 'NADI Foundation is affiliated with the Ministry.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
+            { k: 'Collaboration', v: 'HLL Lifecare Limited', d: 'EKATVA is implemented in collaboration with HLL Lifecare Limited.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
+            { k: 'Youth platforms', v: 'NYKS · MY Bharat', d: 'Youth for Action connected young people with Nehru Yuva Kendra, NYKS and MY Bharat.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
           ].map((f) => (
             <div key={f.k} className={`${f.bg} p-6 sm:p-7`}>
-              <p className="eyebrow text-[#B2583A]">{f.k}</p>
+              <p className="eyebrow text-[#164B72]">{f.k}</p>
               <p className="mt-3 font-display text-[1.6rem] font-bold leading-tight tracking-[-0.03em]">{f.v}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#2C2830]/75">{f.d}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-[#183D31]/75">{f.d}</p>
             </div>
           ))}
         </Reveal>
@@ -37,8 +37,8 @@ export default function NetworkSection({ n = '09', wall = true, full = false }) 
         <div role="tablist" aria-label="Collaborator groups" className="mt-16 flex flex-wrap gap-2">
           {network.map((g, i) => (
             <button key={g.id} role="tab" type="button" aria-selected={tab === i} aria-controls={`net-${g.id}`} onClick={() => setTab(i)}
-              className={`relative rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-colors ${tab === i ? 'text-[#1C3557]' : 'text-fg/75 hover:text-fg'}`}>
-              {tab === i && <motion.span layoutId="net-tab" className="absolute inset-0 rounded-full bg-[#FCF8F1]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+              className={`relative rounded-full px-5 py-2.5 text-[13.5px] font-semibold transition-colors ${tab === i ? 'text-[#183D31]' : 'text-fg/75 hover:text-fg'}`}>
+              {tab === i && <motion.span layoutId="net-tab" className="absolute inset-0 rounded-full bg-[#F7F5EF]" transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
               <span className="relative">{g.title}</span>
             </button>
           ))}
@@ -61,9 +61,9 @@ export default function NetworkSection({ n = '09', wall = true, full = false }) 
         </div>
         <p className="mt-10 text-[12.5px] text-fg/60">Transcribed from the Annual Report 2025–2026 (pp. 39–43). Logos whose names could not be read with certainty are not listed.</p>
         </>) : (
-          <Link to="/network" className="group mt-12 inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[#FCF8F1] py-2 pl-6 pr-2 text-[14px] font-semibold text-[#1C3557]">
+          <Link to="/network" className="group mt-12 inline-flex min-h-[48px] items-center gap-3 rounded-full bg-[#F7F5EF] py-2 pl-6 pr-2 text-[14px] font-semibold text-[#183D31]">
             All {network.reduce((a, g) => a + g.names.length, 0)} collaborators
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#1C3557] text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
+            <span className="grid h-9 w-9 place-items-center rounded-full bg-[#183D31] text-white transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
           </Link>
         )}
       </div>

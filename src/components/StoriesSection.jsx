@@ -1,59 +1,24 @@
 // Stories: featured field stories, press coverage and NADI's public social channels.
-import { motion } from 'framer-motion'
-import { Link } from 'react-router-dom'
 import { ArrowUpRight, Instagram } from 'lucide-react'
 import { stories, press, instagramPosts, contact, initiatives } from '../data/nadi.js'
 import { ImageReveal, Reveal } from '../lib/Motion.jsx'
-import { Eyebrow, Img, Lines, EASE } from './ui.jsx'
-import PaperBackdrop from './PaperBackdrop.jsx'
-import ThreadHead from './thread/ThreadHead.jsx'
+import { Eyebrow, Img, PillLink } from './ui.jsx'
+import { Folio } from './thread/ThreadHead.jsx'
+import PressReview from './press/PressReview.jsx'
 
-function Story({ s, className = '', aspect = 'aspect-[4/3]', sizes = '(min-width:1024px) 33vw, 92vw', delay = 0 }) {
+/** A brief, as in a newspaper's news column: photograph · heading · text, under a rule. */
+function Brief({ s }) {
   return (
-    <Reveal delay={delay} className={className}>
-      <figure className="group">
-        <ImageReveal className={`${aspect} rounded-[6px]`} delay={delay}>
-          <div className="h-full w-full transition-transform duration-[1.1s] ease-out group-hover:scale-[1.05]">
-            <Img photo={s.photo} sizes={sizes} />
-          </div>
-        </ImageReveal>
-        <figcaption className="mt-4 max-w-md">
-          <p className="eyebrow text-accent">{s.tag}</p>
-          <p className="mt-2 font-display text-[1.5rem] font-bold leading-tight tracking-[-0.03em] text-fg">{s.title}</p>
-          <p className="mt-1.5 text-[14.5px] leading-relaxed text-fg/60">{s.text}</p>
-        </figcaption>
-      </figure>
+    <Reveal as="li" className="grid gap-5 border-t border-heading/25 py-8 sm:grid-cols-12 sm:gap-8 lg:py-10">
+      <div className="sm:col-span-4 lg:col-span-3">
+        <ImageReveal className="aspect-[4/3]"><Img photo={s.photo} sizes="(min-width:1024px) 22vw, (min-width:640px) 30vw, 92vw" /></ImageReveal>
+      </div>
+      <div className="sm:col-span-8 lg:col-span-4">
+        <p className="eyebrow text-accent">{s.tag}</p>
+        <h3 className="display mt-2 text-[clamp(1.7rem,2.8vw,2.4rem)] leading-[0.92] text-heading">{s.title}</h3>
+      </div>
+      <p className="text-[16.5px] leading-[1.65] text-fg/80 sm:col-span-8 sm:col-start-5 lg:col-span-5 lg:col-start-8 lg:pt-6">{s.text}</p>
     </Reveal>
-  )
-}
-
-function Press() {
-  const tilt = [-2.5, 2, -1, 2.5]
-  return (
-    <div className="frame mt-28 grid items-center gap-14 lg:mt-40 lg:grid-cols-12 lg:gap-8">
-      <div className="lg:col-span-5">
-        <Eyebrow>In the press</Eyebrow>
-        <p className="display mt-6 text-[clamp(1.9rem,3.2vw,3rem)] leading-[1]">
-          Kappiness and NADI's work have been covered by
-        </p>
-        <ul className="mt-4 flex flex-wrap gap-x-3 gap-y-1 accent text-[clamp(1.8rem,3.2vw,2.8rem)] leading-[1.1] text-accent">
-          {press.outlets.map((o, k) => <li key={o}>{o}{k < press.outlets.length - 1 && <span className="not-italic text-fg/25"> /</span>}</li>)}
-        </ul>
-        <p className="mt-6 text-[12.5px] text-fg/60">Clippings reproduced from the Annual Report 2025–2026.</p>
-      </div>
-      <div className="relative h-[110vw] max-h-[560px] lg:col-span-6 lg:col-start-7 lg:h-[560px]">
-        {press.clippings.map((c, k) => (
-          <motion.figure key={c.src}
-            className="absolute w-[46%] cursor-default bg-paper p-2 shadow-[0_24px_50px_-24px_rgba(15,30,46,.45)]"
-            style={{ left: `${[2, 50, 14, 54][k]}%`, top: `${[0, 4, 46, 50][k]}%`, zIndex: k }}
-            initial={{ opacity: 0, y: 40, rotate: 0 }} whileInView={{ opacity: 1, y: 0, rotate: tilt[k] }}
-            whileHover={{ rotate: 0, scale: 1.06, zIndex: 10, transition: { duration: 0.4 } }}
-            viewport={{ once: true, margin: '-80px 0px' }} transition={{ duration: 1, delay: k * 0.12, ease: EASE }}>
-            <Img photo={c} sizes="280px" className="!h-auto" />
-          </motion.figure>
-        ))}
-      </div>
-    </div>
   )
 }
 
@@ -91,7 +56,7 @@ function Social() {
           {instagramPosts.map((p, k) => (
             <Reveal as="li" key={p.url} delay={k * 0.04}>
               <a href={p.url} target="_blank" rel="noopener noreferrer"
-                className="group relative flex h-full items-center justify-between gap-4 overflow-hidden rounded-2xl bg-paper px-5 py-4 transition-colors duration-500 hover:bg-forest hover:text-ivory">
+                className="group relative flex h-full items-center justify-between gap-4 overflow-hidden border border-heading/20 bg-paper px-5 py-4 transition-colors duration-300 hover:bg-heading hover:text-ivory">
                 <span>
                   <span className="block text-[14px] font-semibold">@{p.account}</span>
                   <span className="mt-0.5 block text-[12.5px] opacity-60">{p.type} · {p.date}</span>
@@ -107,45 +72,33 @@ function Social() {
   )
 }
 
-export default function StoriesSection({ n = '10', full = false }) {
-  const [g0, g1, g2, g3, g4] = stories.grid
+export default function StoriesSection({ full = false }) {
   const f = stories.featured
   return (
     <section id="stories" className="g-ivory relative pb-28 pt-24 sm:pt-32 lg:pb-40 lg:pt-40">
-      <PaperBackdrop tone="light" seed={12} />
       <div className="frame">
 
-        {/* asymmetric editorial grid */}
-        <div className="mt-16 grid gap-x-8 gap-y-16 lg:mt-24 lg:grid-cols-12 lg:gap-y-24">
-          <Reveal className="lg:col-span-7">
-            <figure className="group relative">
-              <ImageReveal className="aspect-[4/3] rounded-[6px]">
-                <div className="h-full w-full transition-transform duration-[1.2s] ease-out group-hover:scale-[1.04]">
-                  <Img photo={f.photo} sizes="(min-width:1024px) 56vw, 92vw" />
-                </div>
-              </ImageReveal>
-              <figcaption className="relative -mt-20 ml-4 mr-10 rounded-[6px] bg-page p-6 shadow-[0_20px_50px_-30px_rgba(15,30,46,.4)] sm:ml-8 sm:max-w-lg sm:p-8">
-                <p className="eyebrow text-accent">{f.tag}</p>
-                <p className="display mt-3 text-[clamp(1.9rem,3vw,2.8rem)] leading-[0.95]">{f.title}</p>
-                <p className="mt-3 text-[15px] leading-relaxed text-fg/65">{f.text}</p>
-              </figcaption>
-            </figure>
-          </Reveal>
-          <Story s={g0} className="lg:col-span-5 lg:mt-40" delay={0.1} />
-          <Story s={g1} className="lg:col-span-3" aspect="aspect-[3/4]" sizes="(min-width:1024px) 22vw, 92vw" />
-          <Story s={g2} className="lg:col-span-5 lg:mt-24" aspect="aspect-[16/10]" delay={0.08} />
-          <Story s={g3} className="lg:col-span-4" delay={0.16} />
-          <Story s={g4} className="lg:col-span-5 lg:col-start-4" aspect="aspect-[16/10]" />
-        </div>
+        <Folio label="Stories from the field" />
+        {/* the lead story: a wide photograph, then its headline at poster size beside the text */}
+        <article className="mt-10">
+          <ImageReveal className="aspect-[4/3] sm:aspect-[21/9]"><Img photo={f.photo} sizes="(min-width:1440px) 1344px, 100vw" /></ImageReveal>
+          <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
+            <div className="lg:col-span-7">
+              <p className="eyebrow text-accent">{f.tag}</p>
+              <h3 className="display mt-3 fs-h3 leading-[0.86] text-heading">{f.title}</h3>
+            </div>
+            <p className="text-[18px] leading-[1.65] text-fg/85 lg:col-span-5 lg:pt-10 lg:text-[19px]">{f.text}</p>
+          </div>
+        </article>
+        <ul className="mt-16 border-b border-heading/25 lg:mt-24">
+          {stories.grid.map((s) => <Brief key={s.title} s={s} />)}
+        </ul>
       </div>
 
-      <Press />
+      <PressReview />
       {full ? <Social /> : (
         <div className="frame mt-20">
-          <Link to="/stories" className="group inline-flex min-h-[48px] items-center gap-3 rounded-full bg-heading py-2 pl-6 pr-2 text-[14px] font-semibold text-ivory">
-            More stories, press &amp; updates
-            <span className="grid h-9 w-9 place-items-center rounded-full bg-white/15 transition-transform group-hover:rotate-45"><ArrowUpRight size={16} /></span>
-          </Link>
+          <PillLink to="/stories" variant="ink">More stories, press &amp; updates</PillLink>
         </div>
       )}
     </section>

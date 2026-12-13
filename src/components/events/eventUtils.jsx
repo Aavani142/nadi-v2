@@ -12,12 +12,12 @@ export function dateParts(iso) {
 }
 
 export const categoryLabel = (c) => CATEGORIES[c]?.label ?? c
-export const categoryColor = (c) => CATEGORIES[c]?.color ?? '#0468B1'
+export const categoryColor = (c) => CATEGORIES[c]?.color ?? '#164B72'
 
 /** Category label — outlined, in the section's accent colour (no per-category colours). */
 export function CategoryTag({ category, className = '' }) {
   return (
-    <span className={`inline-flex items-center rounded-full border border-accent/35 px-2.5 py-1 font-mono text-[10.5px] font-medium uppercase tracking-[0.12em] text-accent ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 border-l-[3px] border-accent bg-accent/[0.07] py-0.5 pl-2 pr-2.5 text-[12px] font-semibold text-accent ${className}`}>
       {categoryLabel(category)}
     </span>
   )
@@ -31,7 +31,7 @@ export function StatusBadge({ status, onDark = false, className = '' }) {
     announced: onDark ? 'border border-white/30 text-white/80' : 'border border-fg/20 text-fg/70',
   }[status]
   return (
-    <span className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1 text-[11px] font-semibold uppercase tracking-[0.12em] ${styles} ${className}`}>
+    <span className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[12px] font-semibold ${styles} ${className}`}>
       {status === 'ongoing' && (
         <span className="relative flex h-1.5 w-1.5">
           <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60 motion-reduce:animate-none" />
@@ -50,7 +50,7 @@ export function DateBlock({ event, size = 'md', onDark = false }) {
   if (!p) {
     return <p className={`text-[12px] font-semibold uppercase tracking-[0.14em] ${muted}`}>{event.dateLabel}</p>
   }
-  const big = size === 'lg' ? 'text-[clamp(3.6rem,6vw,5.6rem)]' : 'text-[2.6rem]'
+  const big = size === 'lg' ? 'text-[clamp(2.6rem,4.4vw,4rem)]' : 'text-[2.6rem]'
   return (
     <div className="flex items-end gap-3">
       <span className={`display leading-[0.8] tabular-nums ${big}`}>{p.day}</span>

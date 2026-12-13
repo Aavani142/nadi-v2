@@ -9,18 +9,24 @@ import ThreadHead from './thread/ThreadHead.jsx'
 /** Research & field learning — how NADI's youth study community realities first-hand. */
 export default function ResearchSection({ n }) {
   return (
-    <section id="research" aria-label="Research" className="g-blue relative overflow-hidden pb-24 pt-24 sm:pt-32 lg:pb-36 lg:pt-40">
+    <section id="research" aria-label="Research" className="g-blue relative overflow-hidden pb-16 pt-14 sm:pt-16 lg:pb-24 lg:pt-20">
       <PaperBackdrop tone="dark" seed={4} />
       <div className="frame relative">
-        <Reveal className="mt-14 grid gap-2 border-t border-white/15 pt-8 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-8 lg:ml-[41.666%]">
+        <div className="grid gap-10 lg:grid-cols-12 lg:items-end lg:gap-8">
+        <Reveal className="lg:col-span-6">
+          <p className="flex items-center gap-2.5 font-serif text-[17px] italic text-[#E9D47E]"><span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#E9D47E]" />Field research</p>
+          <p className="mt-4 max-w-[34ch] font-display text-[clamp(1.6rem,2.6vw,2.4rem)] leading-[1.15] text-ivory">{research.lede}</p>
+        </Reveal>
+        <Reveal className="grid gap-2 border-t border-white/15 pt-8 sm:grid-cols-[auto_1fr] sm:items-end sm:gap-8 lg:col-span-6">
           <p className="display text-[clamp(4rem,16vw,7rem)] leading-[0.85] text-accent"><CountUp to={research.stat.v} suffix={research.stat.s} /></p>
           <div className="pb-2">
             <p className="eyebrow text-accent">{research.stat.context}</p>
             <p className="mt-2 text-[15px] text-ivory/80">{research.stat.l}</p>
           </div>
         </Reveal>
+        </div>
 
-        <div className="mt-16 grid gap-10 lg:mt-24 lg:grid-cols-12 lg:gap-8">
+        <div className="mt-14 grid gap-10 lg:mt-16 lg:grid-cols-12 lg:gap-8">
           <div className="grid grid-cols-5 gap-3 lg:col-span-5">
             <ImageReveal className="col-span-3 aspect-[3/4] rounded-[20px]"><Img photo={photos.communityVisit} sizes="(min-width:1024px) 22vw, 56vw" /></ImageReveal>
             <div className="col-span-2 flex flex-col gap-3 pt-12">

@@ -1,103 +1,121 @@
-import { useRef } from 'react'
-import { ArrowDownRight } from 'lucide-react'
-import { focusAreas, initiatives } from '../data/nadi.js'
-import { gsap, revealIn, useGsap } from '../lib/gsap.js'
-import { scrollToInitiative, INITIATIVE_IDS } from './InitiativesSection.jsx'
-import PaperBackdrop from './PaperBackdrop.jsx'
-import { Folio } from './thread/ThreadHead.jsx'
+import { useRef, useState } from 'react'
+import { Link } from 'react-router-dom'
+import { ArrowUpRight } from 'lucide-react'
+import { focusAreas, initiatives, photos } from '../data/nadi.js'
+import { gsap, useGsap, reducedMotion } from '../lib/gsap.js'
+import { projectPath } from '../data/projects.js'
+import { Img } from './ui.jsx'
 
 /**
- * 03 · THREE CORE AREAS — told one at a time, down the page, with the thread drawing each one's sign
- * as you reach it: a brain for mental health, an open book for tribal education, people for community
- * development. Each area is a torn sheet of paper (its photograph) with its story beside it.
- * Phones: the drawing and the area's name side by side, then the photograph and the story.
- * Desktop: drawing · photograph · story, alternating sides down the page.
+ * What NADI works on, as three large editorial rows on Nadi blue. Behind them, a field of fine
+ * flowing lines drifts slowly, after the river the foundation is named for. Opening a row (pointer,
+ * keyboard or touch) runs a coloured band under its title and slides open the work, its keywords,
+ * three small prints and the projects that carry it. Phones show every row open.
  */
+const LOOK = {
+  'mental-health': { tone: '#E99A91', photos: [photos.kappinessRoom, photos.navCaregivers, photos.mindfulness] },
+  education: { tone: '#E9D47E', photos: [photos.prabodhiniGroup, photos.prabodhiniClass, photos.learningPlay] },
+  community: { tone: '#A8D8D0', photos: [photos.campus, photos.ekatvaBeautician, photos.sandSculpture] },
+}
 
-function Chips({ area }) {
+// the river field: gentle sine lines, drawn twice as wide as the screen so they can drift and loop
+const LINES = Array.from({ length: 16 }, (_, i) => {
+  const y = 30 + i * 38, amp = 10 + (i % 5) * 4, len = 2400, step = 40
+  let d = `M0 ${y}`
+  for (let x = step; x <= len; x += step) d += ` L${x} ${(y + Math.sin((x / 1200) * Math.PI * 4 + i * 0.7) * amp).toFixed(1)}`
+  return d
+})
+
+function Row({ area, open, onOpen }) {
+  const look = LOOK[area.id]
   return (
-    <ul className="flex flex-wrap gap-2" aria-label={`Initiatives in ${area.title}`}>
-      {area.initiatives.map((key) => (
-        <li key={key}>
-          <a href={`#work-${INITIATIVE_IDS[key]}`} onClick={(e) => { e.preventDefault(); scrollToInitiative(INITIATIVE_IDS[key]) }}
-            className="group inline-flex min-h-[44px] items-center gap-1.5 rounded-full border border-heading/20 bg-paper px-4 text-[14px] font-semibold text-heading transition-colors hover:border-heading hover:bg-heading hover:text-ivory active:scale-[0.97]">
-            {initiatives[key].name}
-            <ArrowDownRight size={15} className="transition-transform group-hover:translate-x-0.5 group-hover:translate-y-0.5" />
-          </a>
-        </li>
-      ))}
-    </ul>
+    <li className="fa-row border-t border-[#F7F5EF]/15 last:border-b">
+      <button type="button" onClick={onOpen} onFocus={onOpen} aria-expanded={open} aria-controls={`fa-${area.id}`}
+        className="group relative grid w-full grid-cols-[auto_1fr_auto] items-baseline gap-x-5 py-5 text-left sm:gap-x-8 lg:py-5">
+        <span className="font-serif text-[15px] italic tabular-nums" style={{ color: look.tone }}>{area.n}</span>
+        <span className="display text-[clamp(1.9rem,3.8vw,3.4rem)] leading-[0.95] text-[#F7F5EF] transition-transform duration-500 ease-[cubic-bezier(.65,0,.35,1)] group-hover:translate-x-2">
+          {area.title}{area.sub && <span className="ml-3 align-middle font-serif text-[0.32em] italic text-[#F7F5EF]/60">{area.sub}</span>}
+        </span>
+        <span className="hidden text-right text-[13px] font-semibold text-[#F7F5EF]/60 sm:block">{area.initiatives.length} {area.initiatives.length === 1 ? 'project' : 'projects'}</span>
+        <span aria-hidden="true" className={`absolute bottom-0 left-0 h-[3px] w-full origin-left transition-transform duration-700 ease-[cubic-bezier(.65,0,.35,1)] ${open ? 'scale-x-100' : 'scale-x-0'}`} style={{ background: look.tone }} />
+      </button>
+
+      <div id={`fa-${area.id}`} className={`grid transition-[grid-template-rows] duration-700 ease-[cubic-bezier(.65,0,.35,1)] max-lg:grid-rows-[1fr] ${open ? 'lg:grid-rows-[1fr]' : 'lg:grid-rows-[0fr]'}`}>
+        <div className="min-h-0 overflow-hidden">
+          <div className="grid gap-8 pb-8 pt-5 lg:grid-cols-12 lg:gap-10 lg:pb-6">
+            <div className="lg:col-span-5">
+              <p className="max-w-[46ch] text-[16px] leading-[1.65] text-[#F7F5EF]/85">{area.text}</p>
+              <p className="mt-4 font-serif text-[16px] italic" style={{ color: look.tone }}>{area.keywords.join(', ')}</p>
+              <ul className="mt-6 flex flex-wrap gap-2" aria-label={`Projects working on ${area.title}`}>
+                {area.initiatives.map((key) => (
+                  <li key={key}>
+                    <Link to={projectPath(key)}
+                      className="group/l inline-flex min-h-[42px] items-center gap-2 border border-[#F7F5EF]/25 py-1.5 pl-4 pr-3 text-[14px] font-bold text-[#F7F5EF] transition-colors hover:border-transparent hover:bg-[var(--t)] hover:text-[#183D31] focus-visible:bg-[var(--t)] focus-visible:text-[#183D31]"
+                      style={{ '--t': look.tone }}>
+                      {initiatives[key].name}
+                      <ArrowUpRight size={15} aria-hidden="true" className="transition-transform group-hover/l:-translate-y-0.5 group-hover/l:translate-x-0.5" />
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <ul className="grid grid-cols-3 gap-3 lg:col-span-6 lg:col-start-7" aria-hidden="true">
+              {look.photos.map((p) => (
+                <li key={p.src} className="fa-print">
+                  <div className="aspect-[4/5] overflow-hidden rounded-[4px] lg:aspect-[16/10]"><Img photo={p} sizes="(min-width:1024px) 14vw, 30vw" className="transition-transform duration-[1.2s] ease-out hover:scale-105" /></div>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </div>
+      </div>
+    </li>
   )
 }
 
-const CUT = ['cut-current', 'cut-stone', 'cut-bank']
-
-function Area({ area, i }) {
-  const flip = i % 2 === 1
-  return (
-    <article data-thread-row className="fa-row relative grid gap-6 lg:grid-cols-12 lg:items-center lg:gap-8">
-      {/* phones: the drawing and the name, side by side */}
-      <div className="flex items-end gap-5 lg:hidden">
-        <span aria-hidden="true" className="display shrink-0 text-[clamp(5rem,26vw,8rem)] leading-[0.78]" style={{ color: 'transparent', WebkitTextStroke: '1.5px rgb(var(--c-accent))' }}>{area.n}</span>
-        <div data-reveal>
-          <p className="eyebrow text-accent">{area.n} {area.sub ? `· ${area.sub}` : ''}</p>
-          <h3 className="display mt-2 text-[clamp(2rem,9vw,3.2rem)] leading-[0.92] text-heading">{area.title}</h3>
-        </div>
-      </div>
-
-      {/* desktop: the drawing, on the outside edge */}
-      <div className={`hidden lg:col-span-3 lg:flex lg:justify-center ${flip ? 'lg:order-3' : ''}`}>
-        <span aria-hidden="true" data-parallax="40" className="display block text-[clamp(10rem,17vw,17rem)] leading-[0.8]" style={{ color: 'transparent', WebkitTextStroke: '1.5px rgb(var(--c-accent))' }}>{area.n}</span>
-      </div>
-
-      <figure className={`lg:col-span-5 ${flip ? 'lg:order-2' : ''}`}>
-        <div data-reveal-img={flip ? 'right' : 'left'} className={`${CUT[i]} relative aspect-[4/3] overflow-hidden bg-surface lg:aspect-[5/4]`}>
-          <img src={area.photo.src} srcSet={area.photo.srcSet} sizes="(min-width:1024px) 40vw, 92vw" alt={area.photo.alt} loading="lazy" decoding="async"
-            className="absolute inset-0 h-full w-full object-cover" />
-        </div>
-        <figcaption className="mt-3 text-[12.5px] text-fg/55">{area.caption}</figcaption>
-      </figure>
-
-      <div className={`lg:col-span-4 ${flip ? 'lg:order-1' : ''}`}>
-        <div className="hidden lg:block" data-reveal>
-          <p className="eyebrow text-accent">{area.n} {area.sub ? `· ${area.sub}` : ''}</p>
-          <h3 className="display mt-3 text-[clamp(2.4rem,3.6vw,3.6rem)] leading-[0.92] text-heading">{area.title}</h3>
-        </div>
-        <p data-reveal className="text-[16px] leading-relaxed text-fg/75 lg:mt-5 lg:text-[17px]">{area.text}</p>
-        <ul data-reveal className="mt-5 flex flex-wrap gap-x-4 gap-y-1 font-mono text-[11px] uppercase tracking-[0.16em] text-heading/60" aria-label="Focus">
-          {area.keywords.map((k, j) => <li key={k} className="flex items-center gap-4">{j > 0 && <span aria-hidden="true" className="h-1 w-1 rounded-full bg-accent" />}{k}</li>)}
-        </ul>
-        <div data-reveal className="mt-6"><Chips area={area} /></div>
-      </div>
-    </article>
-  )
-}
-
-export default function FocusSection({ n = '03' }) {
+export default function FocusSection() {
   const ref = useRef(null)
+  const [active, setActive] = useState(0)
+
   useGsap(ref, () => {
     gsap.from('.focus-line', { yPercent: 110, duration: 1.3, stagger: 0.1, scrollTrigger: { trigger: '.focus-head', start: 'top 80%', once: true } })
-    revealIn(ref.current)
+    gsap.from('.fa-row', { y: 40, autoAlpha: 0, duration: 1, stagger: 0.1, ease: 'expo.out', scrollTrigger: { trigger: '.fa-list', start: 'top 85%', once: true } })
+    // the river field drifts; each line at its own pace
+    gsap.utils.toArray('.fa-river path', ref.current).forEach((p, i) => {
+      gsap.fromTo(p, { x: 0 }, { x: -1200, duration: 60 + (i % 4) * 14, ease: 'none', repeat: -1 })
+    })
   })
+  // the opened row's prints rise in, one after another (wide screens, where rows open and close)
+  useGsap(ref, () => {
+    if (reducedMotion() || !window.matchMedia('(min-width:1024px)').matches) return
+    const prints = ref.current.querySelectorAll('.fa-row')[active]?.querySelectorAll('.fa-print')
+    if (prints?.length) gsap.from(prints, { yPercent: 25, autoAlpha: 0, duration: 0.9, stagger: 0.08, delay: 0.2, ease: 'expo.out' })
+  }, [active])
 
   return (
-    <section id="focus" ref={ref} aria-labelledby="focus-title" className="g-ivory relative pb-28 sm:pb-36">
-      <PaperBackdrop tone="light" seed={5} />
-      <div className="focus-head frame grid gap-6 pb-14 pt-24 sm:pt-32 lg:grid-cols-12 lg:items-end lg:pb-24 lg:pt-40">
-        <div className="lg:col-span-8">
-          <Folio n={n} label="What we work on" />
-          <h2 id="focus-title" className="display mt-5 text-[clamp(2.9rem,12vw,7.2rem)] leading-[0.9] text-heading lg:text-[clamp(3rem,7vw,7.2rem)]">
-            <span className="block overflow-hidden pb-[0.05em]"><span className="focus-line block">Three areas.</span></span>
-            <span className="block overflow-hidden pb-[0.08em]"><span className="focus-line accent block">One collective purpose.</span></span>
-          </h2>
-        </div>
-        <p data-reveal className="text-[16px] leading-relaxed text-fg/75 lg:col-span-4 lg:pb-3 lg:text-[17px]">
-          NADI Foundation works towards meaningful social transformation through mental health, education and community development.
-        </p>
-      </div>
+    <section id="focus" ref={ref} aria-labelledby="focus-title" className="relative isolate overflow-hidden bg-[#164B72] py-[clamp(56px,5.5vw,80px)] text-[#F7F5EF]">
+      {/* background: the river field, with soft light pooled in two corners */}
+      <svg aria-hidden="true" className="fa-river pointer-events-none absolute inset-y-0 left-0 -z-10 h-full w-[200%]" viewBox="0 0 2400 640" preserveAspectRatio="none">
+        {LINES.map((d, i) => <path key={i} d={d} fill="none" stroke="#A8D8D0" strokeOpacity={0.07 + (i % 3) * 0.03} strokeWidth="1" vectorEffect="non-scaling-stroke" />)}
+      </svg>
+      <div aria-hidden="true" className="pointer-events-none absolute -right-[10%] -top-[30%] -z-10 h-[70%] w-[55%] rounded-full bg-[radial-gradient(closest-side,rgba(168,216,208,.18),transparent)]" />
+      <div aria-hidden="true" className="pointer-events-none absolute -bottom-[25%] -left-[10%] -z-10 h-[60%] w-[45%] rounded-full bg-[radial-gradient(closest-side,rgba(233,154,145,.12),transparent)]" />
 
-      <div className="frame grid gap-20 sm:gap-24 lg:gap-28">
-        {focusAreas.map((a, i) => <Area key={a.id} area={a} i={i} />)}
+      <div className="frame">
+        <div className="focus-head grid gap-6 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-8">
+            <p className="flex items-center gap-2.5 font-serif text-[17px] italic text-[#E9D47E]"><span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#E9D47E]" />What we work on</p>
+            <h2 id="focus-title" className="display mt-4 text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.95]">
+              <span className="block overflow-hidden pb-[0.05em]"><span className="focus-line block">Three areas,</span></span>
+              <span className="block overflow-hidden pb-[0.08em]"><span className="focus-line accent block text-[#E9D47E]">five projects.</span></span>
+            </h2>
+          </div>
+          <p className="max-w-[36ch] text-[15.5px] leading-[1.6] text-[#F7F5EF]/75 lg:col-span-4">Mental health, education and community development. Open an area to see the work and the projects that carry it.</p>
+        </div>
+
+        <ol className="fa-list mt-7 lg:mt-8">
+          {focusAreas.map((a, i) => <Row key={a.id} area={a} open={active === i} onOpen={() => setActive(i)} />)}
+        </ol>
       </div>
     </section>
   )

@@ -91,7 +91,7 @@ export default function IntroLoader({ onReveal, onDone }) {
 
   return (
     <div ref={root} role="status" aria-live="polite" className="fixed inset-0 z-[100] overflow-hidden"
-      style={{ background: 'linear-gradient(180deg,#1C3557 0%,#2E4470 38%,#4F5F86 60%,#C98A73 84%,#F2B27E 100%)', clipPath: 'inset(0% 0% 0% 0%)' }}>
+      style={{ background: 'linear-gradient(180deg,#183D31 0%,#2E4470 38%,#4F5F86 60%,#A8D8D0 84%,#EFEBE0 100%)', clipPath: 'inset(0% 0% 0% 0%)' }}>
       <span className="sr-only">Loading NADI Foundation</span>
 
       {/* NADI's sun, rising behind the hills as the page loads */}
@@ -110,13 +110,13 @@ export default function IntroLoader({ onReveal, onDone }) {
       <div className="ld-center relative flex h-full flex-col items-center justify-center px-6 pb-[18vh]">
         <LogoMotion variant="dark" idle={false} delay={0.25} className="w-[min(70vw,360px)]" />
         <div className="mt-10 flex w-[min(70vw,360px)] items-end justify-between gap-6">
-          <span className="block overflow-hidden"><span ref={countRef} className="ld-count display block text-[clamp(2.6rem,9vw,4rem)] leading-none tabular-nums text-[#FFF8EF]">00</span></span>
-          <span className="folio pb-1 text-[#F7D3A0]">Loading</span>
+          <span className="block overflow-hidden"><span ref={countRef} className="ld-count display block text-[clamp(2.6rem,9vw,4rem)] leading-none tabular-nums text-[#FFFFFF]">00</span></span>
+          <span className="folio pb-1 text-[#F2E4A6]">Loading</span>
         </div>
-        <div className="ld-bar mt-3 h-px w-[min(70vw,360px)] overflow-hidden bg-[#FFF8EF]/20">
-          <div ref={barRef} className="h-full origin-left bg-[#F7D3A0]" style={{ transform: 'scaleX(0)' }} />
+        <div className="ld-bar mt-3 h-px w-[min(70vw,360px)] overflow-hidden bg-[#F7F5EF]/20">
+          <div ref={barRef} className="h-full origin-left bg-[#F2E4A6]" style={{ transform: 'scaleX(0)' }} />
         </div>
-        <p className="ld-tag folio mt-6 text-center text-[#FFF8EF]/75">Equity · Equality · Innovation</p>
+        <p className="ld-tag folio mt-6 text-center text-[#FFFFFF]/75">Equity · Equality · Innovation</p>
       </div>
     </div>
   )
