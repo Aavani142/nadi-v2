@@ -21,6 +21,9 @@ import { PROJECT_LABELS } from './hero/Places.jsx'
  * Reduced motion: the finished scene, still.
  */
 
+// the opening plays every time the site is loaded (reloads included), not again on in-site navigation
+let openingPlayed = false
+
 const DEPTH = [6, 10, 16, 20, 30] // pointer travel (px) per layer, far → near
 
 /** A quiet line, once a visit, after the lights have spread: the lit homes open NADI's work. */
@@ -35,12 +38,12 @@ function Hint({ touch, className = '' }) {
 
 export default function NadiHero() {
   const revealed = useRevealed()
-  // the opening (the name written by hand, then the sheet tearing away) plays once per session
+  // the opening (the name written by hand, then the sheet tearing away) plays on every load of the site
   const [opening, setOpening] = useState(() => {
-    try { return !prefersReducedMotion() && sessionStorage.getItem('nadi:opening') !== '1' } catch { return false }
+    return !prefersReducedMotion() && !openingPlayed
   })
   const [torn, setTorn] = useState(!opening)
-  const onReveal = useCallback(() => { setTorn(true); try { sessionStorage.setItem('nadi:opening', '1') } catch { /* no storage */ } }, [])
+  const onReveal = useCallback(() => { openingPlayed = true; setTorn(true) }, [])
   const hadOpening = useRef(opening)
   const onDone = useCallback(() => {
     // the written name has landed on the title: show the title, take the paper away
