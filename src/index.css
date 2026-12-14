@@ -179,13 +179,6 @@ h2 .accent, h2 .accent .ab-char { color: inherit; }
 /* sections are their own stacking context, so their paper backdrops (-z-10) sit above the ground, below content */
 main > section { isolation: isolate; }
 
-/* phone landing kites: a slow swing about the bridle (the string stays attached) */
-.ps-kite { animation: ps-kite 5.5s ease-in-out infinite; }
-.ps-kite + .rs-strings, .ps-kite ~ .ps-kite { animation-delay: -2.2s; }
-@keyframes ps-kite { 0%, 100% { transform: rotate(-5deg) } 50% { transform: rotate(6deg) } }
-.nh.is-off .ps-kite { animation-play-state: paused; }
-@media (prefers-reduced-motion: reduce) { .ps-kite { animation: none; } }
-
 /* phone landing: the sun's reflection shimmering on the river */
 .ps-glint { transform-box: fill-box; transform-origin: center; animation: ps-glint 2.6s ease-in-out infinite; }
 @keyframes ps-glint { 0%, 100% { opacity: .35; transform: scaleX(.7) } 50% { opacity: .9; transform: scaleX(1.08) } }
@@ -311,3 +304,42 @@ main > section { isolation: isolate; }
 @keyframes wh-spin { to { transform: rotate(360deg); } }
 /* the photo lines: without motion, phones swipe them instead */
 @media (prefers-reduced-motion: reduce) { .cl-scroller { overflow-x: auto; } }
+/* landing: egrets crossing; Kappiness at dusk: tea steaming, bulbs glowing, people talking */
+.rs-flock { animation: rs-flock 80s linear infinite; }
+@keyframes rs-flock { 0% { transform: translateX(-1300px) } 100% { transform: translateX(900px) } }
+.rs-wing { transform-box: fill-box; transform-origin: 50% 100%; animation: rs-wing .9s ease-in-out infinite alternate; }
+@keyframes rs-wing { from { transform: scaleY(1) } to { transform: scaleY(-.55) } }
+.rs-steam { animation: rs-steam 3s ease-out infinite; }
+@keyframes rs-steam { 0% { opacity: 0; transform: translateY(2px) } 30% { opacity: .8 } 100% { opacity: 0; transform: translateY(-8px) } }
+.rs-bulb { animation: rs-bulb 3.6s ease-in-out infinite; }
+@keyframes rs-bulb { 0%, 100% { opacity: .75 } 50% { opacity: 1 } }
+.rs-talk { transform-box: fill-box; transform-origin: 50% 100%; animation: rs-talk 3.4s ease-in-out infinite; }
+@keyframes rs-talk { 0%, 100% { transform: rotate(0) } 30% { transform: rotate(-1.4deg) } 60% { transform: rotate(.8deg) } }
+.nh.is-off :is(.rs-flock, .rs-wing, .rs-steam, .rs-bulb, .rs-talk) { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { :is(.rs-flock, .rs-wing, .rs-steam, .rs-bulb, .rs-talk) { animation: none; } }
+/* landing: the places' labels — links inside the scene, a slow pulse on each place */
+
+/* NADI's places in the scene: the drawing is the link; pointing warms its glow, clicking lights it */
+.nh .pl-place { pointer-events: auto; cursor: pointer; outline: none; -webkit-tap-highlight-color: transparent; }
+.nh .pl-place:focus, .nh .pl-place:focus-visible { outline: none; }
+.pl-halo { opacity: 0; transition: opacity .5s ease; pointer-events: none; }
+.nh .pl-place:hover .pl-halo { opacity: .55; }
+.nh .pl-place.is-lit .pl-halo { opacity: 1; transition-duration: .3s; }
+.pl-place .cs-win, .pl-place .vl-win { transition: fill .3s ease; }
+.nh .pl-place:hover .vl-win, .nh .pl-place:hover .cs-win { fill: #FFDDA0; }
+.nh .pl-place.is-lit .vl-win, .nh .pl-place.is-lit .cs-win { fill: #FFF0C4; }
+
+/* the clothesline prints: always moving a little in the breeze, each at its own rhythm */
+.cl-wind { animation: cl-breeze 4.6s ease-in-out infinite alternate; will-change: transform; }
+li:nth-child(3n+1) > .cl-wind { animation-duration: 3.9s; animation-delay: -1.2s; }
+li:nth-child(3n+2) > .cl-wind { animation-duration: 5.3s; animation-delay: -2.6s; }
+li:nth-child(4n) > .cl-wind { animation-name: cl-breeze-b; animation-delay: -.7s; }
+@keyframes cl-breeze { 0% { transform: rotate(-2.6deg); } 50% { transform: rotate(1.4deg); } 100% { transform: rotate(3deg); } }
+@keyframes cl-breeze-b { 0% { transform: rotate(2.4deg); } 45% { transform: rotate(-1.8deg); } 100% { transform: rotate(-3deg); } }
+@media (prefers-reduced-motion: reduce) { .cl-wind { animation: none; } }
+
+/* the landing's scroll cue: a small light running down a thin line */
+.nh-cue-dot { animation: nh-cue 2.4s cubic-bezier(.6,0,.4,1) infinite; }
+@keyframes nh-cue { 0% { transform: translateY(-100%); } 70%, 100% { transform: translateY(300%); } }
+.nh.is-off .nh-cue-dot { animation-play-state: paused; }
+@media (prefers-reduced-motion: reduce) { .nh-cue-dot { animation: none; transform: translateY(100%); } }

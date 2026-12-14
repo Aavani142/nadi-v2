@@ -9,7 +9,7 @@ import PaperBackdrop from './PaperBackdrop.jsx'
  * own paper. A pinned, scroll-driven sequence: for each chapter a photograph falls onto a pile like a
  * sheet of paper, the chapter's word rises into place, and its emblem is laid beside the pile —
  * an eye for the vision, a compass for the mission, two linked rings
- * for the commitment. All copy is NADI's own (pamphlet, Annual Report 2025–2026 Director's Message).
+ * for the commitment. All copy is NADI's own.
  */
 export const CHAPTERS = [
   { key: 'vision', label: 'Vision', motif: 'eye', statement: org.vision + '.', body: org.intro, photo: photos.teamNight, r: -2.4 },
@@ -17,7 +17,7 @@ export const CHAPTERS = [
     key: 'mission', label: 'Mission', motif: 'compass', statement: org.mission + '.', photo: photos.campus, r: 1.8,
     body: 'Building resilient community structures through professional, measurable development programmes — at the grassroots, held to standards of transparency, accountability and long-term impact.',
   },
-  { key: 'commitment', label: 'Commitment', motif: 'knot', statement: `“${org.commitment}”`, body: "From the Director's Message.", photo: photos.learningPlay, r: -1.2 },
+  { key: 'commitment', label: 'Commitment', motif: 'knot', statement: org.commitment, body: '', photo: photos.learningPlay, r: -1.2 },
 ]
 const N = CHAPTERS.length
 const pad = (n) => String(n).padStart(2, '0')

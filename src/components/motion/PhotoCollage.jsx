@@ -40,12 +40,12 @@ export default function PhotoCollage({ items, eyebrow, title, intro, tone = 'ivo
       .fromTo(ref.current.querySelectorAll('.pc-win img'), { scale: 1.3, filter: 'grayscale(1) contrast(1.1)' },
         { scale: 1, filter: 'grayscale(0) contrast(1)', duration: 1.8, stagger: 0.1, ease: 'expo.out' }, 0.3)
       .from('.pc-cap', { y: 10, autoAlpha: 0, duration: 0.8, stagger: 0.08 }, 0.9)
-    if (window.matchMedia('(min-width:1024px)').matches) {
-      prints.forEach((el, i) => {
-        gsap.fromTo(el, { y: DEPTH[i % 6] * 0.5 }, { y: -DEPTH[i % 6] * 0.5, ease: 'none',
-          scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } })
-      })
-    }
+    // the prints drift at their own depths as the page scrolls (gentler on small screens)
+    const k = window.matchMedia('(min-width:1024px)').matches ? 0.5 : 0.25
+    prints.forEach((el, i) => {
+      gsap.fromTo(el, { y: DEPTH[i % 6] * k }, { y: -DEPTH[i % 6] * k, ease: 'none',
+        scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'bottom top', scrub: true } })
+    })
   })
 
   return (

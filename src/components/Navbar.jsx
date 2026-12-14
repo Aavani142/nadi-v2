@@ -71,7 +71,9 @@ export default function Navbar() {
 
   const links = nav.filter((n) => !n.cta)
   const cta = nav.find((n) => n.cta)
-  const tone = 'text-[#164B72]'
+  // over the painted landing the bar is ivory; on the paper pages (and once scrolled) it is blue
+  const overHero = home && !solid && !open
+  const tone = overHero ? 'text-ivory' : 'text-[#164B72]'
 
   return (
     <>
@@ -80,11 +82,12 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: EASE, delay: firstIn.current ? 0.9 : 0 }}
         onAnimationComplete={() => { if (revealed) firstIn.current = false }}>
         <div className={`transition-[background-color,box-shadow] duration-500 ${(solid || darkTop) && !open ? 'bg-[#F7F5EF]/[.94] shadow-[0_1px_0_rgba(33,45,52,0.10)] backdrop-blur-md' : 'bg-transparent'}`}>
+          {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#1d2a44]/45 to-transparent" />}
           <nav aria-label="Primary" className={`frame flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-500 ${solid ? 'h-16' : 'h-20'}`}>
             {/* transparent logo: ivory wordmark over the dark hero / open menu, full colour on the light bar */}
             <a href="#top" onClick={(e) => onAnchor(e, '#top')} className="relative z-[60] grid shrink-0" aria-label="NADI Foundation — home">
               {/* the official logo, assembling itself as the header arrives; ripples on hover / tap */}
-              <LogoMotion variant={open ? 'dark' : 'light'} play={revealed} delay={0.9} ripple
+              <LogoMotion variant={open || overHero ? 'dark' : 'light'} play={revealed} delay={0.9} ripple
                 className={`w-auto transition-[height] duration-500 ${solid ? 'h-8 sm:h-9' : 'h-10 sm:h-12'}`} />
             </a>
 
@@ -96,8 +99,8 @@ export default function Navbar() {
                     <NavLink item={n} onAnchor={onAnchor} aria-current={isActive ? 'location' : undefined}
                       className={`group relative block px-2.5 py-2 text-[14px] font-semibold transition-opacity ${isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}>
                       {n.label}
-                      <span className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 bg-[#164B72]/40`} />
-                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full bg-[#A84E42]`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                      <span className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 ${overHero ? 'bg-ivory/60' : 'bg-[#164B72]/40'}`} />
+                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full ${overHero ? 'bg-[#E9D47E]' : 'bg-[#A84E42]'}`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                     </NavLink>
                   </li>
                 )
@@ -112,7 +115,7 @@ export default function Navbar() {
                 <ArrowUpRight size={15} className="max-[359px]:hidden transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
               </NavLink>
               <button type="button" onClick={() => setOpen((o) => !o)} aria-expanded={open} aria-controls="mobile-menu" aria-label={open ? 'Close menu' : 'Open menu'}
-                className={`relative z-[60] grid h-12 w-12 place-items-center rounded-full transition-colors xl:hidden ${open ? 'bg-ivory text-navy' : 'bg-[#164B72]/10 text-[#164B72]'}`}>
+                className={`relative z-[60] grid h-12 w-12 place-items-center rounded-full transition-colors xl:hidden ${open ? 'bg-ivory text-navy' : overHero ? 'bg-ivory/15 text-ivory' : 'bg-[#164B72]/10 text-[#164B72]'}`}>
                 <span className="relative block h-3 w-5">
                   <span className={`absolute left-0 h-[1.5px] w-5 bg-current transition-all duration-300 ${open ? 'top-1.5 rotate-45' : 'top-0'}`} />
                   <span className={`absolute left-0 h-[1.5px] bg-current transition-all duration-300 ${open ? 'top-1.5 w-5 -rotate-45' : 'top-3 w-3.5'}`} />

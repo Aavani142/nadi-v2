@@ -1,6 +1,6 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
-import WaterHero from '../components/hero/WaterHero.jsx'
+import NadiHero from '../components/NadiHero.jsx'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
 import PhotoRiver from '../components/motion/PhotoRiver.jsx'
 
@@ -17,7 +17,7 @@ import KeralaMapExperience from '../components/keralamap/KeralaMapExperience.jsx
 import NetworkSection from '../components/NetworkSection.jsx'
 import StoriesSection from '../components/StoriesSection.jsx'
 import SupportSection from '../components/PartnershipSection.jsx'
-import { useRevealed } from '../lib/intro.js'
+import { useRevealed, prefersReducedMotion } from '../lib/intro.js'
 import { scrollToHash } from '../lib/SmoothScroll.jsx'
 import { ScrollTrigger } from '../lib/gsap.js'
 
@@ -59,36 +59,61 @@ export default function Home() {
     }
   }, [revealed, hash])
 
+  // The landing must open smoothly, so the rest of the page is not built while it plays: mounting every
+  // section at once blocks the main thread for seconds. Once the landing has settled (or the moment the
+  // visitor starts to scroll, or arrives at a section's link), the sections are built one per idle slot.
+  const [shown, setShown] = useState(() => (hash || prefersReducedMotion() ? REST.length : 0))
+  const [go, setGo] = useState(false)
+  useEffect(() => { if (hash) setShown(REST.length) }, [hash])
+  useEffect(() => {
+    if (shown >= REST.length) return
+    const all = () => setShown(REST.length)
+    const start = () => setGo(true)
+    const opts = { passive: true }
+    window.addEventListener('nadi:settled', start)
+    window.addEventListener('wheel', all, opts)
+    window.addEventListener('touchmove', all, opts)
+    window.addEventListener('keydown', all)
+    const fallback = setTimeout(start, 12000)
+    return () => {
+      clearTimeout(fallback)
+      window.removeEventListener('nadi:settled', start)
+      window.removeEventListener('wheel', all, opts)
+      window.removeEventListener('touchmove', all, opts)
+      window.removeEventListener('keydown', all)
+    }
+  }, [shown])
+  useEffect(() => {
+    if (shown >= REST.length) { requestAnimationFrame(() => ScrollTrigger.refresh()); return }
+    if (!go) return
+    const ric = window.requestIdleCallback || ((f) => setTimeout(f, 50))
+    const cic = window.cancelIdleCallback || clearTimeout
+    const id = ric(() => setShown((n) => n + 1), { timeout: 400 })
+    return () => cic(id)
+  }, [go, shown])
+
   return (
     <main id="main">
       {/* each section rises over the last as a cut-paper ridgeline — the landing's hills, carried down the page */}
       <SeamDefs />
-      <WaterHero />
-      <PaperSeam to={IVORY} seed={2} />
-      {/* 02 · who we are — straight after the landing, on its own paper; it rises out of the landing as the next sheet of paper */}
-      <VisionMissionScroll id="vision" />
-      <PaperSeam to={BLUE} seed={22} />
-      <FocusSection />
-      <PaperSeam to={IVORY} seed={17} />
-      <InitiativesSection />
-      {/* the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it */}
-      <PaperSeam to="#183D31" seed={19} />
-      <KeralaMapExperience />
-      <PaperSeam to="#EFEBE0" seed={6} />
-      <ImpactSection />
-      <PaperSeam to="#164B72" seed={3} />
-      <DirectorSection />
-      <PaperSeam to="#183D31" seed={23} />
-      <PhotoRiver />
-      <PaperSeam to={PAPER} seed={11} />
-      <SDGExperience />
-      <EventsSection />
-      <PaperSeam to={BLUE} seed={4} />
-      <NetworkSection />
-      <PaperSeam to={IVORY} seed={7} />
-      <StoriesSection />
-      <PaperSeam to="#E9D47E" seed={13} />
-      <SupportSection />
+      <NadiHero />
+      {REST.slice(0, shown).map((Section, i) => <Section key={i} />)}
     </main>
   )
 }
+
+// the page below the landing, in the order it is built
+const REST = [
+  () => <><PaperSeam to={IVORY} seed={2} />{/* 02 · who we are */}<VisionMissionScroll id="vision" /></>,
+  () => <><PaperSeam to={BLUE} seed={22} /><FocusSection /></>,
+  () => <><PaperSeam to={IVORY} seed={17} /><InitiativesSection /></>,
+  // the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it
+  () => <><PaperSeam to="#183D31" seed={19} /><KeralaMapExperience /></>,
+  () => <><PaperSeam to="#EFEBE0" seed={6} /><ImpactSection /></>,
+  () => <><PaperSeam to="#164B72" seed={3} /><DirectorSection /></>,
+  () => <><PaperSeam to="#183D31" seed={23} /><PhotoRiver /></>,
+  () => <><PaperSeam to={PAPER} seed={11} /><SDGExperience /><EventsSection /></>,
+  () => <><PaperSeam to={BLUE} seed={4} /><NetworkSection /></>,
+  () => <><PaperSeam to={IVORY} seed={7} /><StoriesSection /></>,
+  () => <><PaperSeam to="#E9D47E" seed={13} /><SupportSection /></>,
+]

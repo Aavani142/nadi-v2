@@ -1,4 +1,5 @@
 import { createContext, useContext } from 'react'
+import { Kappiness, Hamlet, Place } from './Places.jsx'
 
 /**
  * The landing's world: a Kerala backwater at golden hour, made like cut paper — layered hills, coconut
@@ -8,7 +9,7 @@ import { createContext, useContext } from 'react'
  * Each depth is its own full-bleed <svg> (same viewBox, anchored bottom-right), so NadiHero can move
  * the layers independently for parallax as plain composited transforms; the paper filter (torn edge,
  * grain, a soft cast shadow) then renders once and is never re-run while things move. Only the kites
- * animate inside their SVG (NadiHero drives them via `driveKites`).
+ * animate inside their SVG (CSS).
  */
 
 export const VB = '0 0 1600 900'
@@ -78,6 +79,9 @@ export function SceneDefs() {
         <radialGradient id="rs-sun">
           <stop offset="0" stopColor="#FFE2A8" /><stop offset="0.6" stopColor="#F7B36A" /><stop offset="1" stopColor="#F29A5A" />
         </radialGradient>
+        <radialGradient id="rs-lampglow">
+          <stop offset="0" stopColor="#FFD58A" stopOpacity=".75" /><stop offset=".45" stopColor="#FFC56A" stopOpacity=".3" /><stop offset="1" stopColor="#FFC56A" stopOpacity="0" />
+        </radialGradient>
         <radialGradient id="rs-glow">
           <stop offset="0" stopColor="#FFD9A0" stopOpacity="0.55" /><stop offset="1" stopColor="#FFD9A0" stopOpacity="0" />
         </radialGradient>
@@ -109,9 +113,8 @@ export function Sky() {
         {cloud(1330, 420, 260, '#F4C9A8', 0.9)}
         {cloud(980, 470, 200, '#F6D2B0', 0.8)}
       </g>
-      <g stroke="#2a2433" strokeWidth="2.4" fill="none" strokeLinecap="round" opacity=".65">
-        <path d="M1010 300 q8 -8 16 0 q8 -8 16 0" /><path d="M1060 270 q6 -6 12 0 q6 -6 12 0" /><path d="M960 330 q5 -5 10 0 q5 -5 10 0" />
-      </g>
+      <Flock x={1500} y={230} s={1.05} />
+      <Flock x={620} y={390} s={0.85} n={4} delay={-30} />
     </Layer>
   )
 }
@@ -129,23 +132,115 @@ export function FarHills() {
 }
 
 // ── banks with palms ─────────────────────────────────────────────────────────
-export function Palm({ x, y, h, lean = 0.25, s = 1, c = P.palm }) {
-  const tx = x + h * lean, ty = y - h
-  const leaves = [-170, -140, -112, -80, -52, -22, 6].map((a, i) => {
-    const r = (a * Math.PI) / 180, L = (58 + (i % 3) * 10) * s
-    const ex = tx + Math.cos(r) * L, ey = ty + Math.sin(r) * L + 22 * s
-    const mx = tx + Math.cos(r) * L * 0.5, my = ty + Math.sin(r) * L * 0.5 - 6 * s
-    const nx = -Math.sin(r) * 9 * s, ny = Math.cos(r) * 9 * s
-    return <path key={i} d={`M${tx} ${ty} Q${mx + nx} ${my + ny} ${ex} ${ey} Q${mx - nx * 0.2} ${my - ny * 0.2 - 4} ${tx} ${ty} Z`} fill={i % 2 ? c : P.palm2} />
-  })
+/**
+ * A Kerala country boat (vallam), drawn in proportion: a long, slim hull with a raised prow and plank
+ * lines, a low load of coir sacks, and a boatman in a mundu and head towel standing at the stern,
+ * poling with a long bamboo pole. Origin: the waterline at the hull's middle; about 220 units long.
+ */
+export function Vallam() {
+  const skin = SKIN[3]
   return (
     <g>
-      <path d={`M${x - 4 * s} ${y} Q${x + h * lean * 0.2} ${y - h * 0.55} ${tx - 2 * s} ${ty} L${tx + 2 * s} ${ty} Q${x + h * lean * 0.2 + 7 * s} ${y - h * 0.55} ${x + 5 * s} ${y} Z`} fill={P.trunk} />
-      {leaves}
-      <circle cx={tx} cy={ty + 6 * s} r={5 * s} fill="#5a3f22" />
+      <ellipse cx="0" cy="11" rx="100" ry="4.5" fill="#0B1E2E" opacity=".35" />
+      {/* the pole, into the water behind the stern */}
+      <path d="M-18 -124 L-112 22" stroke="#8C6B3F" strokeWidth="2.4" strokeLinecap="round" />
+      {/* the boatman */}
+      <path d="M-64 -40 L-66 -6 L-49 -6 L-50 -40 Z" fill="#ECE5D3" />
+      <path d="M-63 -30 L-52 -30" stroke="#CFC6B0" strokeWidth="1.2" />
+      <path d="M-65 -40 L-64 -64 Q-57 -69 -50 -64 L-49 -40 Z" fill="#3E5D78" />
+      <path d="M-59.5 -69 L-54.5 -69 L-55 -64 L-59 -64 Z" fill={skin} />
+      <circle cx="-57" cy="-74.5" r="5.6" fill={skin} />
+      <path d="M-63 -75 Q-62 -83 -57 -83 Q-51 -83 -50.5 -76 Q-54 -78.5 -57 -78.5 Q-60 -78.5 -63 -75 Z" fill="#ECE5D3" />
+      <path d="M-51 -64 Q-41 -70 -36 -94" stroke={skin} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+      <path d="M-63 -63 Q-71 -56 -67 -50" stroke={skin} strokeWidth="3.4" strokeLinecap="round" fill="none" />
+      {/* the hull */}
+      <path d="M-106 -15 C-98 -8 -82 6 -42 8 L52 8 C82 6 100 -6 110 -28 C112 -32 108 -34 105 -30 C96 -17 82 -8 52 -6 L-42 -6 C-76 -6 -96 -10 -106 -15 Z" fill="#2B1C12" />
+      <path d="M-100 -12 C-82 -5 -62 -4 -42 -4 L52 -4 C80 -6 96 -14 106 -28" stroke="#7A5332" strokeWidth="2.2" fill="none" />
+      <path d="M-90 -2 C-72 3 -54 4 -42 4 L52 4 C72 3 88 -2 99 -11" stroke="#4A3020" strokeWidth="1.2" fill="none" />
+      {/* a low load of coir sacks */}
+      <path d="M6 -5 C9 -21 38 -23 44 -5 Z" fill="#B98C4C" />
+      <path d="M30 -5 C34 -17 58 -18 64 -5 Z" fill="#9A6F37" />
+      <path d="M14 -12 Q25 -15 36 -12 M38 -10 Q48 -13 58 -10" stroke="#7E5A2B" strokeWidth="1" fill="none" />
     </g>
   )
 }
+
+/**
+ * A coconut palm as it really grows: a slender trunk, swollen at the foot and tapering, curving up with
+ * its ring scars; a crown of long pinnate fronds — the upper ones arching, the lower ones hanging —
+ * each a midrib with fine leaflets falling from both sides; a cluster of nuts under the crown and an
+ * old brown frond hanging below.
+ */
+export function Palm({ x, y, h, lean = 0.25, s = 1, c = P.palm }) {
+  const tx = x + h * lean, ty = y - h
+  const cx = x + h * lean * 0.2, cy = y - h * 0.55 // trunk curve control
+  const at = (t) => [(1 - t) ** 2 * x + 2 * (1 - t) * t * cx + t * t * tx, (1 - t) ** 2 * y + 2 * (1 - t) * t * cy + t * t * ty]
+  const tan = (t) => { const dx = 2 * (1 - t) * (cx - x) + 2 * t * (tx - cx), dy = 2 * (1 - t) * (cy - y) + 2 * t * (ty - cy), l = Math.hypot(dx, dy); return [dx / l, dy / l] }
+  // trunk outline: wide at the foot, narrowing to the crown
+  const N = 14, L = [], R = [], rings = []
+  for (let i = 0; i <= N; i++) {
+    const t = i / N, [px, py] = at(t), [ux, uy] = tan(t), w = s * (3.2 + 3.4 * (1 - t) ** 3 + 1.2 * (1 - t))
+    L.push([px - uy * -w, py + ux * -w]); R.push([px + uy * -w, py - ux * -w])
+  }
+  const rn = Math.max(6, Math.round(h / (7 * s)))
+  for (let i = 1; i < rn; i++) {
+    const t = i / rn, [px, py] = at(t), [ux, uy] = tan(t), w = s * (3.2 + 3.4 * (1 - t) ** 3 + 1.2 * (1 - t))
+    rings.push(`M${px + uy * w} ${py - ux * w} Q${px + ux * 1.4 * s} ${py + uy * 1.4 * s + 1.2 * s} ${px - uy * w} ${py + ux * w}`)
+  }
+  const trunk = `M${L.map((q) => q.join(' ')).join(' L')} L${R.reverse().map((q) => q.join(' ')).join(' L')} Z`
+
+  // fronds: angle from the crown (0 = right, -90 = up); the lower ones droop hard
+  const ANG = [-196, -176, -158, -141, -124, -106, -90, -73, -56, -38, -20, -2, 16]
+  const fronds = ANG.map((deg, i) => {
+    const a = (deg * Math.PI) / 180 + lean * 0.25, len = s * (64 + ((i * 7) % 5) * 5)
+    const down = Math.max(0, Math.sin(a) + 0.35) // 0 for the upright ones, more for the side ones
+    const ex = tx + Math.cos(a) * len, ey = ty + Math.sin(a) * len * 0.72 + len * 0.42 * (0.4 + down)
+    const mx = tx + Math.cos(a) * len * 0.5, my = ty + Math.sin(a) * len * 0.5 - len * 0.16
+    const q = (t) => [(1 - t) ** 2 * tx + 2 * (1 - t) * t * mx + t * t * ex, (1 - t) ** 2 * ty + 2 * (1 - t) * t * my + t * t * ey]
+    let leaflets = ''
+    const K = 20
+    for (let k = 2; k < K; k++) {
+      const t = k / K, [px, py] = q(t), [qx, qy] = q(Math.min(1, t + 0.02))
+      let ux = qx - px, uy = qy - py; const l = Math.hypot(ux, uy) || 1; ux /= l; uy /= l
+      const ll = s * (4 + 15 * Math.sin(Math.PI * Math.min(1, t * 1.15)) ** 0.7)
+      for (const side of [1, -1]) {
+        let dx = -uy * side * 0.7 + ux * 0.35, dy = ux * side * 0.7 + uy * 0.35 + 0.95
+        const dl = Math.hypot(dx, dy); dx /= dl; dy /= dl
+        leaflets += `M${px.toFixed(1)} ${py.toFixed(1)} q${(dx * ll * 0.5).toFixed(1)} ${(dy * ll * 0.5 - ll * 0.08).toFixed(1)} ${(dx * ll).toFixed(1)} ${(dy * ll).toFixed(1)} `
+      }
+    }
+    const col = i % 3 === 0 ? P.palm2 : i % 3 === 1 ? c : '#466B4C'
+    return (
+      <g key={i}>
+        <path d={leaflets} stroke={col} strokeWidth={1.15 * s} strokeLinecap="round" fill="none" />
+        <path d={`M${tx} ${ty} Q${mx} ${my} ${ex} ${ey}`} stroke="#5C6B3E" strokeWidth={1.5 * s} fill="none" strokeLinecap="round" />
+      </g>
+    )
+  })
+  // an old frond hanging brown below the crown
+  const old = `M${tx} ${ty + 3 * s} q${-8 * s} ${10 * s} ${-12 * s} ${34 * s}`
+  return (
+    <g>
+      <path d={trunk} fill={P.trunk} />
+      <path d={`M${at(0.02).join(' ')} Q${cx + 2.5 * s} ${cy} ${tx + 1.5 * s} ${ty}`} stroke="#6E5A48" strokeWidth={1.6 * s} fill="none" opacity=".8" />
+      <path d={rings.join(' ')} stroke="#2E221A" strokeWidth={0.8 * s} fill="none" opacity=".55" />
+      <path d={old} stroke="#7A6345" strokeWidth={2.4 * s} fill="none" strokeLinecap="round" />
+      <path d={old} stroke="#8E7652" strokeWidth={7 * s} strokeDasharray={`${1 * s} ${2.2 * s}`} fill="none" opacity=".7" />
+      {fronds}
+      <g fill="#6B5A2E">
+        {[[-4, 5], [3, 6], [0, 9], [-6, 10], [5, 11]].map(([dx, dy], i) => <circle key={i} cx={tx + dx * s} cy={ty + dy * s} r={3.3 * s} fill={i % 2 ? '#7C6A34' : '#5E5A2C'} />)}
+      </g>
+    </g>
+  )
+}
+
+// far bank, upstream to down: the light reaches these last-to-first
+const HAMLET = [
+  { slug: 'prabodhini', x: 452, y: 642, s: 0.34, v: 1, trees: [[430, 640, 1.1, true], [520, 628, 0.5, false, true]] },
+  { slug: 'navajeevana', x: 586, y: 660, s: 0.38, v: 0, trees: [[668, 652, 1.2, true], [578, 652, 0.55, false, true]] },
+  { slug: 'youth-for-action', x: 716, y: 674, s: 0.42, v: 2 },
+  { slug: 'ekatva', x: 900, y: 684, s: 0.44, v: 1, flip: true, trees: [[930, 680, 1.25, true]] },
+]
 
 /** `front`: only the palm that stands in front of the name (the rest of the bank sits behind it). */
 export function Banks({ front = false }) {
@@ -167,6 +262,9 @@ export function Banks({ front = false }) {
         <Palm x={1380} y={636} h={190} lean={0.2} s={1.05} />
         <Palm x={1530} y={636} h={150} lean={-0.25} s={0.9} />
       </g>
+      {/* a hamlet on the far bank whose lights come on one by one, spreading out from Kappiness:
+          each home opens one of NADI's initiatives */}
+      <Hamlet homes={HAMLET} />
     </Layer>
   )
 }
@@ -183,22 +281,11 @@ export function River() {
         <rect x="0" y="640" width="1100" height="260" filter="url(#rs-streaks)" opacity=".55" />
         {/* the sun's path on the water */}
         
-        <g className="rs-ripples" stroke="#FFE9C8" strokeLinecap="round" fill="none">
-          {[[930, 684, 40], [760, 724, 60], [560, 770, 80], [860, 760, 50], [380, 820, 110], [640, 840, 90], [200, 868, 120], [500, 880, 70]].map(([x, y, w], i) => (
-            <path key={i} className="rs-ripple" style={{ animationDelay: `${-i * 1.7}s` }} d={`M${x} ${y} q${w / 2} -5 ${w} 0`} strokeWidth={1.6 + i * 0.25} opacity=".7" />
-          ))}
-        </g>
       </g>
       {/* a vallam with its rower */}
       <g className="rs-boat" filter="url(#rs-paper-s)">
-        <g transform="translate(610 806)"><g className="rs-rock">
-          <path d="M-74 -10 Q-80 -22 -70 -24 Q-60 -4 0 -2 Q60 -4 70 -24 Q80 -22 74 -10 Q40 14 0 14 Q-40 14 -74 -10 Z" fill="#3B2617" />
-          <path d="M-62 -8 Q0 4 62 -8" stroke="#6B4528" strokeWidth="3" fill="none" />
-          <circle cx="6" cy="-40" r="7" fill={SKIN[3]} />
-          <circle cx="4" cy="-43" r="7" fill={P.ink} />
-          <path d="M-4 -32 L16 -32 L14 -6 L-2 -6 Z" fill={P.saffron} />
-          <path d="M14 -26 L-30 30" stroke="#6B4528" strokeWidth="3" strokeLinecap="round" />
-          <path d="M-30 30 l-8 10" stroke="#6B4528" strokeWidth="7" strokeLinecap="round" />
+        <g transform="translate(610 800) scale(.92)"><g className="rs-rock">
+          <Vallam />
         </g></g>
       </g>
     </Layer>
@@ -207,7 +294,8 @@ export function River() {
 
 // ── people ───────────────────────────────────────────────────────────────────
 const rad = (d) => (d * Math.PI) / 180
-const A1 = 19, A2 = 18
+const A1 = 17, A2 = 17
+const SH = -82 // shoulder height (standing)
 function limb([sx, sy], [a, b]) {
   const e = [sx + A1 * Math.sin(rad(a)), sy + A1 * Math.cos(rad(a))]
   return { e, h: [e[0] + A2 * Math.sin(rad(a + b)), e[1] + A2 * Math.cos(rad(a + b))] }
@@ -215,84 +303,95 @@ function limb([sx, sy], [a, b]) {
 
 /** Fig geometry, so kite strings can find the hand. */
 export function handOf({ x, y, s = 1, face = 1, sit, arm }) {
-  const lift = sit ? 26 : 0
-  const { h } = limb([6, -84 + lift], arm)
+  const lift = sit ? 28 : 0
+  const { h } = limb([5.5, SH + lift], arm)
   return [x + face * s * h[0], y + s * h[1]]
 }
 
+// grown-up clothing: deep, muted colours, not festival primaries
+export const WEAR = {
+  terracotta: '#B9573C', teal: '#1E6B68', indigo: '#36487F', ochre: '#C9922E', maroon: '#7E2D41',
+  offwhite: '#E9E2CF', olive: '#62703A', slate: '#3C4A5C', sand: '#B8A07A', charcoal: '#2A2B31', grey: '#BDB6AA',
+}
+
 /**
- * A small paper figure seen from a distance, facing +x (face -1 mirrors). Feet at (x, y), ~100 units tall.
+ * A paper figure of an adult seen from a distance, facing +x (face -1 mirrors). Feet at (x, y), ~100
+ * units tall, in adult proportions (head about one-seventh of the height), slim limbs.
+ * bottom: trousers; mundu / kurta change the cut. hold: book, clipboard, stick.
  */
-export function Fig({ x, y, s = 1, face = 1, skin = SKIN[1], hair = 'short', hairC = P.ink, top, bottom = P.denim, kurta, sit, kid, arm = [10, 8], back = [-8, 0], hold }) {
-  const lift = sit ? 26 : 0
-  const hr = kid ? 9.5 : 8.2
-  const hd = [2, -96 + lift]
-  const F = limb([6, -84 + lift], arm), B = limb([-6, -84 + lift], back)
-  const hem = kurta ? -38 + lift : -46 + lift
+export function Fig({ x, y, s = 1, face = 1, skin = SKIN[1], hair = 'short', hairC = P.ink, top, bottom = WEAR.slate, kurta, mundu, sit, arm = [10, 8], back = [-8, 0], hold }) {
+  const lift = sit ? 28 : 0
+  const hr = 6.2
+  const hd = [1.5, -93 + lift]
+  const F = limb([5.5, SH + lift], arm), B = limb([-5.5, SH + lift], back)
+  const hem = kurta ? -36 + lift : -47 + lift
   return (
     <g transform={`translate(${x} ${y}) scale(${s * face} ${s})`}>
-      <ellipse cx={sit ? 10 : 0} cy="0" rx={sit ? 22 : 15} ry="3" fill="#000" opacity=".25" />
-      {hair === 'long' && <rect x={hd[0] - 11} y={hd[1] - 6} width="11" height="30" rx="5" fill={hairC} />}
-      <path d={`M-6 ${-84 + lift} L${B.e[0]} ${B.e[1]} L${B.h[0]} ${B.h[1]}`} stroke={top} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity=".85" />
+      <ellipse cx={sit ? 10 : 0} cy="0" rx={sit ? 22 : 12} ry="2.6" fill="#000" opacity=".22" />
+      {hold === 'stick' && <path d={`M${F.h[0] + 1} ${F.h[1] - 2} L${F.h[0] + 5} -1`} stroke="#5A4128" strokeWidth="2" strokeLinecap="round" />}
+      {hair === 'long' && <path d={`M${hd[0] - 6} ${hd[1] - 3} L${hd[0] - 8} ${hd[1] + 20} Q${hd[0] - 4} ${hd[1] + 23} ${hd[0] - 1} ${hd[1] + 19} L${hd[0] - 1} ${hd[1] + 2} Z`} fill={hairC} />}
+      <path d={`M-5.5 ${SH + lift} L${B.e[0]} ${B.e[1]} L${B.h[0]} ${B.h[1]}`} stroke={top} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" fill="none" opacity=".85" />
       {sit ? (
-        <g stroke={bottom} strokeWidth="8.5" strokeLinecap="round" strokeLinejoin="round" fill="none">
-          <path d="M-2 -22 L18 -36 L26 -4" /><path d="M4 -20 L24 -30 L34 -4" opacity=".9" />
+        <g stroke={bottom} strokeWidth="6" strokeLinecap="round" strokeLinejoin="round" fill="none">
+          <path d="M-2 -20 L17 -34 L24 -4" /><path d="M3 -19 L22 -29 L31 -4" opacity=".88" />
         </g>
+      ) : mundu ? (
+        <path d="M-8 -48 L8 -48 L9.5 -3 L-9.5 -3 Z" fill={bottom} />
       ) : (
         <g fill={bottom}>
-          <path d="M-9 -47 L0 -47 L-4 -3 L-10 -3 Z" opacity=".88" /><path d="M0 -47 L9 -47 L9 -3 L3 -3 Z" />
+          <path d="M-7 -48 L0 -48 L-2.5 -3 L-6.5 -3 Z" opacity=".88" /><path d="M0 -48 L7 -48 L6 -3 L2 -3 Z" />
         </g>
       )}
-      <g fill={P.charcoal}>{sit ? <><ellipse cx="28" cy="-3" rx="6" ry="3" /><ellipse cx="36" cy="-3" rx="6" ry="3" /></> : <><ellipse cx="-6" cy="-2.5" rx="6" ry="3" /><ellipse cx="7" cy="-2.5" rx="6" ry="3" /></>}</g>
-      <path d={`M-11 ${-80 + lift} C-11 ${-86 + lift} -7 ${-89 + lift} 0 ${-89 + lift} C7 ${-89 + lift} 11 ${-86 + lift} 11 ${-80 + lift} L${kurta ? 12 : 10} ${hem} L${kurta ? -12 : -10} ${hem} Z`} fill={top} />
+      {mundu && !sit && <path d="M-7.5 -30 L7.5 -30" stroke="#000" strokeOpacity=".12" strokeWidth="1" />}
+      <g fill={P.charcoal}>{sit ? <><ellipse cx="25" cy="-2.4" rx="4.4" ry="2.2" /><ellipse cx="32" cy="-2.4" rx="4.4" ry="2.2" /></> : <><ellipse cx="-4.5" cy="-2.2" rx="4.4" ry="2.2" /><ellipse cx="5.5" cy="-2.2" rx="4.4" ry="2.2" /></>}</g>
+      <path d={`M-8.5 ${SH + 3 + lift} C-8.5 ${SH - 3 + lift} -5 ${SH - 5 + lift} 0 ${SH - 5 + lift} C5 ${SH - 5 + lift} 8.5 ${SH - 3 + lift} 8.5 ${SH + 3 + lift} L${kurta ? 10.5 : 8} ${hem} L${kurta ? -10.5 : -8} ${hem} Z`} fill={top} />
+      <path d={`M${hd[0] - 2.4} ${hd[1] + 5} L${hd[0] + 2.4} ${hd[1] + 5} L${hd[0] + 2} ${SH - 4 + lift} L${hd[0] - 2} ${SH - 4 + lift} Z`} fill={skin} />
       {hair === 'hijab' ? (
         <>
-          <path d={`M${hd[0] - 12} ${hd[1] + 14} C${hd[0] - 14} ${hd[1] - 14} ${hd[0] + 14} ${hd[1] - 14} ${hd[0] + 12} ${hd[1] + 14} Z`} fill={hairC} />
-          <ellipse cx={hd[0] + 3} cy={hd[1] + 1} rx="5.6" ry="6.6" fill={skin} />
+          <path d={`M${hd[0] - 9} ${hd[1] + 12} C${hd[0] - 10} ${hd[1] - 11} ${hd[0] + 10} ${hd[1] - 11} ${hd[0] + 9} ${hd[1] + 12} Z`} fill={hairC} />
+          <ellipse cx={hd[0] + 2.4} cy={hd[1] + 0.6} rx="4.4" ry="5.2" fill={skin} />
         </>
       ) : (
         <>
-          <circle cx={hd[0] - 2} cy={hd[1] - 2} r={hr + 0.8} fill={hairC} />
           <circle cx={hd[0]} cy={hd[1]} r={hr} fill={skin} />
-          {hair === 'bun' && <circle cx={hd[0] - 7} cy={hd[1] - 7} r="4" fill={hairC} />}
+          <path d={`M${hd[0] - hr - 0.4} ${hd[1] + 1} C${hd[0] - hr} ${hd[1] - hr - 2} ${hd[0] + hr} ${hd[1] - hr - 2} ${hd[0] + hr + 0.4} ${hd[1] - 1.5} Q${hd[0] + 1} ${hd[1] - 4} ${hd[0] - 2} ${hd[1] - 2} Q${hd[0] - 4} ${hd[1] + 2} ${hd[0] - hr - 0.4} ${hd[1] + 1} Z`} fill={hairC} />
+          {hair === 'bun' && <circle cx={hd[0] - 5.5} cy={hd[1] - 4.5} r="3" fill={hairC} />}
         </>
       )}
-      <path d={`M6 ${-84 + lift} L${F.e[0]} ${F.e[1]} L${F.h[0]} ${F.h[1]}`} stroke={top} strokeWidth="5.5" strokeLinecap="round" strokeLinejoin="round" fill="none" />
-      <circle cx={F.h[0]} cy={F.h[1]} r="2.8" fill={skin} />
-      {hold === 'book' && <rect x={F.h[0] - 2} y={F.h[1] - 9} width="10" height="12" rx="1" fill={P.cream} transform={`rotate(-12 ${F.h[0]} ${F.h[1]})`} />}
+      <path d={`M5.5 ${SH + lift} L${F.e[0]} ${F.e[1]} L${F.h[0]} ${F.h[1]}`} stroke={top} strokeWidth="3.8" strokeLinecap="round" strokeLinejoin="round" fill="none" />
+      <circle cx={F.h[0]} cy={F.h[1]} r="2" fill={skin} />
+      {hold === 'book' && <rect x={F.h[0] - 1} y={F.h[1] - 8} width="9" height="11" rx="1" fill={P.cream} transform={`rotate(-12 ${F.h[0]} ${F.h[1]})`} />}
+      {hold === 'can' && <g><rect x={F.h[0] - 2} y={F.h[1] - 1} width="11" height="8" rx="1.5" fill="#557A86" /><path d={`M${F.h[0] + 8} ${F.h[1] + 3} L${F.h[0] + 17} ${F.h[1] - 2}`} stroke="#557A86" strokeWidth="1.8" strokeLinecap="round" /><g fill="#BFE0EA">{[[19, 2], [20, 7], [18, 11]].map(([dx, dy], i) => <circle key={i} className="rs-drop" style={{ animationDelay: `${i * 0.25}s` }} cx={F.h[0] + dx} cy={F.h[1] + dy} r="0.9" />)}</g></g>}
+      {hold === 'clipboard' && <g transform={`rotate(-8 ${F.h[0]} ${F.h[1]})`}><rect x={F.h[0] - 2} y={F.h[1] - 12} width="10" height="13" rx="1" fill="#8A6A45" /><rect x={F.h[0] - 0.8} y={F.h[1] - 10} width="7.6" height="10" fill={P.cream} /></g>}
     </g>
   )
 }
 
-// The cast and where they stand. Kite flyers' hands anchor the strings.
-export const FLYERS = [
-  { x: 1158, y: 778, s: 1.05, face: -1, arm: [168, -14] },
-  { x: 1452, y: 760, s: 1.0, face: -1, arm: [160, 6] },
-]
-export const KITES = [
-  { x: 1000, y: 290, size: 64, p: [1450, 450, 52, 1], a: P.coral, b: '#D9502F', tail: [P.saffron, P.teal, P.saffron, P.teal], flyer: 0 },
-  { x: 1330, y: 360, size: 46, p: [1250, 560, 40, 0], a: P.teal, b: '#0F857D', tail: [P.coral, P.mustard, P.coral], flyer: 1 },
-  { x: 1210, y: 250, size: 32, p: null, a: P.mustard, b: '#CF9F1C', tail: [P.magenta, P.indigo], flyer: 0 },
-]
-
-function Kite({ k, i }) {
-  const s = k.size
+/**
+ * Birds in flight, egrets over the backwaters at dusk: slim pale bodies, legs trailing, wings beating.
+ * The flock crosses the whole sky slowly and comes round again.
+ */
+export function Flock({ x = 0, y = 0, s = 1, n = 6, delay = 0 }) {
+  const V = [[0, 0], [-26, -12], [-24, 14], [-52, -22], [-50, 26], [-78, -30], [-76, 36]].slice(0, n)
   return (
-    <g className="rs-kite" data-kite={i} transform={`translate(${k.x} ${k.y})`}>
-      <path className="rs-tail" d="" stroke="#3b2a1a" strokeWidth="1.6" fill="none" />
-      <g className="rs-bows" />
-      <g filter="url(#rs-paper-s)">
-        <path d={`M0 ${-s} L${s * 0.72} ${-s * 0.12} L0 ${-s * 0.12} Z`} fill={k.a} />
-        <path d={`M0 ${-s} L${-s * 0.72} ${-s * 0.12} L0 ${-s * 0.12} Z`} fill={k.b} />
-        <path d={`M${-s * 0.72} ${-s * 0.12} L0 ${s * 1.05} L0 ${-s * 0.12} Z`} fill={k.a} />
-        <path d={`M${s * 0.72} ${-s * 0.12} L0 ${s * 1.05} L0 ${-s * 0.12} Z`} fill={k.b} />
-        <path d={`M0 ${-s} L0 ${s * 1.05} M${-s * 0.72} ${-s * 0.12} L${s * 0.72} ${-s * 0.12}`} stroke="#5b3d24" strokeWidth="1.8" />
+    <g transform={`translate(${x} ${y}) scale(${s})`}>
+      <g className="rs-flock" style={{ animationDelay: `${delay}s` }}>
+        {V.map(([bx, by], i) => (
+          <g key={i} transform={`translate(${bx} ${by}) scale(${1 - i * 0.04})`} fill="#F6EDE0">
+            <path d="M-9 0 Q0 -2.6 8 -1.4 L12.5 -2.6 L10 0.6 Q0 2.6 -9 1.2 Z" />
+            <path d="M-9 0.6 L-17 1.6" stroke="#F6EDE0" strokeWidth="0.9" strokeLinecap="round" />
+            <g className="rs-wing" style={{ animationDelay: `${-i * 0.17}s` }}>
+              <path d="M-3 -0.4 C-6 -6 -10 -12 -17 -14 C-12 -8 -8 -3 1 0 Z" />
+              <path d="M1 -0.6 C1 -7 0 -12 -3 -16 C3 -11 5 -5 4 -0.4 Z" opacity=".85" />
+            </g>
+          </g>
+        ))}
       </g>
     </g>
   )
 }
 
-/** Foreground: the near bank, grass, the people and their kites. */
+/** Foreground: the near bank, with Kappiness at its far end among the palms. */
 export function NearBank() {
   const tufts = Array.from({ length: 46 }, (_, i) => {
     const x = 700 + i * 20 + ((i * 37) % 11)
@@ -307,75 +406,9 @@ export function NearBank() {
         <path d="M0 830 C80 836 170 862 240 900 L0 900 Z" fill={P.bank2} />
       </g>
       <g>{tufts}</g>
-      <g fill={P.coral} opacity=".9">{[[1080, 800], [1230, 790], [1360, 780], [1510, 770], [960, 820]].map(([x, y], i) => <circle key={i} cx={x} cy={y} r="3.2" fill={i % 2 ? P.mustard : P.coral} />)}</g>
-
-      {/* strings first, so kites and people sit on top */}
-      <g className="rs-strings" stroke="#2a2018" strokeWidth="1.1" fill="none" opacity=".75">
-        {KITES.map((k, i) => <path key={i} data-string={i} d="" />)}
-      </g>
-
-      <g filter="url(#rs-paper-s)">
-        {/* kite flyer, with a child pointing up beside him */}
-        <Fig {...FLYERS[0]} skin={SKIN[0]} top={P.coral} bottom={P.denim} back={[-14, 10]} />
-        <Fig x={1206} y={782} s={0.92} kid face={-1} skin={SKIN[3]} top={P.mustard} bottom={P.coral} arm={[150, 10]} />
-        {/* two students sitting on the bank, talking */}
-        <Fig x={1282} y={770} s={1} sit skin={SKIN[2]} hair="hijab" hairC={P.teal} top={P.indigo} bottom={P.charcoal} arm={[60, 40]} hold="book" />
-        <Fig x={1362} y={768} s={1} sit face={-1} skin={SKIN[1]} hair="short" top={P.leaf} bottom={P.denim} arm={[40, 70]} />
-        {/* the second flyer, and a friend watching */}
-        <Fig {...FLYERS[1]} skin={SKIN[4]} hair="long" top={P.magenta} bottom={P.cream} kurta back={[-10, 0]} />
-        <Fig x={1532} y={756} s={1.02} face={-1} skin={SKIN[1]} hair="bun" top={P.saffron} bottom={P.plum} kurta arm={[-6, 0]} />
-      </g>
-
-      {KITES.map((k, i) => <Kite key={i} k={k} i={i} />)}
+      <Place slug="kappiness"><Kappiness x={1196} y={772} s={0.7} /></Place>
     </Layer>
   )
-}
-
-/**
- * Kite motion: each kite drifts and tilts on its own slow beat; its tail waves; its string re-hangs
- * from the flyer's hand. Call with t (seconds); `still` draws the resting pose.
- */
-// minX — landscape: kites stay right of this scene x. Portrait: kites stay below this scene y (the name).
-export function driveKites(root, t, still = false, portrait = false, minX = 0) {
-  // landscape: keep the kites in clear sky right of the title — spread them over [lo, hi] when the title
-  // reaches further across (narrower laptops), keeping their order and spacing
-  const lo = Math.max(1000, minX), hi = Math.min(1560, Math.max(1330, lo + 220))
-  const spread = (x) => lo + ((x - 1000) / 330) * (hi - lo)
-  KITES.forEach((k, i) => {
-    const g = root.querySelector(`[data-kite="${i}"]`), str = root.querySelector(`[data-string="${i}"]`)
-    if (!g || !str) return
-    const ph = i * 1.9
-    const dx = still ? 0 : Math.sin(t * 0.6 + ph) * 14 + Math.sin(t * 1.3 + ph) * 5
-    const dy = still ? 0 : Math.cos(t * 0.8 + ph) * 9
-    const rot = still ? -8 : -8 + Math.sin(t * 0.9 + ph) * 7
-    if (portrait && !k.p) { g.style.display = str.style.display = 'none'; return }
-    g.style.display = str.style.display = ''
-    const [bx0, py, size, pf] = portrait ? k.p : [spread(k.x), k.y, k.size, k.flyer]
-    // portrait: the kite's top point clears the name, but it never sinks below its flyer's reach
-    const by0 = portrait ? Math.min(Math.max(py, minX + size + 18), handOf(FLYERS[pf])[1] - size * 1.25) : py
-    const sc = size / k.size // kites are drawn at k.size; portrait ones are scaled
-    const x = bx0 + dx, y = by0 + dy
-    g.setAttribute('transform', `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${rot.toFixed(2)}) scale(${sc.toFixed(3)})`)
-
-    // tail: a wave hanging from the bottom point, bows along it
-    const s = k.size, n = 5, seg = s * 0.55
-    let d = `M0 ${s * 1.05}`
-    const bows = []
-    for (let j = 1; j <= n; j++) {
-      const yy = s * 1.05 + j * seg, xx = Math.sin(t * 2.2 + j * 0.9 + ph) * (4 + j * 2.4) * (still ? 0.6 : 1)
-      d += ` L${xx.toFixed(1)} ${yy.toFixed(1)}`
-      if (j <= k.tail.length) bows.push(`<path d="M${(xx - 6).toFixed(1)} ${(yy - 4).toFixed(1)} L${(xx + 6).toFixed(1)} ${(yy + 4).toFixed(1)} L${(xx + 6).toFixed(1)} ${(yy - 4).toFixed(1)} L${(xx - 6).toFixed(1)} ${(yy + 4).toFixed(1)} Z" fill="${k.tail[j - 1]}"/>`)
-    }
-    g.querySelector('.rs-tail').setAttribute('d', d)
-    g.querySelector('.rs-bows').innerHTML = bows.join('')
-
-    // string: from the bridle (just below the cross-stick) to the hand, with a gentle sag
-    const r = (rot * Math.PI) / 180
-    const bx = x - Math.sin(r) * s * sc * 0.2, by = y + Math.cos(r) * s * sc * 0.2
-    const [hx, hy] = handOf(FLYERS[pf])
-    const mx = (bx + hx) / 2 + 30, my = (by + hy) / 2 + 40
-    str.setAttribute('d', `M${bx.toFixed(1)} ${by.toFixed(1)} Q${mx.toFixed(1)} ${my.toFixed(1)} ${hx.toFixed(1)} ${hy.toFixed(1)}`)
-  })
 }
 
 /** Flowing water for the title: stretched turbulence mapped to river blues and foam, as a tile. */
