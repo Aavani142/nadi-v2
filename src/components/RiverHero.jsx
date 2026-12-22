@@ -301,7 +301,7 @@ export default function RiverHero() {
             <p className="max-w-[60%] leading-relaxed">Youth-driven nonprofit<span className="hidden sm:inline"> · Est. 2022</span></p>
             <p className="text-right leading-relaxed">
               <span className="hidden sm:inline">8.50° N, 76.95° E · </span>Thiruvananthapuram
-              <span className="block text-ivory/50"><span className="mr-1.5 inline-block h-1.5 w-1.5 animate-pulse rounded-full bg-[#78BAEC] align-middle" />{clock} IST</span>
+              <span className="block text-ivory/50"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-[#78BAEC] align-middle" />{clock} IST</span>
             </p>
           </div>
 

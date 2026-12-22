@@ -34,8 +34,8 @@ export function ScriptName({ className = '', fill = '#fff', ink = false, svgRef 
         </defs>
       )}
       <g mask={ink ? 'url(#op-m)' : undefined}>
-        <text className={ink ? 'op-ink' : undefined} x="500" y="150" textAnchor="middle" fontFamily="'DM Serif Display', Georgia, serif"
-          fontSize="128" textLength="940" lengthAdjust="spacing"
+        <text className={ink ? 'op-ink' : undefined} x="500" y="150" textAnchor="middle" fontFamily="'Jost Variable', Jost, sans-serif" fontWeight="700" letterSpacing="-4"
+          fontSize="132" textLength="940" lengthAdjust="spacingAndGlyphs"
           fill={ink ? 'rgba(0,110,181,0)' : fill} stroke={ink ? BLUE : 'none'} strokeWidth={ink ? 1.4 : 0} strokeLinejoin="round">Nadi Foundation</text>
       </g>
     </svg>
@@ -46,7 +46,7 @@ export function ScriptName({ className = '', fill = '#fff', ink = false, svgRef 
 /** What NADI is, in one line: the first thing said after the name. */
 export function Tagline({ className = '' }) {
   return (
-    <p className={`text-center italic leading-snug [font-family:'Instrument_Serif',Georgia,serif] text-[clamp(19px,2.3vw,34px)] ${className}`}>
+    <p className={`text-center italic leading-snug [font-family:'Cormorant_Garamond',Georgia,serif] text-[clamp(22px,2.6vw,38px)] font-medium ${className}`}>
       A river of change, shaped by young people.
     </p>
   )
@@ -61,7 +61,7 @@ export function Focus({ className = '', dot = 'text-[#006EB5]' }) {
 }
 
 // one rough tear across the sheet, low enough to clear the words; shared so the halves fit exactly
-function useTear() {
+export function useTear() {
   return useMemo(() => {
     const pts = []
     let y = 80
@@ -132,7 +132,7 @@ export default function Opening({ onReveal, onDone, getTarget }) {
 
     const go = () => { if (!started) { started = true; tl.play() } }
     // wait for the script face (briefly), so the pen writes the real letters
-    Promise.race([document.fonts?.load('120px "DM Serif Display"') ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(go)
+    Promise.race([document.fonts?.load('700 120px "Jost Variable"') ?? Promise.resolve(), new Promise((r) => setTimeout(r, 1200))]).then(go)
     // tap / click / key to skip ahead to the tear
     const skip = () => { if (tl.time() < tl.labels.tear) { go(); tl.seek('tear') } }
     root.addEventListener('pointerdown', skip)

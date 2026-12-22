@@ -1,5 +1,4 @@
 import { useRef } from 'react'
-import { Link } from 'react-router-dom'
 import { gsap, useGsap } from '../lib/gsap.js'
 import { Img } from './ui.jsx'
 import PaperSeam from './PaperSeam.jsx'
@@ -48,14 +47,6 @@ export default function PageHero({ eyebrow, title, intro, photo, photos = [], ne
         <div className="frame grid items-center gap-10 lg:grid-cols-12 lg:gap-8">
           <div className="lg:col-span-7">
             <div className="ph-fade flex flex-wrap items-center gap-x-5 gap-y-2">
-              {crumbs.length > 0 && (
-                <nav aria-label="Breadcrumb">
-                  <ol className="folio flex flex-wrap items-center gap-2 text-fg/60">
-                    <li><Link to="/" className="hover:text-heading">Home</Link></li>
-                    {crumbs.map((c) => <li key={c} className="flex items-center gap-2"><span aria-hidden="true">/</span><span aria-current="page" className="text-accent">{c}</span></li>)}
-                  </ol>
-                </nav>
-              )}
               {eyebrow && <p className="folio text-fg/60">{eyebrow}</p>}
             </div>
 

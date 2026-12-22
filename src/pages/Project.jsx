@@ -6,7 +6,7 @@ import { CountUp } from '../lib/Motion.jsx'
 import { Img, PillLink, SdgChips, StepPath } from '../components/ui.jsx'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
 import Locator from '../components/keralamap/Locator.jsx'
-import ProjectLineArt from '../components/motion/ProjectLineArt.jsx'
+import ProjectBackdrop from '../components/project/ProjectBackdrop.jsx'
 import ProjectHero, { Print } from '../components/project/ProjectHero.jsx'
 import { PROJECTS, projectBySlug } from '../data/projects.js'
 import { instagramPosts, stories, sdgColors, sdgNames } from '../data/nadi.js'
@@ -92,8 +92,9 @@ export default function Project() {
     <main id="main" ref={ref} key={slug}>
       <SeamDefs />
 
-      {/* ── opening, in the project's own colour, with its line drawing ── */}
-      <section id="top" aria-labelledby="pj-title" className={`pj-hero relative overflow-hidden pb-8 pt-[clamp(96px,12svh,128px)] ${tone}`} style={{ background: p.ground }}>
+      {/* ── opening, in the project's own colour, over its moving background ── */}
+      <section id="top" aria-labelledby="pj-title" className={`pj-hero relative isolate overflow-hidden pb-8 pt-[clamp(96px,12svh,128px)] ${tone}`} style={{ background: p.ground }}>
+        <ProjectBackdrop slug={p.slug} />
         <ProjectHero p={p} />
 
         {/* the record, at a glance */}
@@ -161,7 +162,6 @@ export default function Project() {
       {/* ── figures and goals ── */}
       <PaperSeam to="#183D31" seed={52} />
       <section aria-labelledby="pj-goals" className="relative overflow-hidden bg-[#183D31] py-[clamp(48px,6vw,80px)] text-[#F7F5EF]">
-        <ProjectLineArt slug={p.slug} mode="scroll" color="#E9D47E" paper="#183D31" className="absolute -right-[4%] top-[6%] hidden h-[70%] w-[50%] opacity-[0.16] lg:block" />
         <div className="frame relative">
           {p.stats && (
             <>
@@ -205,9 +205,10 @@ export default function Project() {
             <h2 id="pj-photos" className="pj-reveal display fs-h3 mt-3 leading-[1.05]">Inside {p.name}</h2>
             <p className="pj-reveal mt-3 text-[14.5px] leading-relaxed text-[#212D34]/70">{p.photos.length} moments from the project, as documented by NADI Foundation.</p>
           </div>
-          <ul className="pj-sheet grid grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:col-span-9 lg:flex lg:justify-end">
+          <ul className="pj-sheet grid min-w-0 grid-cols-3 gap-x-3 gap-y-5 sm:grid-cols-4 lg:col-span-9 lg:flex lg:justify-end"
+            style={{ '--pw': `min(168px, calc((100% + ${(p.photos.length - 1) * 12}px) / ${p.photos.length}))` }}>
             {p.photos.map(([photo, caption], k) => (
-              <li key={caption} className="pj-shot relative lg:-ml-3 lg:w-[clamp(120px,11vw,168px)] lg:shrink-0 lg:first:ml-0 lg:hover:z-10" style={{ zIndex: k % 2 ? 1 : 2 }}>
+              <li key={caption} className="pj-shot relative lg:-ml-3 lg:w-[var(--pw)] lg:shrink-0 lg:first:ml-0 lg:hover:z-10" style={{ zIndex: k % 2 ? 1 : 2 }}>
                 <Print photo={photo} caption={caption} rotate={TILT[k % TILT.length]} sizes="(min-width:1024px) 12vw, 44vw" className="transition-transform duration-300 hover:-translate-y-2" />
               </li>
             ))}

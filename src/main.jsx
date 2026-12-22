@@ -3,6 +3,15 @@ import ReactDOM from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { MotionConfig } from 'framer-motion'
 import App from './App.jsx'
+// fonts, served with the site so every load shows the same type: Jost (headlines, labels, text) and
+// Cormorant Garamond (the italic voice)
+import '@fontsource-variable/jost'
+import '@fontsource/cormorant-garamond/400.css'
+import '@fontsource/cormorant-garamond/500.css'
+import '@fontsource/cormorant-garamond/600.css'
+import '@fontsource/cormorant-garamond/400-italic.css'
+import '@fontsource/cormorant-garamond/500-italic.css'
+import '@fontsource/cormorant-garamond/600-italic.css'
 import './index.css'
 
 ReactDOM.createRoot(document.getElementById('root')).render(

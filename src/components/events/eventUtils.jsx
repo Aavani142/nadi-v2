@@ -33,10 +33,7 @@ export function StatusBadge({ status, onDark = false, className = '' }) {
   return (
     <span className={`inline-flex items-center gap-1.5 rounded-[3px] px-2 py-0.5 text-[12px] font-semibold ${styles} ${className}`}>
       {status === 'ongoing' && (
-        <span className="relative flex h-1.5 w-1.5">
-          <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-current opacity-60 motion-reduce:animate-none" />
-          <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-current" />
-        </span>
+        <span className="inline-flex h-1.5 w-1.5 rounded-full bg-current" />
       )}
       {STATUS_LABEL[status]}
     </span>

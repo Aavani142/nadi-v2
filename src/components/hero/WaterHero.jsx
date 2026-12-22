@@ -20,7 +20,7 @@ import { org, photos } from '../../data/nadi.js'
 
 const BLUE = '#006EB5' // UNDP blue
 const DEEP = '#004A80'
-const SERIF = "'Instrument Serif', 'DM Serif Display', Georgia, serif"
+const SERIF = "'Cormorant Garamond', Georgia, serif"
 const SINK = 0.42 // the waterline sits this far up the letters, as a share of their height
 
 // the wordmark's tight box, from the font's own measurements (a close guess until it has loaded)

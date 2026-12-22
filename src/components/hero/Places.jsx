@@ -150,7 +150,7 @@ export function Kappiness({ x, y, s = 1 }) {
           <g key={t} transform={`translate(0 ${sy - 66}) rotate(${r})`}>
             <ellipse cx="0" cy="0" rx={w / 2} ry="9.5" fill="#7A4727" />
             <ellipse cx="0" cy="0" rx={w / 2 - 2} ry="7.6" fill="none" stroke="#9C6338" strokeWidth="1" />
-            <text x="0" y="2.8" textAnchor="middle" fill="#F6EBDA" fontFamily={logo ? "'DM Serif Display', Georgia, serif" : 'Manrope, sans-serif'} fontWeight={logo ? 400 : 700} fontSize={logo ? 10 : 7.2} letterSpacing={logo ? 0 : 0.6}>{t}</text>
+            <text x="0" y="2.8" textAnchor="middle" fill="#F6EBDA" fontFamily={logo ? "'Cormorant Garamond', Georgia, serif" : "'Jost Variable', Jost, sans-serif"} fontWeight={logo ? 400 : 700} fontSize={logo ? 10 : 7.2} letterSpacing={logo ? 0 : 0.6}>{t}</text>
           </g>
         ))}
       </g>

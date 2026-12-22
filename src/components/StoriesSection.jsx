@@ -1,24 +1,26 @@
 // Stories: featured field stories, press coverage and NADI's public social channels.
 import { ArrowUpRight, Instagram } from 'lucide-react'
 import { stories, press, instagramPosts, contact, initiatives } from '../data/nadi.js'
-import { ImageReveal, Reveal } from '../lib/Motion.jsx'
+import { useRef } from 'react'
+import { Reveal } from '../lib/Motion.jsx'
+import { gsap, useGsap } from '../lib/gsap.js'
 import { Eyebrow, Img, PillLink } from './ui.jsx'
 import { Folio } from './thread/ThreadHead.jsx'
 import PressReview from './press/PressReview.jsx'
 
-/** A brief, as in a newspaper's news column: photograph · heading · text, under a rule. */
-function Brief({ s }) {
+/** A clipping pinned to the board: a print, its tag, a headline and a few lines. */
+const TILT = [-2.2, 1.6, -1, 2.4, -1.8]
+function Clipping({ s, k }) {
   return (
-    <Reveal as="li" className="grid gap-5 border-t border-heading/25 py-8 sm:grid-cols-12 sm:gap-8 lg:py-10">
-      <div className="sm:col-span-4 lg:col-span-3">
-        <ImageReveal className="aspect-[4/3]"><Img photo={s.photo} sizes="(min-width:1024px) 22vw, (min-width:640px) 30vw, 92vw" /></ImageReveal>
-      </div>
-      <div className="sm:col-span-8 lg:col-span-4">
-        <p className="eyebrow text-accent">{s.tag}</p>
-        <h3 className="display mt-2 text-[clamp(1.7rem,2.8vw,2.4rem)] leading-[0.92] text-heading">{s.title}</h3>
-      </div>
-      <p className="text-[16.5px] leading-[1.65] text-fg/80 sm:col-span-8 sm:col-start-5 lg:col-span-5 lg:col-start-8 lg:pt-6">{s.text}</p>
-    </Reveal>
+    <li className="st-card w-[78vw] max-w-[340px] shrink-0 snap-center sm:w-auto sm:max-w-none" style={{ '--t': `${TILT[k % TILT.length]}deg` }}>
+      <article className="relative h-full bg-[#FBFAF6] p-3 pb-6 shadow-[0_22px_40px_-26px_rgba(40,28,16,.55)] transition-transform duration-500 ease-out [transform:rotate(var(--t))] hover:[transform:rotate(0deg)_translateY(-6px)]">
+        <span aria-hidden="true" className="absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 rotate-[-3deg] bg-[#E9D47E]/70 shadow-sm" />
+        <div className="aspect-[4/3] overflow-hidden"><Img photo={s.photo} sizes="(min-width:1024px) 26vw, (min-width:640px) 44vw, 78vw" /></div>
+        <p className="eyebrow mt-4 px-1 text-accent">{s.tag}</p>
+        <h3 className="display mt-2 px-1 text-[clamp(1.35rem,1.8vw,1.7rem)] leading-[1] text-heading">{s.title}</h3>
+        <p className="mt-3 px-1 text-[14.5px] leading-[1.6] text-fg/75">{s.text}</p>
+      </article>
+    </li>
   )
 }
 
@@ -74,26 +76,45 @@ function Social() {
 
 export default function StoriesSection({ full = false }) {
   const f = stories.featured
+  const ref = useRef(null)
+  useGsap(ref, () => {
+    // the lead photograph drifts inside its torn sheet; the clippings are laid down one after another
+    gsap.fromTo('.st-img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.st-lead', start: 'top bottom', end: 'bottom top', scrub: true } })
+    gsap.from('.st-card', { y: 70, autoAlpha: 0, rotate: (i) => (i % 2 ? 6 : -6), duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: '.st-board', start: 'top 82%', once: true } })
+  })
   return (
-    <section id="stories" className="g-ivory relative pb-28 pt-24 sm:pt-32 lg:pb-40 lg:pt-40">
+    <section ref={ref} id="stories" className="g-ivory relative pb-28 pt-20 sm:pt-28 lg:pb-36 lg:pt-32">
       <div className="frame">
+        <div className="grid items-end gap-6 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <Folio label="Stories from the field" />
+            <h2 className="display mt-4 text-[clamp(2.6rem,6vw,5.6rem)] leading-[0.9] text-heading">What the year<br />looked like.</h2>
+          </div>
+          <p className="max-w-md text-[16px] leading-relaxed text-fg/75 lg:col-span-4 lg:col-start-9 lg:pb-3">Moments from the programmes: on the beach, in classrooms, in training halls and on the road.</p>
+        </div>
 
-        <Folio label="Stories from the field" />
-        {/* the lead story: a wide photograph, then its headline at poster size beside the text */}
-        <article className="mt-10">
-          <ImageReveal className="aspect-[4/3] sm:aspect-[21/9]"><Img photo={f.photo} sizes="(min-width:1440px) 1344px, 100vw" /></ImageReveal>
-          <div className="mt-8 grid gap-6 lg:grid-cols-12 lg:gap-8">
-            <div className="lg:col-span-7">
-              <p className="eyebrow text-accent">{f.tag}</p>
-              <h3 className="display mt-3 fs-h3 leading-[0.86] text-heading">{f.title}</h3>
+        {/* the lead story: a torn sheet of photograph, its words set beside it on the paper */}
+        <article className="st-lead mt-12 grid items-center gap-8 lg:mt-16 lg:grid-cols-12 lg:gap-12">
+          <div className="relative lg:col-span-8">
+            <div className="paper-lift">
+              <div className="paper-edge relative aspect-[4/3] overflow-hidden sm:aspect-[16/10]">
+                <div className="st-img absolute inset-x-0 -inset-y-[9%]"><Img photo={f.photo} sizes="(min-width:1024px) 62vw, 100vw" /></div>
+              </div>
             </div>
-            <p className="text-[18px] leading-[1.65] text-fg/85 lg:col-span-5 lg:pt-10 lg:text-[19px]">{f.text}</p>
+            <span aria-hidden="true" className="absolute -top-3 left-[12%] h-6 w-24 rotate-[-4deg] bg-[#E9D47E]/70 shadow-sm" />
+          </div>
+          <div className="lg:col-span-4">
+            <p className="eyebrow text-accent">{f.tag}</p>
+            <h3 className="display mt-3 text-[clamp(2.2rem,3.6vw,3.4rem)] leading-[0.92] text-heading">{f.title}</h3>
+            <p className="mt-5 font-serif text-[clamp(1.2rem,1.5vw,1.45rem)] italic leading-[1.4] text-fg/85">{f.text}</p>
           </div>
         </article>
-        <ul className="mt-16 border-b border-heading/25 lg:mt-24">
-          {stories.grid.map((s) => <Brief key={s.title} s={s} />)}
-        </ul>
       </div>
+
+      {/* the other stories, pinned up as clippings — a swipeable row on phones */}
+      <ul className="st-board frame mt-16 flex snap-x snap-mandatory gap-6 overflow-x-auto pb-12 pt-4 sm:grid sm:pb-6 sm:snap-none sm:grid-cols-2 sm:gap-8 sm:overflow-visible lg:mt-24 lg:grid-cols-3 lg:gap-10 lg:[&>li:nth-child(3n+2)]:mt-12">
+        {stories.grid.map((s, k) => <Clipping key={s.title} s={s} k={k} />)}
+      </ul>
 
       <PressReview />
       {full ? <Social /> : (

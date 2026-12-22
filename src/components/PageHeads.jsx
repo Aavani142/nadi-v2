@@ -16,18 +16,12 @@ import { network } from '../data/network.js'
  *   Gallery   → a photographer's contact sheet
  *   Team      → the founders, dealt out as polaroids
  *   Donate    → a coral appeal with a turning seal
- * Shared: breadcrumbs, the serif title, the introduction. All copy and images come from the data files.
+ * Shared: the small line above the title, the serif title, the introduction. All copy and images come from the data files.
  */
 
 function Crumbs({ crumbs, eyebrow, tone = 'text-fg/60', accent = 'text-accent', hover = 'hover:text-heading' }) {
   return (
     <div className="pg-in flex flex-wrap items-center gap-x-5 gap-y-2">
-      <nav aria-label="Breadcrumb">
-        <ol className={`folio flex flex-wrap items-center gap-2 ${tone}`}>
-          <li><Link to="/" className={hover}>Home</Link></li>
-          {crumbs.map((c) => <li key={c} className="flex items-center gap-2"><span aria-hidden="true">/</span><span aria-current="page" className={accent}>{c}</span></li>)}
-        </ol>
-      </nav>
       {eyebrow && <p className={`folio ${tone}`}>{eyebrow}</p>}
     </div>
   )
@@ -355,7 +349,7 @@ export function DonateHead({ crumbs, eyebrow, title, intro, children, next = '#F
           <svg aria-hidden="true" viewBox="0 0 200 200" className="dn-seal absolute -bottom-4 -left-4 h-[42%] w-[42%] drop-shadow-md">
             <circle cx="100" cy="100" r="98" fill="#E9D47E" />
             <defs><path id="dn-ring" d="M100,100 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" /></defs>
-            <g className="dn-seal-text"><text fill="#183D31" fontSize="17" fontWeight="800" letterSpacing="3.4" fontFamily="Manrope, sans-serif">
+            <g className="dn-seal-text"><text fill="#183D31" fontSize="17" fontWeight="800" letterSpacing="3.4" fontFamily="'Jost Variable', Jost, sans-serif">
               <textPath href="#dn-ring">12A &amp; 80G CERTIFIED · NADI FOUNDATION ·</textPath></text></g>
             <circle cx="100" cy="100" r="28" fill="#183D31" />
           </svg>

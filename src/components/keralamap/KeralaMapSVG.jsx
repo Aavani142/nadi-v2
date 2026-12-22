@@ -23,7 +23,7 @@ export default function KeralaMapSVG({ locations, active = -1, hover = -1, onPic
           })}
         </g>
         {labels && (
-          <g className="ks-dlabels" fontFamily="Manrope, sans-serif" fontWeight="700" fontSize="6.4" letterSpacing=".6" textAnchor="middle">
+          <g className="ks-dlabels" fontFamily="'Jost Variable', Jost, sans-serif" fontWeight="700" fontSize="6.4" letterSpacing=".6" textAnchor="middle">
             {DISTRICTS.map((d) => (
               <text key={d.name} x={d.cx} y={d.cy} fill="#B8C5B2" opacity={OPERATIONAL.includes(d.name) ? 0.75 : 0.35}>{d.name.toUpperCase()}</text>
             ))}
@@ -44,7 +44,7 @@ export default function KeralaMapSVG({ locations, active = -1, hover = -1, onPic
               {on && <circle className="ks-ring" cx={l.x} cy={l.y} r="6" fill="none" stroke="#E9D47E" strokeWidth="1" />}
               <circle cx={l.x} cy={l.y} r={compact ? 4.4 : on ? 3.6 : 2.8} fill="#E9D47E" style={{ transition: 'r .35s' }} />
               {labels && on && (
-                <g className="pointer-events-none" fontFamily="Manrope, sans-serif">
+                <g className="pointer-events-none" fontFamily="'Jost Variable', Jost, sans-serif">
                   <text x={left ? l.x - 12 : l.x + 12} y={l.y + 3} textAnchor={left ? 'end' : 'start'} fontSize="10" fontWeight="800" fill="#FFFFFF"
                     stroke="#183D31" strokeWidth="3" paintOrder="stroke">{l.name}</text>
                 </g>

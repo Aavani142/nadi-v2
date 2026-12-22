@@ -1,15 +1,17 @@
-import { Link } from 'react-router-dom'
+import { useRef } from 'react'
 import { Img, PillLink } from '../ui.jsx'
-import ProjectLineArt from '../motion/ProjectLineArt.jsx'
+import { gsap, useGsap } from '../../lib/gsap.js'
+import { DISTRICTS, project } from '../../data/keralaGeo.js'
 
 /**
- * Each project opens differently, from its own idea, and each opening stays about a screen tall:
+ * Each project opens differently, from its own idea, and each opening stays about a screen tall.
+ * Photographs only (no drawings); behind each, a quiet moving background (ProjectBackdrop.jsx):
  *
- *   kappiness          a face in profile, the line knotted inside the head and loosening; two photos pinned ahead of it
- *   prabodhini         an exercise book: a ruled page with a margin, the drawing inked on it, photos taped to the corner
- *   youth-for-action   a poster: "for" set in italic gold, photos fanned like flyers over the paper chain of volunteers
- *   ekatva             a butterfly: everything mirrored about the centre, photos as its two pairs of wings
- *   navajeevana        a pulse: the drawing runs edge to edge like a monitor trace, with a live dot
+ *   kappiness          the garden path large, two rooms pinned over it; ripples behind
+ *   prabodhini         an exercise book: a ruled page with a margin, a photo on it, more taped to the corner; letters behind
+ *   youth-for-action   a poster: "for" set in italic gold, flyers fanned over a large photograph; halftone behind
+ *   ekatva             a butterfly: a photograph at the centre, prints as its two pairs of wings; soft light behind
+ *   navajeevana        a map of Wayanad drawn in fine line, Thavinhal marked, the photographs pinned on it
  *
  * All of them keep the class hooks (pj-in, pj-word, pj-print, pj-img) that Project.jsx animates.
  */
@@ -31,19 +33,19 @@ export function Print({ photo, rotate, className = '', sizes, caption, tape = fa
   )
 }
 
-/* the top row every opening shares: where you are, and the project's logo */
+/** A large photograph with a torn paper edge, lifted off the page. */
+function Sheet({ photo, className = '', aspect = 'aspect-[5/4]', sizes = '(min-width:1024px) 44vw, 90vw' }) {
+  return (
+    <div className={`paper-lift ${className}`}>
+      <div className={`paper-edge overflow-hidden ${aspect}`}><Img photo={photo} sizes={sizes} className="pj-img" /></div>
+    </div>
+  )
+}
+
+/* the top row every opening shares: the project's logo */
 function Top({ p, center = false }) {
   return (
-    <div className={`pj-in flex items-center gap-4 ${center ? 'justify-center' : 'justify-between'}`}>
-      <nav aria-label="Breadcrumb">
-        <ol className="flex flex-wrap items-center gap-2 text-[13px] font-semibold opacity-70">
-          <li><Link to="/" className="hover:underline">Home</Link></li>
-          <li aria-hidden="true">/</li>
-          <li><Link to="/work" className="hover:underline">Our work</Link></li>
-          <li aria-hidden="true">/</li>
-          <li aria-current="page">{p.name}</li>
-        </ol>
-      </nav>
+    <div className={`pj-in flex items-center gap-4 ${center ? 'justify-center' : 'justify-end'}`}>
       <span className="inline-flex shrink-0 rounded-[10px] bg-white px-2 py-1 shadow-sm"><img src={p.logo} alt={`${p.name} logo`} className="h-8 w-auto" /></span>
     </div>
   )
@@ -81,9 +83,7 @@ function Ctas({ p, className = '', light = p.dark }) {
   )
 }
 
-const ink = (p) => (p.dark ? '#F7F5EF' : '#212D34')
-
-/* ── Kappiness: a mind untangling ── */
+/* ── Kappiness: the café, in photographs ── */
 function CafeTable({ p }) {
   return (
     <div className="frame">
@@ -95,11 +95,13 @@ function CafeTable({ p }) {
           <Lede p={p} className="mt-4" />
           <Ctas p={p} className="mt-6" />
         </div>
-        {/* the drawing in plain ink, with two photos pinned in the open space ahead of the face */}
-        <div className="relative h-[clamp(240px,58vw,320px)] w-full lg:col-span-6 lg:h-[clamp(300px,28vw,400px)]">
-          <ProjectLineArt slug={p.slug} color={ink(p)} viewBox="110 14 520 290" className="absolute inset-0 h-full w-full" />
-          {p.photos[0] && <Print tape photo={p.photos[0][0]} rotate={-5} sizes="120px" className="pj-print absolute right-[20%] top-[8%] w-[17%]" />}
-          {p.photos[1] && <Print tape photo={p.photos[1][0]} rotate={6} sizes="120px" className="pj-print absolute right-[1%] top-[16%] w-[17%]" />}
+        {/* the café itself, in photographs: the garden path large, the reading corner and a counselling room pinned over it */}
+        <div className="relative w-full pb-[8%] lg:col-span-6">
+          <div className="paper-lift ml-[8%]">
+            <div className="paper-edge aspect-[5/4] overflow-hidden"><Img photo={p.photos[0][0]} sizes="(min-width:1024px) 44vw, 90vw" className="pj-img" /></div>
+          </div>
+          {p.photos[1] && <Print tape photo={p.photos[1][0]} rotate={-4} sizes="200px" className="pj-print absolute bottom-0 left-0 w-[30%]" />}
+          {p.photos[2] && <Print tape photo={p.photos[2][0]} rotate={5} sizes="180px" className="pj-print absolute -right-[2%] top-[4%] w-[22%]" />}
         </div>
       </div>
     </div>
@@ -126,14 +128,14 @@ function ExerciseBook({ p }) {
               <Lede p={p} className="mt-3" />
               <Ctas p={p} light={false} className="mt-5" />
             </div>
-            <div className="relative h-[clamp(190px,46vw,240px)] lg:col-span-6 lg:h-[clamp(240px,22vw,300px)]">
-              <ProjectLineArt slug={p.slug} color="#183D31" paper="#FBFAF6" className="absolute inset-0 h-full w-full" />
+            <div className="relative lg:col-span-5 lg:col-start-7">
+              {p.photos[4] && <Sheet photo={p.photos[4][0]} aspect="aspect-[4/3]" className="rotate-[1.5deg]" />}
             </div>
           </div>
         </div>
       </div>
       {/* photos taped to the page's corner */}
-      <div className="pointer-events-none absolute right-[6%] top-[30%] hidden gap-3 lg:flex">
+      <div className="pointer-events-none absolute right-[3%] top-[18%] hidden gap-3 lg:flex">
         {p.photos.slice(0, 2).map(([photo], k) => (
           <Print key={k} tape photo={photo} rotate={k ? 6 : -4} sizes="110px" className={`pj-print w-[clamp(78px,6.5vw,104px)] ${k ? 'mt-5' : ''}`} />
         ))}
@@ -154,16 +156,14 @@ function Poster({ p }) {
           <Lede p={p} className="mt-4" />
           <Ctas p={p} className="mt-6" />
         </div>
-        <div className="relative h-[clamp(240px,60vw,300px)] lg:col-span-6 lg:h-[clamp(290px,26vw,350px)]">
-          {/* flyers, fanned above the chain */}
-          <div className="absolute inset-x-[12%] -top-[4%] h-[40%]">
-            {p.photos.slice(0, 3).map(([photo], k) => (
-              <div key={k} className="absolute w-[22%]" style={{ left: `${[8, 39, 70][k]}%`, top: `${[6, 0, 8][k]}%`, zIndex: k === 1 ? 2 : 1 }}>
-                <Print photo={photo} rotate={[-8, 2, 9][k]} sizes="130px" className="pj-print" />
-              </div>
-            ))}
-          </div>
-          <ProjectLineArt slug={p.slug} color={ink(p)} className="absolute inset-x-0 bottom-0 h-[58%] w-full" />
+        <div className="relative pb-[10%] pt-[6%] lg:col-span-6">
+          <Sheet photo={p.photos[0][0]} aspect="aspect-[16/10]" className="ml-[6%] rotate-[-1deg]" />
+          {/* flyers, fanned over the photograph's foot */}
+          {p.photos.slice(1, 4).map(([photo], k) => (
+            <div key={k} className="absolute w-[22%]" style={{ left: `${[0, 38, 76][k]}%`, bottom: `${[0, -4, 2][k]}%`, zIndex: 2 }}>
+              <Print photo={photo} rotate={[-8, 3, 9][k]} sizes="140px" className="pj-print" />
+            </div>
+          ))}
         </div>
       </div>
     </div>
@@ -183,8 +183,8 @@ function Butterfly({ p }) {
       <Focus p={p} className="mx-auto mt-1 max-w-[44ch]" />
       <div className="mx-auto mt-3 grid max-w-[860px] grid-cols-[15%_1fr_15%] items-center gap-3 lg:grid-cols-[12%_1fr_12%] lg:gap-8">
         <div className="grid gap-3">{wing(0, -1)}{wing(2, -1)}</div>
-        <div className="relative h-[clamp(170px,42vw,230px)] lg:h-[clamp(220px,19vw,260px)]">
-          <ProjectLineArt slug={p.slug} color={ink(p)} className="absolute inset-0 h-full w-full" />
+        <div className="relative">
+          {p.photos[4] && <Sheet photo={p.photos[4][0]} aspect="aspect-[16/9]" sizes="(min-width:1024px) 40vw, 60vw" />}
         </div>
         <div className="grid gap-3">{wing(1, 1)}{wing(3, 1)}</div>
       </div>
@@ -194,38 +194,100 @@ function Butterfly({ p }) {
   )
 }
 
-/* ── Navajeevana: a pulse ── */
-function Pulse({ p }) {
+/* ── Navajeevana: a map of Wayanad ──
+   The district drawn in fine line from its real boundary, its neighbours faint around it, a graticule,
+   north and a scale; Thavinhal Panchayat marked (a still mark — nothing blinks), and the two photographs
+   pinned on the map, joined to it by dotted lines. */
+const WYD = DISTRICTS.find((d) => d.name === 'Wayanad')
+const NEAR = DISTRICTS.filter((d) => d.name !== 'Wayanad')
+const [TX, TY] = project(11.79, 75.93) // Thavinhal
+const VB = [80, 72, 100, 84] // the map's window onto the state drawing
+function WayanadMap({ p }) {
+  const ref = useRef(null)
+  useGsap(ref, () => {
+    const q = gsap.utils.selector(ref)
+    gsap.timeline({ delay: 0.5 })
+      .from(q('.wm-near, .wm-grid, .wm-note'), { autoAlpha: 0, duration: 1.2, stagger: 0.04, ease: 'sine.out' }, 0)
+      .from(q('.wm-line'), { drawSVG: '0%', duration: 2.4, ease: 'power2.inOut' }, 0.1)
+      .from(q('.wm-fill'), { autoAlpha: 0, duration: 1, ease: 'sine.out' }, 1.8)
+      .from(q('.wm-mark'), { scale: 0, transformOrigin: '50% 50%', duration: 0.6, ease: 'back.out(2)' }, 2.2)
+      .from(q('.wm-label'), { autoAlpha: 0, x: -4, duration: 0.7, ease: 'expo.out' }, 2.5)
+      .from(q('.wm-link'), { autoAlpha: 0, duration: 0.9, stagger: 0.2, ease: 'sine.out' }, 2.7)
+  }, [])
+  const ink = '#F7F5EF'
   return (
-    <div>
-      <div className="frame">
-        <Top p={p} />
-        <div className="mt-6 grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="pj-in inline-flex items-center gap-2 text-[12.5px] font-bold uppercase tracking-[0.14em]" style={{ color: p.accent }}>
-              <span className="relative flex h-2.5 w-2.5"><span className="absolute inset-0 rounded-full motion-safe:animate-ping" style={{ background: p.accent }} /><span className="relative h-2.5 w-2.5 rounded-full" style={{ background: p.accent }} /></span>
-              In the community, every day
-            </p>
-            <Title p={p} className="mt-2" />
-            <Focus p={p} className="mt-1" />
-          </div>
-          <div className="lg:col-span-5">
-            <Lede p={p} />
-            <Ctas p={p} className="mt-5" />
-          </div>
+    <div ref={ref} className="relative mx-auto w-full max-w-[760px]" style={{ aspectRatio: `${VB[2]} / ${VB[3]}` }}>
+      <svg viewBox={VB.join(' ')} className="absolute inset-0 h-full w-full [mask-image:radial-gradient(ellipse_at_center,#000_58%,transparent_78%)]" fill="none" aria-hidden="true">
+        {/* the graticule, every quarter degree */}
+        <g className="wm-grid" stroke={ink} strokeOpacity=".12" strokeWidth=".12" strokeDasharray=".6 .9">
+          {[12, 11.75, 11.5].map((lat) => { const y = project(lat, 75)[1]; return <line key={lat} x1={VB[0]} x2={VB[0] + VB[2]} y1={y} y2={y} /> })}
+          {[75.75, 76, 76.25].map((lon) => { const x = project(12, lon)[0]; return <line key={lon} y1={VB[1]} y2={VB[1] + VB[3]} x1={x} x2={x} /> })}
+        </g>
+        <g className="wm-grid" fill={ink} fillOpacity=".35" fontSize="2" letterSpacing=".1">
+          <text x={VB[0] + 0.6} y={project(11.75, 75)[1] - 0.6}>11°45′N</text>
+          <text x={project(12, 76)[0] + 0.6} y={VB[1] + VB[3] - 0.8}>76°E</text>
+        </g>
+        {/* neighbours, faint */}
+        <g className="wm-near" stroke={ink} strokeOpacity=".22" strokeWidth=".18" strokeLinejoin="round">
+          {NEAR.map((d) => <path key={d.name} d={d.d} />)}
+        </g>
+        <g className="wm-note font-serif" fill={ink} fillOpacity=".4" fontSize="2.3" letterSpacing=".5" fontStyle="italic">
+          <text x="92" y="98">Kannur</text>
+          <text x="109" y="143">Kozhikode</text>
+          <text x="140" y="148">Malappuram</text>
+        </g>
+        <g className="wm-note" fill={ink} fillOpacity=".38" fontSize="2.1" letterSpacing="1.2">
+          <text x="117" y="78">KARNATAKA</text>
+          <text x="150" y="139">TAMIL NADU</text>
+        </g>
+        {/* Wayanad itself */}
+        <path className="wm-fill" d={WYD.d} fill={ink} fillOpacity=".06" />
+        <path className="wm-line" d={WYD.d} stroke={ink} strokeOpacity=".9" strokeWidth=".32" strokeLinejoin="round" />
+        <text className="wm-note" x="117" y="122" fill={ink} fillOpacity=".55" fontSize="2.6" letterSpacing="1.6">WAYANAD</text>
+        {/* north and scale (0.09° of latitude ≈ 10 km) */}
+        <g className="wm-note" stroke={ink} strokeOpacity=".55" strokeWidth=".2" fill={ink} fillOpacity=".55">
+          <path d="M95 86 L95 79 M93.6 81 L95 78.6 L96.4 81" fill="none" />
+          <text x="94" y="90" fontSize="2.2" stroke="none">N</text>
+          <path d="M124 150 L133 150 M124 149.2 L124 150.8 M133 149.2 L133 150.8" fill="none" />
+          <text x="135" y="150.8" fontSize="2" stroke="none">10 km</text>
+        </g>
+        {/* dotted lines from Thavinhal to the prints */}
+        <g stroke={p.accent} strokeOpacity=".85" strokeWidth=".28" strokeDasharray=".1 1.1" strokeLinecap="round">
+          <path className="wm-link" d={`M${TX + 1} ${TY - 1} C ${TX + 18} ${TY - 14}, 140 90, 155 92`} />
+          <path className="wm-link" d={`M${TX - 1} ${TY + 1.5} C ${TX - 6} ${TY + 10}, 104 116, 101 123`} />
+        </g>
+        {/* Thavinhal, marked and named */}
+        <g className="wm-mark">
+          <circle cx={TX} cy={TY} r="2.4" stroke={p.accent} strokeWidth=".25" />
+          <circle cx={TX} cy={TY} r="1" fill={p.accent} />
+        </g>
+        <text className="wm-label font-serif" x={TX + 3.6} y={TY + 0.9} fill={p.accent} fontSize="3.1" fontStyle="italic">Thavinhal Panchayat</text>
+      </svg>
+      {p.photos[0] && <Print photo={p.photos[0][0]} caption={p.photos[0][1]} rotate={4} sizes="(min-width:1024px) 200px, 30vw" className="pj-print absolute right-0 top-[3%] w-[25%]" />}
+      {p.photos[1] && <Print photo={p.photos[1][0]} caption={p.photos[1][1]} rotate={-5} sizes="(min-width:1024px) 190px, 28vw" className="pj-print absolute bottom-[3%] left-[3%] w-[23%]" />}
+    </div>
+  )
+}
+
+function MapOpening({ p }) {
+  return (
+    <div className="frame">
+      <Top p={p} />
+      <div className="mt-4 grid items-center gap-8 lg:grid-cols-12 lg:gap-10">
+        <div className="lg:col-span-5">
+          <p className="pj-in text-[12.5px] font-bold uppercase tracking-[0.14em]" style={{ color: p.accent }}>{p.place}</p>
+          <Title p={p} className="mt-2" />
+          <Focus p={p} className="mt-1" />
+          <Lede p={p} className="mt-4" />
+          <Ctas p={p} className="mt-6" />
         </div>
-      </div>
-      {/* the trace runs edge to edge */}
-      <div className="relative mt-2 h-[clamp(150px,38vw,200px)] w-full lg:h-[clamp(190px,16vw,240px)]">
-        <ProjectLineArt slug={p.slug} color={ink(p)} className="absolute inset-0 h-full w-full" />
-        {p.photos[0] && <Print photo={p.photos[0][0]} rotate={-5} sizes="120px" className="pj-print absolute left-[5%] top-[2%] w-[14%] lg:w-[8%]" />}
-        {p.photos[1] && <Print photo={p.photos[1][0]} rotate={4} sizes="120px" className="pj-print absolute right-[5%] top-[2%] w-[14%] lg:w-[8%]" />}
+        <div className="lg:col-span-7"><WayanadMap p={p} /></div>
       </div>
     </div>
   )
 }
 
-const OPENINGS = { kappiness: CafeTable, prabodhini: ExerciseBook, 'youth-for-action': Poster, ekatva: Butterfly, navajeevana: Pulse }
+const OPENINGS = { kappiness: CafeTable, prabodhini: ExerciseBook, 'youth-for-action': Poster, ekatva: Butterfly, navajeevana: MapOpening }
 
 export default function ProjectHero({ p }) {
   const Opening = OPENINGS[p.slug] || CafeTable
