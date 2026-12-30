@@ -19,7 +19,7 @@ export const BLUE = '#006EB5'
 // one size for the written name everywhere: fits the width, and the height on short screens
 export const NAME_W = 'w-[min(88vw,1040px,150svh)]'
 
-/** The name, in the brand's display serif, as one line set to an exact width. */
+/** The name, in the homepage's display serif (Instrument Serif), as one line. */
 export function ScriptName({ className = '', fill = '#fff', ink = false, svgRef }) {
   return (
     <svg ref={svgRef} viewBox="0 0 1000 210" className={`block overflow-visible ${NAME_W} ${className}`} aria-hidden="true">
@@ -34,9 +34,9 @@ export function ScriptName({ className = '', fill = '#fff', ink = false, svgRef 
         </defs>
       )}
       <g mask={ink ? 'url(#op-m)' : undefined}>
-        <text className={ink ? 'op-ink' : undefined} x="500" y="150" textAnchor="middle" fontFamily="'Jost Variable', Jost, sans-serif" fontWeight="700" letterSpacing="-4"
-          fontSize="132" textLength="940" lengthAdjust="spacingAndGlyphs"
-          fill={ink ? 'rgba(0,110,181,0)' : fill} stroke={ink ? BLUE : 'none'} strokeWidth={ink ? 1.4 : 0} strokeLinejoin="round">Nadi Foundation</text>
+        <text className={ink ? 'op-ink' : undefined} x="500" y="156" textAnchor="middle" fontFamily="'Instrument Serif', Georgia, serif" fontWeight="400" letterSpacing="-1"
+          fontSize="168"
+          fill={ink ? 'rgba(0,110,181,0)' : fill} stroke={ink ? BLUE : 'none'} strokeWidth={ink ? 1.4 : 0} strokeLinejoin="round">NADI Foundation</text>
       </g>
     </svg>
   )

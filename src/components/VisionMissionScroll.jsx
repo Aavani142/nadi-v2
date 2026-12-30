@@ -51,7 +51,7 @@ export default function VisionMissionScroll({ id }) {
     const q = gsap.utils.selector(ref.current)
     const labels = q('.vm-label'), states = q('.vm-state'), bodies = q('.vm-body'), nums = q('.vm-num'), cols = q('.vm-col')
 
-    gsap.set(labels, { yPercent: (i) => (i ? 110 : 0) })
+    gsap.set(labels, { yPercent: (i) => (i ? 60 : 0), autoAlpha: (i) => (i ? 0 : 1) })
     gsap.set([...states, ...bodies, ...nums], { autoAlpha: (i, el) => (Number(el.dataset.i) ? 0 : 1) })
     gsap.set(cols, { yPercent: (i) => (i % 2 ? -30 : -4) })
 
@@ -68,12 +68,15 @@ export default function VisionMissionScroll({ id }) {
     // the whole way through, the columns slide past each other, alternate ones in opposite directions
     tl.to(cols, { yPercent: (i) => (i % 2 ? -6 : -30), duration: N - 0.6 }, 0)
     for (let i = 1; i < N; i++) {
-      const at = (i - 1) + 0.25
-      // the old word leaves the slot completely before the next one rises, so two words never overlap
-      tl.to(labels[i - 1], { yPercent: -110, duration: 0.26, ease: 'power2.in' }, at)
-        .to(labels[i], { yPercent: 0, duration: 0.35, ease: 'power3.out' }, at + 0.27)
-        .to([states[i - 1], bodies[i - 1], nums[i - 1]], { autoAlpha: 0, y: -18, duration: 0.25 }, at)
-        .fromTo([states[i], bodies[i], nums[i]], { autoAlpha: 0, y: 22 }, { autoAlpha: 1, y: 0, duration: 0.3, stagger: 0.05 }, at + 0.3)
+      const at = (i - 1) + 0.4
+      // the old word lifts away and fades, and the next rises into its place straight after: a short
+      // handover, never two half words at once and never a moment with nothing on the page
+      tl.to(labels[i - 1], { yPercent: -50, autoAlpha: 0, duration: 0.14, ease: 'power2.in' }, at)
+        .fromTo(labels[i], { yPercent: 50, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.2, ease: 'power3.out', immediateRender: false }, at + 0.12)
+        .to([states[i - 1], bodies[i - 1]], { autoAlpha: 0, y: -14, duration: 0.14 }, at)
+        .fromTo([states[i], bodies[i]], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.03, immediateRender: false }, at + 0.14)
+        .to(nums[i - 1], { autoAlpha: 0, duration: 0.01 }, at + 0.15)
+        .fromTo(nums[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, at + 0.15)
     }
     tl.to('.vm-progress', { scaleX: 1, duration: N - 0.6 }, 0)
   })
@@ -112,7 +115,7 @@ export default function VisionMissionScroll({ id }) {
 
             <div className="relative mt-3 overflow-hidden pb-[0.08em] lg:mt-5">
               {CHAPTERS.map((c, i) => (
-                <p key={c.key} className={`vm-label font-sans font-bold leading-[0.9] tracking-[-0.04em] text-heading text-[clamp(46px,6.8vw,118px)] ${i ? 'absolute inset-x-0 top-0' : ''}`}>{c.label}</p>
+                <p key={c.key} className={`vm-label hd leading-[0.92] text-heading text-[clamp(54px,7.6vw,128px)] ${i ? 'absolute inset-x-0 top-0' : ''}`}>{c.label}</p>
               ))}
             </div>
 

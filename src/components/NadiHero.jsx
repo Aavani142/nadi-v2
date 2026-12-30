@@ -2,7 +2,8 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useRevealed, useMedia, prefersReducedMotion } from '../lib/intro.js'
 import Dawn from './hero/Dawn.jsx'
-import { ScriptName, Focus, Tagline } from './hero/Opening.jsx'
+import { ScriptName, Tagline } from './hero/Opening.jsx'
+import { org } from '../data/nadi.js'
 import { gsap, useGsap } from '../lib/gsap.js'
 import { SceneDefs, Sky, FarHills, Banks, River, NearBank, GRAIN, Portrait } from './hero/RiverScene.jsx'
 import { PhoneSky, PhoneHills, PhoneLand, PhoneRiver, PhoneNear } from './hero/PhoneScene.jsx'
@@ -30,7 +31,7 @@ const DEPTH = [6, 10, 16, 20, 30] // pointer travel (px) per layer, far → near
 function Hint({ touch, className = '' }) {
   return (
     <p aria-hidden="true" style={{ opacity: 0 }}
-      className={`nh-hint pointer-events-none px-6 text-center italic text-white/90 [font-family:'Cormorant_Garamond',Georgia,serif] text-[clamp(17px,1.7vw,24px)] font-medium [text-shadow:0_1px_12px_rgba(20,24,48,.55)] ${className}`}>
+      className={`nh-hint pointer-events-none px-6 text-center italic text-white/90 [font-family:'Instrument_Serif',Georgia,serif] text-[clamp(17px,1.6vw,23px)] [text-shadow:0_1px_12px_rgba(20,24,48,.55)] ${className}`}>
       Every lit home is a part of our work. <span className="whitespace-nowrap">{touch ? 'Tap' : 'Click'} one to step inside.</span>
     </p>
   )
@@ -192,18 +193,30 @@ export default function NadiHero() {
         {art.land}
       </div></div>
 
-      {/* the name, across the sky, and what NADI works for beneath it */}
-      <div className="nh-head pointer-events-none absolute inset-x-0 top-[19svh] z-[3] flex justify-center px-[4vw] sm:top-[7svh]">
+      {/* a calmer sky behind the words, so the organisation reads first and the landscape supports it */}
+      <div aria-hidden="true" className="nh-head pointer-events-none absolute inset-x-0 top-0 z-[2] h-[62svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)]" />
+
+      {/* the name, across the sky; what NADI is beneath it; two ways in */}
+      <div className="nh-head pointer-events-none absolute inset-x-0 top-[16svh] z-[3] flex justify-center px-[5vw] sm:top-[9svh]">
         <div className="nh-head-in flex flex-col items-center">
           <h1 className="nh-name [filter:drop-shadow(0_4px_18px_rgba(20,24,48,.28))]">
             <span className="sr-only">NADI Foundation</span>
-            <ScriptName />
+            <ScriptName className="!w-[min(84vw,880px,120svh)]" />
           </h1>
-          <div className="nh-meta -mt-[1svh] flex flex-col items-center">
-            <span className="block h-px w-[min(40vw,260px)] bg-white/55" />
-            <Tagline className="mt-3 text-white [text-shadow:0_2px_14px_rgba(20,24,48,.4)] sm:mt-4" />
-            {portrait && <Hint touch={touch} className="mt-[6svh]" />}
-            <Focus className="mt-3 text-white/70 [text-shadow:0_1px_10px_rgba(20,24,48,.35)] max-sm:hidden [@media(max-height:700px)]:hidden" dot="text-[#F3D08A]" />
+          <div className="nh-meta mt-[0.6svh] flex flex-col items-center">
+            <Tagline className="text-white [text-shadow:0_2px_14px_rgba(20,24,48,.4)] !text-[clamp(21px,2.3vw,34px)]" />
+            <p className="mt-3 max-w-[46ch] text-center text-[14px] leading-relaxed text-white/80 [text-shadow:0_1px_10px_rgba(20,24,48,.45)] sm:mt-4 sm:text-[15.5px] [@media(max-height:640px)]:hidden">
+              {org.intro}
+            </p>
+            <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-3 sm:mt-6" onClick={(e) => e.stopPropagation()}>
+              <Link to="/#work" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F7F5EF] px-5 text-[13.5px] font-semibold text-[#143A5C] shadow-[0_6px_20px_-8px_rgba(10,20,40,.5)] transition-colors hover:bg-white">
+                Our work <span aria-hidden="true">→</span>
+              </Link>
+              <Link to="/#support" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/55 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10">
+                Get involved
+              </Link>
+            </div>
+            {portrait && <Hint touch={touch} className="mt-[4svh]" />}
           </div>
         </div>
       </div>

@@ -104,7 +104,7 @@ export default function FocusSection() {
       <div className="frame">
         <div className="focus-head grid gap-6 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-8">
-            <p className="flex items-center gap-2.5 font-serif text-[17px] italic text-[#E9D47E]"><span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#E9D47E]" />What we work on</p>
+            <p className="folio-label flex items-center gap-2.5 font-serif text-[17px] italic text-[#E9D47E]"><span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#E9D47E]" />What we work on</p>
             <h2 id="focus-title" className="display mt-4 text-[clamp(2.2rem,4.4vw,4rem)] leading-[0.95]">
               <span className="block overflow-hidden pb-[0.05em]"><span className="focus-line block">Three areas,</span></span>
               <span className="block overflow-hidden pb-[0.08em]"><span className="focus-line accent block text-[#E9D47E]">five projects.</span></span>

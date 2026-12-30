@@ -19,16 +19,16 @@ export default function NetworkSection({ n = '09', wall = true, full = false }) 
         {wall && <PartnerWall className="mt-16 lg:mt-24" />}
 
         {/* featured relationships documented in the report text */}
-        <Reveal className="mt-16 grid gap-4 sm:grid-cols-3 [&>div]:rounded-[18px]">
+        <Reveal className="mt-16 grid border-t border-fg/20 sm:grid-cols-3">
           {[
             { k: 'Affiliation', v: 'Ministry of Youth Affairs and Sports', d: 'NADI Foundation is affiliated with the Ministry.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
             { k: 'Collaboration', v: 'HLL Lifecare Limited', d: 'EKATVA is implemented in collaboration with HLL Lifecare Limited.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
             { k: 'Youth platforms', v: 'NYKS · MY Bharat', d: 'Youth for Action connected young people with Nehru Yuva Kendra, NYKS and MY Bharat.', bg: 'bg-[#F7F5EF] text-[#183D31]' },
           ].map((f) => (
-            <div key={f.k} className={`${f.bg} p-6 sm:p-7`}>
-              <p className="eyebrow text-[#164B72]">{f.k}</p>
-              <p className="mt-3 font-display text-[1.6rem] font-bold leading-tight tracking-[-0.03em]">{f.v}</p>
-              <p className="mt-2 text-[14px] leading-relaxed text-[#183D31]/75">{f.d}</p>
+            <div key={f.k} className="border-b border-fg/20 py-6 sm:border-b-0 sm:border-r sm:px-7 sm:py-7 sm:first:pl-0 sm:last:border-r-0">
+              <p className="eyebrow text-accent">{f.k}</p>
+              <p className="mt-3 font-display text-[1.75rem] leading-tight text-heading">{f.v}</p>
+              <p className="mt-2 text-[14px] leading-relaxed text-fg/75">{f.d}</p>
             </div>
           ))}
         </Reveal>

@@ -16,7 +16,7 @@ import { Lines } from '../ui.jsx'
  */
 export function Folio({ label, className = '' }) {
   return (
-    <p className={`flex items-center gap-2.5 font-serif text-[17px] italic text-accent ${className}`}>
+    <p className={`folio-label flex items-center gap-2.5 font-serif text-[17px] italic text-accent ${className}`}>
       <span aria-hidden="true" className="h-2.5 w-2.5 rotate-45 bg-[#E9D47E]" />
       <span>{label}</span>
     </p>

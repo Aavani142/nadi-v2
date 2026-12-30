@@ -1,44 +1,25 @@
 import { impact, photos } from '../data/nadi.js'
 import { CountUp, ImageReveal, Reveal } from '../lib/Motion.jsx'
 import { Img } from './ui.jsx'
-import PaperSeam from './PaperSeam.jsx'
 import { Folio } from './thread/ThreadHead.jsx'
 
 /**
- * Impact, told in sentences rather than a grid of numbers: each figure sits in the line that says who
- * did what, set as a heavy block of type on signal yellow. Two sentences for the report's two contexts
- * (organisation profile; Youth for Action at a glance), never summed or mixed. Every number and its
- * wording come from the Annual Report 2025–2026 (see impact in data/nadi.js).
+ * Impact: Youth for Action at a glance, its volunteers' photographs beside its figures. (The organisation
+ * profile's figures open the homepage, in GlanceSection.) Every number and its wording come from the
+ * Annual Report 2025–2026 (see impact in data/nadi.js); the two contexts are never summed or mixed.
  */
-function N({ s }) {
-  return (
-    <span className="display mx-[0.06em] inline-block bg-[#E9D47E] px-[0.14em] align-baseline text-[1.32em] leading-[0.96] text-[#183D31]">
-      <CountUp to={s.v} suffix={s.s} duration={2} />
-    </span>
-  )
-}
-
 const find = (items, re) => items.find((i) => re.test(i.l))
 
 export default function ImpactSection() {
-  const P = impact.profile.items
   const Y = impact.yfa.items
-  const [ben, vol, staff] = [find(P, /benef/i), find(P, /volunt/i), find(P, /staff/i)]
   const [youth, hours, visits, campaigns, programmes, issues] = [/youth (&|and) vol/i, /hours/i, /visits/i, /campaign/i, /programmes/i, /issues/i].map((re) => find(Y, re))
 
   return (
-    <section id="impact" aria-label="Impact" className="g-saffron relative overflow-hidden pt-24 sm:pt-32 lg:pt-40">
-      <div className="frame pb-20 lg:pb-28">
-        <Folio label={impact.profile.context} />
-        <Reveal as="p" className="mt-8 max-w-[22ch] text-[clamp(1.5rem,3.4vw,2.6rem)] font-bold leading-[1.2] tracking-[-0.02em] text-heading [font-variation-settings:'wdth'_88]">
-          NADI has reached <N s={ben} /> beneficiaries, with <N s={vol} /> active volunteers and a staff of <N s={staff} />.
-        </Reveal>
-      </div>
-
-      <PaperSeam to="#183D31" seed={19} />
+    <section id="impact" aria-label="Impact" className="g-ink relative overflow-hidden">
+      {/* the organisation's own figures now open the page (GlanceSection); here, Youth for Action at a glance */}
       {/* Youth for Action: the volunteers' photograph holds one side; the figures are set as a ledger on the other */}
       <div className="g-ink relative">
-        <div className="frame grid items-center gap-12 pb-20 pt-14 lg:grid-cols-12 lg:gap-10 lg:pb-24 lg:pt-20">
+        <div className="frame grid items-center gap-12 pb-20 pt-20 lg:grid-cols-12 lg:gap-10 lg:pb-28 lg:pt-28">
           {/* two small prints, pinned slightly askew — never a screen-filling photograph */}
           <div className="relative mx-auto w-full max-w-[460px] lg:col-span-5 lg:max-w-none">
             <div className="relative aspect-[5/4.4]">

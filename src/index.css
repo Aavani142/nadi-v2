@@ -359,3 +359,39 @@ li:nth-child(4n) > .cl-wind { animation-name: cl-breeze-b; animation-delay: -.7s
 @keyframes pb-wing-r { from { transform: rotateY(0deg); } to { transform: rotateY(-68deg); } }
 @keyframes pb-drift { from { transform: translate(-1.5%, .8%) rotate(-.6deg); } to { transform: translate(1.5%, -.8%) rotate(.6deg); } }
 @keyframes pb-bob { from { transform: translateY(-10px) rotate(-2deg); } to { transform: translateY(10px) rotate(3deg); } }
+
+/* ── The homepage's type system (only inside <main class="home-type"> on the homepage) ──────────────
+   Instrument Serif for the name, headings and quotes; Manrope for everything read. One label style.
+   Instrument Serif has a single weight, so headings never fake a bold; sizes are set a step larger
+   to give the lighter face the same presence. */
+.home-type { font-family: 'Manrope Variable', Manrope, system-ui, sans-serif; }
+.home-type :is(.font-sans, .font-body, .eyebrow, .label, .folio, button, input) { font-family: 'Manrope Variable', Manrope, system-ui, sans-serif; }
+.home-type :is(h1, h2, h3, .display, .font-display, .hd) {
+  font-family: 'Instrument Serif', Georgia, serif; font-weight: 400 !important; letter-spacing: -0.012em;
+  font-variation-settings: normal !important;
+}
+.home-type :is(h1, h2, h3, .display, .hd) :is(span, b, strong):not(.eyebrow):not(.folio-label *) { font-weight: inherit; }
+.home-type :is(.accent, .font-serif) { font-family: 'Instrument Serif', Georgia, serif; font-weight: 400; letter-spacing: -0.005em; }
+.home-type .accent { font-style: italic; }
+/* running text set in the old serif becomes text again */
+.home-type p.font-serif:not(.italic):not(.hd):not(.dm-quote) { font-family: 'Manrope Variable', Manrope, system-ui, sans-serif; letter-spacing: 0; }
+.home-type .fs-h2 { font-size: clamp(2.5rem, 9.6vw, 3.2rem); line-height: .98; }
+.home-type .fs-h3 { font-size: clamp(2rem, 8vw, 2.6rem); }
+@media (min-width: 640px) { .home-type .fs-h2 { font-size: clamp(3rem, 6.2vw, 3.9rem); } .home-type .fs-h3 { font-size: clamp(2.2rem, 4.4vw, 2.9rem); } }
+@media (min-width: 1024px) { .home-type .fs-h2 { font-size: clamp(3.4rem, 4.7vw, 4.7rem); } .home-type .fs-h3 { font-size: clamp(2.4rem, 3.2vw, 3.2rem); } }
+/* one label style: small capitals after a short terracotta rule (the old ◆ italic folio included) */
+.home-type :is(.eyebrow, .folio-label) {
+  font-family: 'Manrope Variable', Manrope, system-ui, sans-serif; font-style: normal; font-size: 11.5px; font-weight: 700;
+  letter-spacing: .16em; text-transform: uppercase; line-height: 1.4;
+}
+.home-type .folio-label > span[aria-hidden] { width: 22px; height: 1px; transform: none; background: currentColor; opacity: .7; }
+/* the homepage's palette: ivory and navy grounds, a deep navy for the darkest, a pale river blue for the
+   director's page; one terracotta accent on light grounds, the warm sunset yellow on dark ones */
+.home-type :is(.g-ink, .g-leaf) { --c-page: 16 48 77; --c-surface: 21 58 90; --c-paper: 26 66 100; --c-tint: 12 40 66; --c-line: 64 100 132; --c-fg: 232 236 240; --c-heading: 247 245 239; --c-accent: 233 212 126; }
+.home-type :is(.g-teal, .g-sky) { --c-page: 221 230 237; --c-surface: 208 220 230; --c-paper: 233 239 244; --c-tint: 199 213 225; --c-line: 176 194 210; --c-fg: 33 45 52; --c-heading: 22 75 114; --c-accent: 168 78 66; }
+.home-type :is(.g-terracotta, .g-coral) { --c-page: 22 75 114; --c-surface: 18 61 94; --c-paper: 30 88 130; --c-tint: 16 55 84; --c-line: 74 118 152; --c-fg: 239 236 228; --c-heading: 247 245 239; --c-accent: 233 212 126; }
+.home-type .g-sun { --c-page: 239 235 224; --c-surface: 233 228 214; --c-paper: 247 245 239; --c-tint: 228 222 206; --c-line: 214 207 189; --c-fg: 33 45 52; --c-heading: 22 75 114; --c-accent: 168 78 66; }
+/* the Kerala map, on the homepage's deep navy (the drawing itself is shared with other pages) */
+.home-type .ks-district[fill="#2A5545"] { fill: #24527A; }
+.home-type .ks-district[fill="#21483B"] { fill: #1A4266; }
+.home-type :is(.ks-outline, .ks-district) { stroke: #A9C3D8; }

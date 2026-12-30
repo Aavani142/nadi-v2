@@ -1,12 +1,19 @@
 import { useEffect, useState } from 'react'
 import { useLocation } from 'react-router-dom'
 import NadiHero from '../components/NadiHero.jsx'
+import SketchHero from '../components/SketchHero.jsx'
+
+// Which landing opens the site: 'sketch' (the field-sketchbook page) or 'scene' (the previous one, the
+// illustrated backwater with the name across the sky). To bring back the previous landing, set 'scene'.
+const LANDING = 'scene'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
 
 // the grounds of the section each seam rises into (see the g-* tokens in index.css and tailwind.config.js)
+const INK = '#10304D' // the homepage's deep navy (map, impact)
 const IVORY = '#F7F5EF', NAVY_DEEP = '#183D31', NAVY = '#164B72', BLUE = '#164B72', DONATE = '#164B72', PAPER = '#F7F5EF'
 import VisionMissionScroll from '../components/VisionMissionScroll.jsx'
 import FocusSection from '../components/FocusSection.jsx'
+import GlanceSection from '../components/GlanceSection.jsx'
 import InitiativesSection, { scrollToInitiative } from '../components/InitiativesSection.jsx'
 import DirectorSection from '../components/DirectorSection.jsx'
 import SDGExperience from '../components/sdg/SDGExperience.jsx'
@@ -92,10 +99,10 @@ export default function Home() {
   }, [go, shown])
 
   return (
-    <main id="main">
+    <main id="main" className="home-type">
       {/* each section rises over the last as a cut-paper ridgeline — the landing's hills, carried down the page */}
       <SeamDefs />
-      <NadiHero />
+      {LANDING === 'sketch' ? <SketchHero /> : <NadiHero />}
       {REST.slice(0, shown).map((Section, i) => <Section key={i} />)}
     </main>
   )
@@ -113,17 +120,17 @@ const REST = [
   // 02 · who we are. The landing holds its scene for a while as it is scrolled (NadiHero); this section
   // is laid over the last screen of that hold, so it rises over the scene as a sheet of paper.
   // Still (reduced motion): no hold, so a seam instead.
-  () => prefersReducedMotion()
-    ? <><PaperSeam to={IVORY} seed={2} /><VisionMissionScroll id="vision" /></>
-    : <div className="relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div>,
+  () => LANDING === 'sketch' || prefersReducedMotion()
+    ? <><PaperSeam to={IVORY} seed={2} /><VisionMissionScroll id="vision" /><GlanceSection /></>
+    : <><div className="relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div><GlanceSection /></>,
   () => <><PaperSeam to={BLUE} seed={22} /><FocusSection /></>,
   () => <><PaperSeam to={IVORY} seed={17} /><InitiativesSection /></>,
   // the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it
-  () => <><PaperSeam to="#183D31" seed={19} /><KeralaMapExperience /></>,
-  () => <><PaperSeam to="#EFEBE0" seed={6} /><ImpactSection /></>,
+  () => <><PaperSeam to={INK} seed={19} /><KeralaMapExperience /></>,
+  () => <><PaperSeam to={INK} seed={6} /><ImpactSection /></>,
   () => <><PaperSeam to="#164B72" seed={3} /><DirectorSection /></>,
   () => <><PaperSeam to={PAPER} seed={11} /><SDGExperience /><EventsSection /></>,
   () => <><PaperSeam to={BLUE} seed={4} /><NetworkSection /></>,
   () => <><PaperSeam to={IVORY} seed={7} /><StoriesSection /></>,
-  () => <><PaperSeam to="#E9D47E" seed={13} /><SupportSection /></>,
+  () => <><PaperSeam to={BLUE} seed={13} /><SupportSection /></>,
 ]

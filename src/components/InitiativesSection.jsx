@@ -93,7 +93,7 @@ function Kappiness({ i }) {
       <div className="relative h-[115vw] max-h-[640px] lg:col-span-7 lg:h-full lg:max-h-none">
         <Shot photo={photos.kappinessGarden} sizes="(min-width:1024px) 30vw, 60vw" className="absolute bottom-0 right-0 top-[4%] w-[60%] rounded-t-full" />
         <Shot photo={photos.kappinessRoom} sizes="(min-width:1024px) 18vw, 40vw" delay={0.15} className="absolute left-[6%] top-0 w-[40%] rounded-[22px] aspect-[4/3]" from="left" />
-        <div className="absolute bottom-[6%] left-0 w-[46%] p-2" style={{ background: '#E9D47E' }}>
+        <div className="absolute bottom-[6%] left-0 w-[46%] p-2" style={{ background: '#F7F5EF' }}>
           <Shot photo={photos.kappinessReading} sizes="(min-width:1024px) 20vw, 45vw" delay={0.3} className="aspect-square" />
         </div>
         <p className="absolute bottom-0 right-0 translate-y-full pt-3 text-[12px] text-[#183D31]/55 lg:translate-y-0 lg:pb-1 lg:pr-[62%] lg:text-right">Kappiness Mental Health Café &amp; Therapeutic Centre</p>
@@ -111,7 +111,7 @@ function Prabodhini({ i }) {
     { photo: photos.prabodhiniActivity, r: 0 },
   ]
   return (
-    <div className="relative isolate grid h-full bg-[#E9D47E] text-[#183D31] lg:grid-cols-12">
+    <div className="relative isolate grid h-full bg-[#F7F5EF] text-[#183D31] lg:grid-cols-12">
       <Decor n="02" color="#164B72" numeral="right-[-1%] bottom-[-6%]" rings="right-[-20%] top-[-30%]" dots="right-[6%] top-[8%]" />
       <div className="relative h-[80vw] max-h-[560px] lg:col-span-6 lg:h-full lg:max-h-none">
         <Shot photo={photos.learningPlay} sizes="(min-width:1024px) 50vw, 100vw" from="left" className="absolute inset-0 rounded-b-[48px] lg:rounded-b-none lg:rounded-r-[220px]" />
@@ -159,20 +159,20 @@ function YouthForAction({ i }) {
   ]
   return (
     <div className="relative isolate h-full overflow-hidden bg-[#164B72] text-white">
-      <Decor n="03" color="#E9D47E" numeral={false} rings="left-[-18%] bottom-[-30%]" dots="left-[30%] bottom-[6%]" />
+      <Decor n="03" color="#E8A784" numeral={false} rings="left-[-18%] bottom-[-30%]" dots="left-[30%] bottom-[6%]" />
       <div className="relative grid h-full gap-10 px-5 py-12 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-10">
         <div className="flex flex-col lg:col-span-5">
-          <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
+          <Index i={i} theme={p.theme} className="text-[#E8A784]" />
           <Plaque src={p.logo} alt="Youth for Action logo" imgClass="h-11" className="mt-4 px-2 py-1.5" />
           <Title className="mt-4 fs-h3">
             Youth for Action
           </Title>
           <p className="mt-4 max-w-lg font-serif text-[clamp(1.05rem,1.25vw,1.25rem)] font-light leading-snug text-white/90">{p.lede}</p>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/60">{p.body}</p>
-          <StepPath steps={p.flow} label="Approach" color="#E9D47E" className="mt-5 !max-w-[340px]" />
+          <StepPath steps={p.flow} label="Approach" color="#E8A784" className="mt-5 !max-w-[340px]" />
           <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-auto lg:pt-10">
             <SdgChips size="sm" list={p.sdgs} light />
-            <a href="#impact" onClick={(e) => { e.preventDefault(); scrollToHash('#impact') }} className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E9D47E] hover:text-white">
+            <a href="#impact" onClick={(e) => { e.preventDefault(); scrollToHash('#impact') }} className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E8A784] hover:text-white">
               Youth for Action in numbers <ArrowDownRight size={15} />
             </a>
           </div>
@@ -229,16 +229,16 @@ function Navajeevana({ i }) {
   const p = I.navajeevana
   return (
     <div className="relative isolate grid h-full gap-10 overflow-hidden bg-[#123D5E] px-5 py-12 text-[#F7F5EF] sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-10">
-      <Decor n="05" color="#E9D47E" numeral="left-[30%] bottom-[-8%]" rings="right-[-20%] bottom-[-30%]" dots="left-[38%] top-[6%]" />
+      <Decor n="05" color="#E8A784" numeral="left-[30%] bottom-[-8%]" rings="right-[-20%] bottom-[-30%]" dots="left-[38%] top-[6%]" />
       <div className="flex flex-col lg:col-span-6">
-        <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
+        <Index i={i} theme={p.theme} className="text-[#E8A784]" />
         <Plaque src={p.logo} alt="Navajeevana logo" imgClass="h-12" className="mt-4 px-2 py-1.5" />
         <Title className="mt-4 fs-h3">Navajeevana</Title>
         <Locator id="wayanad" label="Thavinhal Panchayat" dark className="mt-5 self-start" />
         <p className="mt-4 max-w-xl font-serif text-[clamp(1.05rem,1.3vw,1.3rem)] font-light leading-snug">{p.lede}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-auto lg:pt-10">
           <SdgChips size="sm" list={p.sdgs} light />
-          <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E9D47E] hover:text-white">
+          <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E8A784] hover:text-white">
             Follow @navajeevana_ <ArrowUpRight size={15} />
           </a>
         </div>
@@ -273,7 +273,7 @@ function LearnMore({ k, name }) {
 const PANELS = { kappiness: Kappiness, prabodhini: Prabodhini, yfa: YouthForAction, ekatva: Ekatva, navajeevana: Navajeevana }
 
 // each chapter's ground — the seam above it is cut from the same paper
-const GROUND = { kappiness: '#EFEBE0', prabodhini: '#E9D47E', yfa: '#164B72', ekatva: '#F7F5EF', navajeevana: '#123D5E' }
+const GROUND = { kappiness: '#EFEBE0', prabodhini: '#F7F5EF', yfa: '#164B72', ekatva: '#F7F5EF', navajeevana: '#123D5E' }
 
 /**
  * The five initiatives as five sheets of paper laid one after another, each in its own colour from the
@@ -311,45 +311,31 @@ export function scrollToInitiative(id) {
 }
 
 /**
- * The five projects dealt out like a hand of cards, each in its own colour with its logo, one photograph
- * and where it works. Hover (or focus) lifts a card out of the hand; each opens its project page.
- * Phones: the cards in a swipeable row.
+ * The five projects as an index: number, name and logo, what each works on, where, and one photograph;
+ * each row opens its project page. Read in order, like a contents page, before the chapters themselves.
  */
-const FAN = [-3, -1.5, 0, 1.5, 3]
-function Deck() {
-  const ref = useRef(null)
-  useGsap(ref, () => {
-    if (!window.matchMedia('(min-width:1024px)').matches) {
-      gsap.from('.dk-slot', { y: 60, autoAlpha: 0, duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: ref.current, start: 'top 85%', once: true } })
-      return
-    }
-    // deal: the cards start as one stack in the middle, then fan out
-    gsap.from('.dk-slot', {
-      x: (i, el) => { const r = el.getBoundingClientRect(), c = ref.current.getBoundingClientRect(); return c.left + c.width / 2 - (r.left + r.width / 2) },
-      y: 80, rotate: 0, autoAlpha: 0, duration: 1.3, stagger: 0.09, ease: 'expo.out',
-      scrollTrigger: { trigger: ref.current, start: 'top 80%', once: true },
-    })
-  })
+function Index5() {
   return (
-    <ul ref={ref} aria-label="The five projects"
-      className="-mx-5 mt-12 flex snap-x snap-mandatory gap-4 overflow-x-auto px-5 pb-6 sm:-mx-8 sm:px-8 lg:mx-auto lg:mt-10 lg:grid lg:max-w-[1180px] lg:snap-none lg:grid-cols-5 lg:gap-5 lg:overflow-visible lg:px-0 lg:pb-10">
+    <ol aria-label="The five projects" className="mt-10 border-t border-heading/20 lg:mt-12">
       {PROJECTS.map((p, i) => (
-        <li key={p.slug} className="dk-slot w-[72vw] max-w-[300px] shrink-0 snap-center lg:w-auto lg:max-w-none" style={{ '--r': `${FAN[i]}deg`, '--y': `${Math.abs(i - 2) * 12}px`, zIndex: 5 - Math.abs(i - 2) }}>
+        <li key={p.slug} className="border-b border-heading/15">
           <Link to={`/work/${p.slug}`} data-cursor="View"
-            className="dk-card group relative block rounded-[20px] p-3.5 shadow-[0_18px_40px_rgba(24,61,49,.18)] transition-[transform,box-shadow] duration-500 ease-[cubic-bezier(.34,1.56,.64,1)] lg:[transform:translateY(var(--y))_rotate(var(--r))] lg:hover:z-10 lg:hover:[transform:translateY(-28px)_rotate(0deg)_scale(1.04)] lg:focus-visible:[transform:translateY(-28px)_rotate(0deg)_scale(1.04)]"
-            style={{ background: p.ground, color: p.dark ? '#F7F5EF' : '#183D31' }}>
-            <div className="flex items-center justify-between gap-3">
-              <span className="inline-flex h-10 items-center rounded-[8px] bg-white px-1.5"><img src={p.logo} alt="" className="h-7 w-auto" /></span>
-              <span className="grid h-8 w-8 place-items-center rounded-full transition-transform duration-500 group-hover:rotate-45" style={{ background: p.dark ? '#F7F5EF' : '#183D31', color: p.dark ? '#183D31' : '#F7F5EF' }}><ArrowUpRight size={16} aria-hidden="true" /></span>
-            </div>
-            <div className="mt-3 aspect-[16/11] overflow-hidden rounded-[12px]"><Img photo={p.photos[0][0]} sizes="(min-width:1024px) 20vw, 70vw" className="transition-transform duration-700 group-hover:scale-110" /></div>
-            <p className="display mt-3 text-[clamp(1.3rem,1.5vw,1.6rem)] leading-none">{p.name}</p>
-            <p className="mt-1.5 line-clamp-2 min-h-[2.6em] text-[13px] font-semibold leading-snug opacity-80">{p.focus}</p>
-            <p className="mt-2 truncate text-[12px] font-semibold opacity-70">{p.place || p.theme}</p>
+            className="group grid grid-cols-[2rem_1fr_88px] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[3rem_1.1fr_1.3fr_120px] sm:gap-x-6 lg:grid-cols-[3.5rem_1.05fr_1.25fr_0.9fr_150px_2.75rem] lg:py-6">
+            <span className="self-start pt-2 text-[12px] font-semibold tabular-nums text-accent sm:self-center sm:pt-0">0{i + 1}</span>
+            <span className="flex min-w-0 items-center gap-3">
+              <span className="hidden h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[6px] bg-white ring-1 ring-heading/10 sm:grid"><img src={p.logo} alt="" className="max-h-7 max-w-[32px] object-contain" /></span>
+              <span className="hd text-[clamp(1.7rem,2.4vw,2.3rem)] leading-none text-heading transition-transform duration-500 ease-out group-hover:translate-x-1.5">{p.name}</span>
+            </span>
+            <span className="col-start-2 text-[14px] leading-snug text-fg/75 sm:col-start-3 sm:row-start-1">{p.focus}<span className="mt-1 block text-[12.5px] text-fg/50 lg:hidden">{p.place || p.theme}</span></span>
+            <span className="hidden text-[13px] leading-snug text-fg/60 lg:block">{p.place || p.theme}</span>
+            <span className="col-start-3 row-span-2 row-start-1 aspect-[4/3] overflow-hidden rounded-[4px] bg-surface sm:col-start-4 sm:row-span-1 lg:col-start-5">
+              <Img photo={p.photos[0][0]} sizes="150px" className="transition-transform duration-700 group-hover:scale-105" />
+            </span>
+            <span aria-hidden="true" className="hidden h-10 w-10 place-items-center justify-self-end rounded-full border border-heading/25 text-heading transition-colors duration-300 group-hover:bg-heading group-hover:text-[#F7F5EF] lg:grid"><ArrowUpRight size={16} /></span>
           </Link>
         </li>
       ))}
-    </ul>
+    </ol>
   )
 }
 
@@ -359,7 +345,7 @@ export default function InitiativesSection({ n = '04' }) {
       <div className="frame pb-14 pt-16 sm:pt-20 lg:pb-16 lg:pt-24">
         <ThreadHead n={n} label="Our work" motif="seedling" lines={['Five initiatives,', 'four districts.']}
           intro="From a mental health café in Thiruvananthapuram to tribal classrooms in Amboori and a care network in Wayanad, each initiative has its own people, place and character." />
-        <Deck />
+        <Index5 />
       </div>
 
       <div id="work-stack"><Chapters /></div>
