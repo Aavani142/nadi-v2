@@ -1,4 +1,5 @@
 import { research } from '../data/network.js'
+import { usePublications } from '../lib/useContent.js'
 import { photos } from '../data/nadi.js'
 import { CountUp, ImageReveal, Reveal } from '../lib/Motion.jsx'
 import { Img } from './ui.jsx'
@@ -8,6 +9,7 @@ import ThreadHead from './thread/ThreadHead.jsx'
 
 /** Research & field learning — how NADI's youth study community realities first-hand. */
 export default function ResearchSection({ n }) {
+  const publications = usePublications()
   return (
     <section id="research" aria-label="Research" className="g-blue relative overflow-hidden pb-16 pt-14 sm:pt-16 lg:pb-24 lg:pt-20">
       <PaperBackdrop tone="dark" seed={4} />
@@ -50,14 +52,14 @@ export default function ResearchSection({ n }) {
         <div className="mt-20 border-t border-white/15 pt-10">
           <div className="flex flex-wrap items-baseline justify-between gap-4">
             <p className="display text-[clamp(1.8rem,3vw,2.6rem)]">Publications</p>
-            <p className="eyebrow text-accent">{research.publications.length ? `${research.publications.length} published` : 'Coming soon'}</p>
+            <p className="eyebrow text-accent">{publications.length ? `${publications.length} published` : 'Coming soon'}</p>
           </div>
-          {research.publications.length ? (
+          {publications.length ? (
             <ul className="mt-8 grid gap-4 md:grid-cols-2">
-              {research.publications.map((r) => (
-                <li key={r.url}>
+              {publications.map((r) => (
+                <li key={r.id || r.url}>
                   <a href={r.url} target="_blank" rel="noopener noreferrer" className="group block h-full rounded-[18px] border border-white/15 p-6 transition-colors hover:bg-white hover:text-navy">
-                    <p className="eyebrow opacity-70">{r.type} · {r.publishedOn}</p>
+                    <p className="eyebrow opacity-70">{[r.type, r.publishedOn].filter(Boolean).join(' · ')}</p>
                     <p className="mt-3 font-display text-[1.4rem] font-bold leading-tight tracking-[-0.02em]">{r.title}</p>
                     <p className="mt-1 text-[13.5px] opacity-70">{r.authors}</p>
                     <p className="mt-3 text-[14.5px] leading-relaxed opacity-80">{r.summary}</p>

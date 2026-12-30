@@ -385,13 +385,3 @@ li:nth-child(4n) > .cl-wind { animation-name: cl-breeze-b; animation-delay: -.7s
   letter-spacing: .16em; text-transform: uppercase; line-height: 1.4;
 }
 .home-type .folio-label > span[aria-hidden] { width: 22px; height: 1px; transform: none; background: currentColor; opacity: .7; }
-/* the homepage's palette: ivory and navy grounds, a deep navy for the darkest, a pale river blue for the
-   director's page; one terracotta accent on light grounds, the warm sunset yellow on dark ones */
-.home-type :is(.g-ink, .g-leaf) { --c-page: 16 48 77; --c-surface: 21 58 90; --c-paper: 26 66 100; --c-tint: 12 40 66; --c-line: 64 100 132; --c-fg: 232 236 240; --c-heading: 247 245 239; --c-accent: 233 212 126; }
-.home-type :is(.g-teal, .g-sky) { --c-page: 221 230 237; --c-surface: 208 220 230; --c-paper: 233 239 244; --c-tint: 199 213 225; --c-line: 176 194 210; --c-fg: 33 45 52; --c-heading: 22 75 114; --c-accent: 168 78 66; }
-.home-type :is(.g-terracotta, .g-coral) { --c-page: 22 75 114; --c-surface: 18 61 94; --c-paper: 30 88 130; --c-tint: 16 55 84; --c-line: 74 118 152; --c-fg: 239 236 228; --c-heading: 247 245 239; --c-accent: 233 212 126; }
-.home-type .g-sun { --c-page: 239 235 224; --c-surface: 233 228 214; --c-paper: 247 245 239; --c-tint: 228 222 206; --c-line: 214 207 189; --c-fg: 33 45 52; --c-heading: 22 75 114; --c-accent: 168 78 66; }
-/* the Kerala map, on the homepage's deep navy (the drawing itself is shared with other pages) */
-.home-type .ks-district[fill="#2A5545"] { fill: #24527A; }
-.home-type .ks-district[fill="#21483B"] { fill: #1A4266; }
-.home-type :is(.ks-outline, .ks-district) { stroke: #A9C3D8; }

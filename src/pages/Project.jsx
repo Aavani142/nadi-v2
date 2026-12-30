@@ -11,7 +11,7 @@ import ProjectHero, { Print } from '../components/project/ProjectHero.jsx'
 import { PROJECTS, projectBySlug } from '../data/projects.js'
 import { instagramPosts, stories, sdgColors, sdgNames } from '../data/nadi.js'
 import { SDG_CONTRIBUTION } from '../data/sdg.js'
-import { EVENTS } from '../data/events.js'
+import { useAllEvents } from '../lib/useContent.js'
 import { dateParts } from '../components/events/eventUtils.jsx'
 
 /**
@@ -69,6 +69,7 @@ export default function Project() {
     })
   }, [slug])
 
+  const allEvents = useAllEvents()
   if (!p) return <Navigate to="/work" replace />
 
   const i = PROJECTS.indexOf(p)
@@ -78,7 +79,7 @@ export default function Project() {
   const igUrl = ig || 'https://www.instagram.com/nadi.india/'
   const posts = instagramPosts.filter((x) => x.account === igHandle).slice(0, 4)
   const name = p.name.toLowerCase()
-  const events = EVENTS.filter((e) => e.initiative === p.key || e.location?.toLowerCase().includes(name))
+  const events = allEvents.filter((e) => e.initiative === p.key || e.location?.toLowerCase().includes(name))
   const notes = [stories.featured, ...stories.grid].filter((s) => s.tag.toLowerCase().includes(name))
   const field = [
     ...events.map((e) => ({ id: e.id, photo: e.image, when: dateParts(e.date)?.full || e.dateLabel, title: e.title, text: e.description, where: e.location, href: e.instagram })),

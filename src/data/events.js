@@ -39,6 +39,8 @@
  * Staff add and edit rows in the admin interface; `getEvents()` below becomes a `select … where published`.
  */
 
+import { getSupabase } from '../lib/supabase.js'
+
 /** Category → label + festival accent colour (hex). An admin UI can manage this list as its own table. */
 export const CATEGORIES = {
   research: { label: 'Field research', color: '#2A86C6' },
@@ -197,7 +199,36 @@ export const EVENTS = [
   },
 ]
 
-// ───────────────────────── access layer (swap for Supabase later) ─────────────────────────
+// ───────────────────────── access layer ─────────────────────────
+// With Supabase connected (lib/supabase.js) events come from its `events` table, which staff edit at
+// /admin; otherwise from the list above. The table was seeded with this list, so nothing is lost.
+
+/** A row of the `events` table, in the shape the components use. */
+export function fromRow(r) {
+  return {
+    id: r.slug, dbId: r.id, title: r.title, date: r.date, dateLabel: r.date_label, time: r.time,
+    location: r.location, description: r.description, category: r.category, initiative: r.initiative,
+    status: r.status, image: r.image_url ? { src: r.image_url, alt: r.image_alt || r.title } : null,
+    instagram: r.instagram_url, related: r.related_urls || [], registration: r.registration_url,
+    postedOn: r.posted_on, priority: r.priority ?? 0, featured: !!r.featured, published: !!r.published,
+    source: r.source,
+  }
+}
+
+let cache = null
+/** Every published event, from the database when connected (the built-in list if it can't be reached). */
+export function loadEvents() {
+  if (!cache) {
+    cache = (async () => {
+      const sb = await getSupabase()
+      if (!sb) return EVENTS
+      const { data, error } = await sb.from('events').select('*').eq('published', true)
+      if (error) { console.warn('[events] falling back to the built-in list:', error.message); return EVENTS }
+      return data.map(fromRow)
+    })()
+  }
+  return cache
+}
 
 /** Status is derived from the date when one is known, so a past event can never be shown as upcoming. */
 export function resolveStatus(e, today = new Date()) {
@@ -210,9 +241,9 @@ export function resolveStatus(e, today = new Date()) {
 
 const sortKey = (e) => e.date || e.postedOn || '0000-00-00'
 
-/** Returns { upcoming, recent } — each sorted for display. Async-shaped so a fetch can replace it. */
+/** Returns { upcoming, recent } — each sorted for display. */
 export async function getEvents({ today = new Date() } = {}) {
-  const all = EVENTS.filter((e) => e.published !== false).map((e) => ({ ...e, status: resolveStatus(e, today) }))
+  const all = (await loadEvents()).filter((e) => e.published !== false).map((e) => ({ ...e, status: resolveStatus(e, today) }))
   const upcoming = all.filter((e) => e.status === 'upcoming')
     .sort((a, b) => sortKey(a).localeCompare(sortKey(b)) || b.priority - a.priority)
   const recent = all.filter((e) => e.status !== 'upcoming')

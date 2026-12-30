@@ -91,9 +91,9 @@ export function Kappiness({ x, y, s = 1 }) {
 
       {/* the house: white walls, terracotta frames, lattice */}
       <g filter="url(#rs-paper-s)">
-        <rect x="150" y="-84" width="200" height="84" fill="#EFE8DC" />
-        <rect x="158" y="-176" width="192" height="92" fill="#F4EEE4" />
-        <path d="M350 -176 L368 -168 L368 0 L350 0 Z" fill="#D3C8B5" />
+        <rect x="150" y="-84" width="200" height="84" fill="#E4D8C6" />
+        <rect x="158" y="-176" width="192" height="92" fill="#EADFCE" />
+        <path d="M350 -176 L368 -168 L368 0 L350 0 Z" fill="#C7B9A3" />
         <rect x="154" y="-184" width="198" height="9" fill="#E6DED0" />
         <path d="M352 -184 L370 -176 L370 -168 L352 -175 Z" fill="#C9BDA8" />
         <rect x="150" y="-88" width="202" height="6" fill="#DCD2C2" />

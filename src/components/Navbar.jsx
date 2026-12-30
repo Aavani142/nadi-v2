@@ -82,7 +82,7 @@ export default function Navbar() {
         transition={{ duration: 0.7, ease: EASE, delay: firstIn.current ? 0.9 : 0 }}
         onAnimationComplete={() => { if (revealed) firstIn.current = false }}>
         <div className={`transition-[background-color,box-shadow] duration-500 ${(solid || darkTop) && !open ? 'bg-[#F7F5EF]/[.94] shadow-[0_1px_0_rgba(33,45,52,0.10)] backdrop-blur-md' : 'bg-transparent'}`}>
-          {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-32 bg-gradient-to-b from-[#1d2a44]/45 to-transparent" />}
+          {overHero && <div aria-hidden="true" className="pointer-events-none absolute inset-x-0 top-0 -z-10 h-36 bg-gradient-to-b from-[#16223C]/60 via-[#16223C]/25 to-transparent" />}
           <nav aria-label="Primary" className={`frame flex items-center justify-between gap-3 sm:gap-6 transition-[height] duration-500 ${solid ? 'h-16' : 'h-20'}`}>
             {/* transparent logo: ivory wordmark over the dark hero / open menu, full colour on the light bar */}
             <a href="#top" onClick={(e) => onAnchor(e, '#top')} className="relative z-[60] grid shrink-0" aria-label="NADI Foundation — home">
@@ -97,10 +97,10 @@ export default function Navbar() {
                 return (
                   <li key={n.id}>
                     <NavLink item={n} onAnchor={onAnchor} aria-current={isActive ? 'location' : undefined}
-                      className={`group relative block px-2.5 py-2 text-[14px] font-semibold transition-opacity ${isActive ? 'opacity-100' : 'opacity-75 hover:opacity-100'}`}>
+                      className={`group relative block px-2.5 py-2 text-[14px] font-semibold transition-opacity 2xl:px-3 ${overHero ? '[text-shadow:0_1px_10px_rgba(16,26,48,.45)]' : ''} ${isActive ? 'opacity-100' : overHero ? 'opacity-[.82] hover:opacity-100' : 'opacity-75 hover:opacity-100'}`}>
                       {n.label}
                       <span className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] origin-left scale-x-0 rounded-full transition-transform duration-300 group-hover:scale-x-100 ${overHero ? 'bg-ivory/60' : 'bg-[#164B72]/40'}`} />
-                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full ${overHero ? 'bg-[#E9D47E]' : 'bg-[#A84E42]'}`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
+                      {isActive && <motion.span layoutId="nav-active" className={`absolute inset-x-2.5 -bottom-0.5 h-[2px] rounded-full ${overHero ? 'bg-[#E8A784]' : 'bg-[#A84E42]'}`} transition={{ type: 'spring', stiffness: 380, damping: 32 }} />}
                     </NavLink>
                   </li>
                 )

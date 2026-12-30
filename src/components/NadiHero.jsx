@@ -194,25 +194,26 @@ export default function NadiHero() {
       </div></div>
 
       {/* a calmer sky behind the words, so the organisation reads first and the landscape supports it */}
-      <div aria-hidden="true" className="nh-head pointer-events-none absolute inset-x-0 top-0 z-[2] h-[62svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)]" />
+      {/* (upright tablets: the palms' crowns reach up into the words, so the shade there is deeper and taller) */}
+      <div aria-hidden="true" className={`nh-head pointer-events-none absolute inset-x-0 top-0 z-[2] ${portrait ? 'h-[62svh] sm:h-[70svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)] sm:bg-[radial-gradient(ellipse_70%_62%_at_50%_34%,rgba(22,34,62,.55),rgba(22,34,62,.22)_58%,transparent_80%)]' : 'h-[62svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)]'}`} />
 
       {/* the name, across the sky; what NADI is beneath it; two ways in */}
-      <div className="nh-head pointer-events-none absolute inset-x-0 top-[16svh] z-[3] flex justify-center px-[5vw] sm:top-[9svh]">
+      <div className="nh-head pointer-events-none absolute inset-x-0 top-[16svh] z-[3] flex justify-center px-[6vw] sm:top-[11svh]">
         <div className="nh-head-in flex flex-col items-center">
           <h1 className="nh-name [filter:drop-shadow(0_4px_18px_rgba(20,24,48,.28))]">
             <span className="sr-only">NADI Foundation</span>
-            <ScriptName className="!w-[min(84vw,880px,120svh)]" />
+            <ScriptName className={portrait ? '!w-[min(84vw,560px)]' : '!w-[min(84vw,700px,94svh)]'} />
           </h1>
-          <div className="nh-meta mt-[0.6svh] flex flex-col items-center">
-            <Tagline className="text-white [text-shadow:0_2px_14px_rgba(20,24,48,.4)] !text-[clamp(21px,2.3vw,34px)]" />
-            <p className="mt-3 max-w-[46ch] text-center text-[14px] leading-relaxed text-white/80 [text-shadow:0_1px_10px_rgba(20,24,48,.45)] sm:mt-4 sm:text-[15.5px] [@media(max-height:640px)]:hidden">
+          <div className="nh-meta -mt-[2.5%] flex flex-col items-center">
+            <Tagline className="![font-family:'Instrument_Serif',Georgia,serif] !font-normal !leading-[1.25] tracking-[0.012em] text-[#FBF6EC] [text-shadow:0_2px_14px_rgba(20,24,48,.45)] !text-[clamp(22px,2.3vw,32px)]" />
+            <p className="mt-4 max-w-[40ch] text-center text-[15px] leading-[1.7] text-white/[.88] [text-shadow:0_1px_10px_rgba(20,24,48,.5)] sm:mt-5 sm:max-w-[54ch] sm:text-[16px] [@media(max-height:640px)]:hidden">
               {org.intro}
             </p>
-            <div className="pointer-events-auto mt-5 flex flex-wrap justify-center gap-3 sm:mt-6" onClick={(e) => e.stopPropagation()}>
-              <Link to="/#work" className="inline-flex min-h-[44px] items-center gap-2 rounded-full bg-[#F7F5EF] px-5 text-[13.5px] font-semibold text-[#143A5C] shadow-[0_6px_20px_-8px_rgba(10,20,40,.5)] transition-colors hover:bg-white">
-                Our work <span aria-hidden="true">→</span>
+            <div className="pointer-events-auto mt-7 flex flex-wrap justify-center gap-3 sm:mt-8 sm:gap-4" onClick={(e) => e.stopPropagation()}>
+              <Link to="/#work" className="group inline-flex min-h-[48px] items-center gap-2.5 rounded-[6px] bg-[#F7F5EF] px-6 text-[14px] font-semibold tracking-[0.01em] text-[#10304D] transition-colors hover:bg-white">
+                Our work <span aria-hidden="true" className="transition-transform duration-300 group-hover:translate-x-0.5">→</span>
               </Link>
-              <Link to="/#support" className="inline-flex min-h-[44px] items-center gap-2 rounded-full border border-white/55 px-5 text-[13.5px] font-semibold text-white transition-colors hover:bg-white/10">
+              <Link to="/#support" className="inline-flex min-h-[48px] items-center gap-2 rounded-[6px] border border-white/70 px-6 text-[14px] font-semibold tracking-[0.01em] text-white [text-shadow:0_1px_8px_rgba(20,24,48,.45)] transition-colors hover:border-white hover:bg-white/10">
                 Get involved
               </Link>
             </div>
@@ -240,11 +241,11 @@ export default function NadiHero() {
       </Portrait.Provider>
 
       {/* a quiet line, once, after the lights have spread: the homes open NADI's work (phones: under the tagline) */}
-      {!portrait && <Hint touch={touch} className="absolute inset-x-0 bottom-[calc(30px+6svh)] z-[3]" />}
+      {!portrait && <Hint touch={touch} className="absolute inset-x-0 bottom-[calc(96px+3svh)] z-[3]" />}
       {/* scroll: a thin line with a small light running down it */}
-      <div aria-hidden="true" className={`nh-cue pointer-events-none absolute bottom-3 z-[3] left-1/2 flex -translate-x-1/2 flex-col items-center gap-2 sm:bottom-5`}>
-        <span className="font-sans text-[9px] font-bold uppercase tracking-[0.34em] text-white/70 [text-shadow:0_1px_8px_rgba(20,24,48,.5)]">Scroll</span>
-        <span className="relative block h-9 w-px overflow-hidden bg-white/30"><span className="nh-cue-dot absolute left-0 top-0 block h-3 w-px bg-white" /></span>
+      <div aria-hidden="true" className={`nh-cue pointer-events-none absolute bottom-4 z-[3] ${portrait ? 'left-[22%]' : 'left-1/2'} flex -translate-x-1/2 flex-col items-center gap-2.5 sm:bottom-6`}>
+        <span className="pl-[0.3em] text-[10px] font-semibold uppercase tracking-[0.3em] text-white/85 [text-shadow:0_1px_8px_rgba(20,24,48,.6)]">Scroll</span>
+        <span className="relative block h-10 w-px overflow-hidden bg-white/35"><span className="nh-cue-dot absolute left-0 top-0 block h-3 w-px bg-white" /></span>
       </div>
 
       {/* paper grain over everything */}

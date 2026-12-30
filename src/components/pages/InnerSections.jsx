@@ -8,7 +8,8 @@ import { PROJECTS } from '../../data/projects.js'
 import { contact, ctas, focusAreas, frameworks, impact, initiatives, photos, press, sdgColors, sdgNames, stories } from '../../data/nadi.js'
 import { network, partners } from '../../data/network.js'
 import { LOCATIONS } from '../../data/mapStories.js'
-import { EVENTS, STATUS_LABEL, resolveStatus } from '../../data/events.js'
+import { STATUS_LABEL, resolveStatus } from '../../data/events.js'
+import { useAllEvents } from '../../lib/useContent.js'
 import { dateParts } from '../events/eventUtils.jsx'
 
 /**
@@ -258,7 +259,7 @@ export function YfaFigures() {
 }
 
 export function FieldLog() {
-  const list = EVENTS.filter((e) => e.category === 'research' || e.initiative === 'yfa')
+  const list = useAllEvents().filter((e) => e.category === 'research' || e.initiative === 'yfa')
   return (
     <Block id="field-log" label="log-title">
       <div className="frame">
@@ -405,7 +406,7 @@ export function PressList() {
 
 export function EventsTimeline() {
   const order = { upcoming: 0, ongoing: 1, completed: 2 }
-  const list = [...EVENTS].map((e) => ({ ...e, st: resolveStatus(e) })).sort((a, b) => (order[a.st] ?? 3) - (order[b.st] ?? 3) || (b.date || '').localeCompare(a.date || ''))
+  const list = [...useAllEvents()].map((e) => ({ ...e, st: resolveStatus(e) })).sort((a, b) => (order[a.st] ?? 3) - (order[b.st] ?? 3) || (b.date || '').localeCompare(a.date || ''))
   return (
     <Block id="events" label="events-title">
       <div className="frame">

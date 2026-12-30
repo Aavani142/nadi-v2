@@ -14,6 +14,7 @@ function Clipping({ s, k }) {
   return (
     <li className="st-card w-[78vw] max-w-[340px] shrink-0 snap-center sm:w-auto sm:max-w-none" style={{ '--t': `${TILT[k % TILT.length]}deg` }}>
       <article className="relative h-full bg-[#FBFAF6] p-3 pb-6 shadow-[0_22px_40px_-26px_rgba(40,28,16,.55)] transition-transform duration-500 ease-out [transform:rotate(var(--t))] hover:[transform:rotate(0deg)_translateY(-6px)]">
+        <span aria-hidden="true" className="absolute -top-2.5 left-1/2 z-10 h-5 w-20 -translate-x-1/2 rotate-[-3deg] bg-[#E9D47E]/70 shadow-sm" />
         <div className="aspect-[4/3] overflow-hidden"><Img photo={s.photo} sizes="(min-width:1024px) 26vw, (min-width:640px) 44vw, 78vw" /></div>
         <p className="eyebrow mt-4 px-1 text-accent">{s.tag}</p>
         <h3 className="display mt-2 px-1 text-[clamp(1.35rem,1.8vw,1.7rem)] leading-[1] text-heading">{s.title}</h3>
@@ -100,6 +101,7 @@ export default function StoriesSection({ full = false }) {
                 <div className="st-img absolute inset-x-0 -inset-y-[9%]"><Img photo={f.photo} sizes="(min-width:1024px) 62vw, 100vw" /></div>
               </div>
             </div>
+            <span aria-hidden="true" className="absolute -top-3 left-[12%] h-6 w-24 rotate-[-4deg] bg-[#E9D47E]/70 shadow-sm" />
           </div>
           <div className="lg:col-span-4">
             <p className="eyebrow text-accent">{f.tag}</p>

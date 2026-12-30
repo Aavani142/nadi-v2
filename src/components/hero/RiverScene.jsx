@@ -109,12 +109,8 @@ export function Sky() {
       <g filter="url(#rs-paper)">
         <circle className="rs-sun" cx="1240" cy="560" r="92" fill="url(#rs-sun)" />
         {cloud(140, 300, 360, '#E9B9A0', 0.85)}
-        {cloud(760, 220, 300, '#D9A5A0', 0.7)}
         {cloud(1330, 420, 260, '#F4C9A8', 0.9)}
-        {cloud(980, 470, 200, '#F6D2B0', 0.8)}
       </g>
-      <Flock x={1500} y={230} s={1.05} />
-      <Flock x={620} y={390} s={0.85} n={4} delay={-30} />
     </Layer>
   )
 }
@@ -127,6 +123,9 @@ export function FarHills() {
         <path d="M0 590 C110 540 220 506 340 530 S560 590 700 548 S900 480 1040 520 S1300 584 1420 540 S1560 500 1600 520 L1600 720 L0 720 Z" fill={P.hillFar} />
         <path d="M0 630 C160 600 300 586 460 606 S760 640 900 616 S1160 584 1320 606 S1520 630 1600 612 L1600 720 L0 720 Z" fill={P.hillFar2} />
       </g>
+      {/* egrets fly low, over the hills and the water, well clear of the navigation and the words */}
+      <Flock x={1500} y={556} s={0.95} />
+      <Flock x={620} y={590} s={0.75} n={4} delay={-30} />
     </Layer>
   )
 }

@@ -14,6 +14,8 @@ const Gallery = lazy(() => import('./pages/Gallery.jsx'))
 const Team = lazy(() => import('./pages/Team.jsx'))
 const About = lazy(() => import('./pages/About.jsx'))
 const Donate = lazy(() => import('./pages/Donate.jsx'))
+// staff-only, not linked from the site: loads on its own, without the site's navigation or scrolling
+const AdminApp = lazy(() => import('./admin/AdminApp.jsx'))
 import { ScrollTrigger } from './lib/gsap.js'
 import SmoothScroll from './lib/SmoothScroll.jsx'
 import { IntroContext } from './lib/intro.js'
@@ -38,6 +40,10 @@ function TopOnReady() {
 // `page: true` on its entry in data/nadi.js → nav; navigation then links to it automatically.
 
 export default function App() {
+  const { pathname } = useLocation()
+  if (pathname === '/admin' || pathname.startsWith('/admin/')) {
+    return <Suspense fallback={<div className="min-h-[100svh] bg-[#F7F5EF]" />}><AdminApp /></Suspense>
+  }
   // no loading screen: the page is shown straight away
   return (
     <IntroContext.Provider value={true}>

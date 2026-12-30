@@ -93,7 +93,7 @@ function Kappiness({ i }) {
       <div className="relative h-[115vw] max-h-[640px] lg:col-span-7 lg:h-full lg:max-h-none">
         <Shot photo={photos.kappinessGarden} sizes="(min-width:1024px) 30vw, 60vw" className="absolute bottom-0 right-0 top-[4%] w-[60%] rounded-t-full" />
         <Shot photo={photos.kappinessRoom} sizes="(min-width:1024px) 18vw, 40vw" delay={0.15} className="absolute left-[6%] top-0 w-[40%] rounded-[22px] aspect-[4/3]" from="left" />
-        <div className="absolute bottom-[6%] left-0 w-[46%] p-2" style={{ background: '#F7F5EF' }}>
+        <div className="absolute bottom-[6%] left-0 w-[46%] p-2" style={{ background: '#E9D47E' }}>
           <Shot photo={photos.kappinessReading} sizes="(min-width:1024px) 20vw, 45vw" delay={0.3} className="aspect-square" />
         </div>
         <p className="absolute bottom-0 right-0 translate-y-full pt-3 text-[12px] text-[#183D31]/55 lg:translate-y-0 lg:pb-1 lg:pr-[62%] lg:text-right">Kappiness Mental Health Café &amp; Therapeutic Centre</p>
@@ -111,7 +111,7 @@ function Prabodhini({ i }) {
     { photo: photos.prabodhiniActivity, r: 0 },
   ]
   return (
-    <div className="relative isolate grid h-full bg-[#F7F5EF] text-[#183D31] lg:grid-cols-12">
+    <div className="relative isolate grid h-full bg-[#E9D47E] text-[#183D31] lg:grid-cols-12">
       <Decor n="02" color="#164B72" numeral="right-[-1%] bottom-[-6%]" rings="right-[-20%] top-[-30%]" dots="right-[6%] top-[8%]" />
       <div className="relative h-[80vw] max-h-[560px] lg:col-span-6 lg:h-full lg:max-h-none">
         <Shot photo={photos.learningPlay} sizes="(min-width:1024px) 50vw, 100vw" from="left" className="absolute inset-0 rounded-b-[48px] lg:rounded-b-none lg:rounded-r-[220px]" />
@@ -159,20 +159,20 @@ function YouthForAction({ i }) {
   ]
   return (
     <div className="relative isolate h-full overflow-hidden bg-[#164B72] text-white">
-      <Decor n="03" color="#E8A784" numeral={false} rings="left-[-18%] bottom-[-30%]" dots="left-[30%] bottom-[6%]" />
+      <Decor n="03" color="#E9D47E" numeral={false} rings="left-[-18%] bottom-[-30%]" dots="left-[30%] bottom-[6%]" />
       <div className="relative grid h-full gap-10 px-5 py-12 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-10">
         <div className="flex flex-col lg:col-span-5">
-          <Index i={i} theme={p.theme} className="text-[#E8A784]" />
+          <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
           <Plaque src={p.logo} alt="Youth for Action logo" imgClass="h-11" className="mt-4 px-2 py-1.5" />
           <Title className="mt-4 fs-h3">
             Youth for Action
           </Title>
           <p className="mt-4 max-w-lg font-serif text-[clamp(1.05rem,1.25vw,1.25rem)] font-light leading-snug text-white/90">{p.lede}</p>
           <p className="mt-4 max-w-lg text-[14.5px] leading-relaxed text-white/60">{p.body}</p>
-          <StepPath steps={p.flow} label="Approach" color="#E8A784" className="mt-5 !max-w-[340px]" />
+          <StepPath steps={p.flow} label="Approach" color="#E9D47E" className="mt-5 !max-w-[340px]" />
           <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-auto lg:pt-10">
             <SdgChips size="sm" list={p.sdgs} light />
-            <a href="#impact" onClick={(e) => { e.preventDefault(); scrollToHash('#impact') }} className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E8A784] hover:text-white">
+            <a href="#impact" onClick={(e) => { e.preventDefault(); scrollToHash('#impact') }} className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E9D47E] hover:text-white">
               Youth for Action in numbers <ArrowDownRight size={15} />
             </a>
           </div>
@@ -229,16 +229,16 @@ function Navajeevana({ i }) {
   const p = I.navajeevana
   return (
     <div className="relative isolate grid h-full gap-10 overflow-hidden bg-[#123D5E] px-5 py-12 text-[#F7F5EF] sm:px-10 lg:grid-cols-12 lg:gap-8 lg:px-12 lg:py-10">
-      <Decor n="05" color="#E8A784" numeral="left-[30%] bottom-[-8%]" rings="right-[-20%] bottom-[-30%]" dots="left-[38%] top-[6%]" />
+      <Decor n="05" color="#E9D47E" numeral="left-[30%] bottom-[-8%]" rings="right-[-20%] bottom-[-30%]" dots="left-[38%] top-[6%]" />
       <div className="flex flex-col lg:col-span-6">
-        <Index i={i} theme={p.theme} className="text-[#E8A784]" />
+        <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
         <Plaque src={p.logo} alt="Navajeevana logo" imgClass="h-12" className="mt-4 px-2 py-1.5" />
         <Title className="mt-4 fs-h3">Navajeevana</Title>
         <Locator id="wayanad" label="Thavinhal Panchayat" dark className="mt-5 self-start" />
         <p className="mt-4 max-w-xl font-serif text-[clamp(1.05rem,1.3vw,1.3rem)] font-light leading-snug">{p.lede}</p>
         <div className="mt-8 flex flex-wrap items-center gap-4 lg:mt-auto lg:pt-10">
           <SdgChips size="sm" list={p.sdgs} light />
-          <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E8A784] hover:text-white">
+          <a href={p.instagram} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[44px] items-center gap-1.5 text-[13px] font-semibold text-[#E9D47E] hover:text-white">
             Follow @navajeevana_ <ArrowUpRight size={15} />
           </a>
         </div>
@@ -273,7 +273,7 @@ function LearnMore({ k, name }) {
 const PANELS = { kappiness: Kappiness, prabodhini: Prabodhini, yfa: YouthForAction, ekatva: Ekatva, navajeevana: Navajeevana }
 
 // each chapter's ground — the seam above it is cut from the same paper
-const GROUND = { kappiness: '#EFEBE0', prabodhini: '#F7F5EF', yfa: '#164B72', ekatva: '#F7F5EF', navajeevana: '#123D5E' }
+const GROUND = { kappiness: '#EFEBE0', prabodhini: '#E9D47E', yfa: '#164B72', ekatva: '#F7F5EF', navajeevana: '#123D5E' }
 
 /**
  * The five initiatives as five sheets of paper laid one after another, each in its own colour from the

@@ -9,11 +9,10 @@ const LANDING = 'scene'
 import PaperSeam, { SeamDefs } from '../components/PaperSeam.jsx'
 
 // the grounds of the section each seam rises into (see the g-* tokens in index.css and tailwind.config.js)
-const INK = '#10304D' // the homepage's deep navy (map, impact)
+const FOREST = '#183D31' // the map and Youth for Action at a glance
 const IVORY = '#F7F5EF', NAVY_DEEP = '#183D31', NAVY = '#164B72', BLUE = '#164B72', DONATE = '#164B72', PAPER = '#F7F5EF'
 import VisionMissionScroll from '../components/VisionMissionScroll.jsx'
 import FocusSection from '../components/FocusSection.jsx'
-import GlanceSection from '../components/GlanceSection.jsx'
 import InitiativesSection, { scrollToInitiative } from '../components/InitiativesSection.jsx'
 import DirectorSection from '../components/DirectorSection.jsx'
 import SDGExperience from '../components/sdg/SDGExperience.jsx'
@@ -121,16 +120,16 @@ const REST = [
   // is laid over the last screen of that hold, so it rises over the scene as a sheet of paper.
   // Still (reduced motion): no hold, so a seam instead.
   () => LANDING === 'sketch' || prefersReducedMotion()
-    ? <><PaperSeam to={IVORY} seed={2} /><VisionMissionScroll id="vision" /><GlanceSection /></>
-    : <><div className="relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div><GlanceSection /></>,
+    ? <><PaperSeam to={IVORY} seed={2} /><VisionMissionScroll id="vision" /></>
+    : <><div className="relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div></>,
   () => <><PaperSeam to={BLUE} seed={22} /><FocusSection /></>,
   () => <><PaperSeam to={IVORY} seed={17} /><InitiativesSection /></>,
   // the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it
-  () => <><PaperSeam to={INK} seed={19} /><KeralaMapExperience /></>,
-  () => <><PaperSeam to={INK} seed={6} /><ImpactSection /></>,
+  () => <><PaperSeam to={FOREST} seed={19} /><KeralaMapExperience /></>,
+  () => <><PaperSeam to="#EFEBE0" seed={6} /><ImpactSection /></>,
   () => <><PaperSeam to="#164B72" seed={3} /><DirectorSection /></>,
   () => <><PaperSeam to={PAPER} seed={11} /><SDGExperience /><EventsSection /></>,
   () => <><PaperSeam to={BLUE} seed={4} /><NetworkSection /></>,
   () => <><PaperSeam to={IVORY} seed={7} /><StoriesSection /></>,
-  () => <><PaperSeam to={BLUE} seed={13} /><SupportSection /></>,
+  () => <><PaperSeam to="#E9D47E" seed={13} /><SupportSection /></>,
 ]
