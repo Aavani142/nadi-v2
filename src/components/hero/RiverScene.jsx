@@ -281,12 +281,6 @@ export function River() {
         {/* the sun's path on the water */}
         
       </g>
-      {/* a vallam with its rower */}
-      <g className="rs-boat" filter="url(#rs-paper-s)">
-        <g transform="translate(610 800) scale(.92)"><g className="rs-rock">
-          <Vallam />
-        </g></g>
-      </g>
     </Layer>
   )
 }
