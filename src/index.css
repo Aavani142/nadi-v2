@@ -186,7 +186,12 @@ main > section { isolation: isolate; }
 @media (prefers-reduced-motion: reduce) { .ps-glint { animation: none; opacity: .7; } }
 
 /* collaborator wall: a row pauses while you look at it; reduced motion shows a still grid without the loop copies */
-.pw-row:hover .pw-track, .pw-row:focus-within .pw-track { animation-play-state: paused; }
+.pw-row:focus-within .pw-track, .pw.is-held .pw-track { animation-play-state: paused; }
+/* the wall rests in grey; a lit logo and its neighbours come to colour (filter on the image only, so the drifting rows stay on the compositor) */
+.pw-logo { filter: grayscale(1); opacity: .62; transition: filter .45s ease, opacity .45s ease; }
+.pw-plate.is-lit .pw-logo { filter: none; opacity: 1; }
+.pw-plate { transition: transform .45s cubic-bezier(.2,.8,.2,1); }
+.pw-plate.is-on { transform: translateY(-3px); }
 @media (prefers-reduced-motion: reduce) { .pw-track { animation: none !important; } .pw-track > [aria-hidden] { display: none; } }
 
 /* the thread's rail: halfway into the page margin, in line with .frame's padding at every width */

@@ -74,14 +74,71 @@ function Social() {
   )
 }
 
+/**
+ * Home: the year in one screen. The heading and the lead story's words on the left; on the right the
+ * lead photograph, with the other stories pinned beneath it as small clippings (laptops; phones and
+ * tablets keep to the lead story, the rest are on /stories).
+ */
+function StoriesScreen() {
+  const f = stories.featured
+  const ref = useRef(null)
+  useGsap(ref, () => {
+    gsap.fromTo('.st-img', { yPercent: -6 }, { yPercent: 6, ease: 'none', scrollTrigger: { trigger: '.st-lead', start: 'top bottom', end: 'bottom top', scrub: true } })
+    gsap.from('.st-card', { y: 40, autoAlpha: 0, rotate: (i) => (i % 2 ? 4 : -4), duration: 1, stagger: 0.08, ease: 'expo.out', scrollTrigger: { trigger: '.st-board', start: 'top 92%', once: true } })
+  })
+  return (
+    <section ref={ref} id="stories" className="g-ivory relative flex min-h-[100svh] items-center py-[clamp(40px,7svh,88px)]">
+      <div className="frame grid w-full gap-x-12 gap-y-7 lg:grid-cols-12 lg:items-center">
+        <div className="lg:col-span-5 lg:row-start-1 lg:self-end">
+          <Folio label="Stories from the field" />
+          <h2 className="display mt-3 text-[clamp(2.3rem,4.4vw,4.4rem)] leading-[0.92] text-heading">What the year<br />looked like.</h2>
+          <p className="mt-4 max-w-md text-[15px] leading-relaxed text-fg/75">Moments from the programmes: on the beach, in classrooms, in training halls and on the road.</p>
+        </div>
+
+        <div className="st-lead lg:col-span-7 lg:col-start-6 lg:row-span-2 lg:row-start-1">
+          <div className="relative">
+            <div className="paper-lift">
+              <div className="paper-edge relative aspect-[16/10] overflow-hidden sm:aspect-[16/9] lg:aspect-auto lg:h-[min(42svh,500px)]">
+                <div className="st-img absolute inset-x-0 -inset-y-[7%]"><Img photo={f.photo} sizes="(min-width:1024px) 56vw, 100vw" /></div>
+              </div>
+            </div>
+            <span aria-hidden="true" className="absolute -top-3 left-[12%] h-6 w-24 rotate-[-4deg] bg-[#E9D47E]/70 shadow-sm" />
+          </div>
+          <ul className="st-board mt-7 hidden grid-cols-3 gap-6 lg:grid">
+            {stories.grid.slice(0, 3).map((s, k) => (
+              <li key={s.title} className="st-card" style={{ '--t': `${TILT[k % TILT.length] * 0.6}deg` }}>
+                <article className="relative bg-[#FBFAF6] p-2.5 pb-4 shadow-[0_18px_32px_-22px_rgba(40,28,16,.55)] transition-transform duration-500 ease-out [transform:rotate(var(--t))] hover:[transform:rotate(0deg)_translateY(-4px)]">
+                  <span aria-hidden="true" className="absolute -top-2 left-1/2 z-10 h-4 w-14 -translate-x-1/2 rotate-[-3deg] bg-[#E9D47E]/70 shadow-sm" />
+                  <div className="aspect-[3/2] overflow-hidden"><Img photo={s.photo} sizes="18vw" /></div>
+                  <p className="eyebrow mt-3 truncate px-0.5 !text-[10px] text-accent">{s.tag}</p>
+                  <h3 className="display mt-1 px-0.5 text-[clamp(1rem,1.25vw,1.25rem)] leading-[1.05] text-heading">{s.title}</h3>
+                </article>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="lg:col-span-5 lg:row-start-2 lg:self-start">
+          <p className="eyebrow text-accent">{f.tag}</p>
+          <h3 className="display mt-2 text-[clamp(1.8rem,2.7vw,2.7rem)] leading-[0.95] text-heading">{f.title}</h3>
+          <p className="mt-3 line-clamp-3 font-serif text-[clamp(1.05rem,1.3vw,1.25rem)] italic leading-[1.4] text-fg/85 lg:line-clamp-4">{f.text}</p>
+          <div className="mt-6"><PillLink to="/stories" variant="ink">More stories, press &amp; updates</PillLink></div>
+        </div>
+      </div>
+    </section>
+  )
+}
+
 export default function StoriesSection({ full = false }) {
   const f = stories.featured
   const ref = useRef(null)
   useGsap(ref, () => {
+    if (!full) return
     // the lead photograph drifts inside its torn sheet; the clippings are laid down one after another
     gsap.fromTo('.st-img', { yPercent: -8 }, { yPercent: 8, ease: 'none', scrollTrigger: { trigger: '.st-lead', start: 'top bottom', end: 'bottom top', scrub: true } })
     gsap.from('.st-card', { y: 70, autoAlpha: 0, rotate: (i) => (i % 2 ? 6 : -6), duration: 1.1, stagger: 0.09, ease: 'expo.out', scrollTrigger: { trigger: '.st-board', start: 'top 82%', once: true } })
   })
+  if (!full) return <><StoriesScreen /><PressReview /></>
   return (
     <section ref={ref} id="stories" className="g-ivory relative pb-28 pt-20 sm:pt-28 lg:pb-36 lg:pt-32">
       <div className="frame">
@@ -117,11 +174,7 @@ export default function StoriesSection({ full = false }) {
       </ul>
 
       <PressReview />
-      {full ? <Social /> : (
-        <div className="frame mt-20">
-          <PillLink to="/stories" variant="ink">More stories, press &amp; updates</PillLink>
-        </div>
-      )}
+      <Social />
     </section>
   )
 }

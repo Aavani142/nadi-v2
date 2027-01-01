@@ -116,5 +116,12 @@ export function CountUp({ to, suffix = '', duration = 2.2 }) {
     const c = animate(0, to, { duration, ease: [0.16, 1, 0.3, 1], onUpdate: (l) => setV(Math.round(l)) })
     return () => c.stop()
   }, [inView, to, duration])
-  return <span ref={ref}>{v.toLocaleString('en-US')}{suffix}</span>
+  // the final figure, invisible, holds the space from the start, so the count runs in place and the
+  // words around it never reflow while it climbs
+  return (
+    <span ref={ref} className="inline-grid tabular-nums">
+      <span aria-hidden="true" className="invisible [grid-area:1/1]">{to.toLocaleString('en-US')}{suffix}</span>
+      <span className="[grid-area:1/1]">{v.toLocaleString('en-US')}{suffix}</span>
+    </span>
+  )
 }

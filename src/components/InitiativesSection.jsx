@@ -72,7 +72,7 @@ function Kappiness({ i }) {
       <div className="flex flex-col lg:col-span-5">
         <Index i={i} theme={p.theme} className="text-[#164B72]" />
         <div className="mt-3 flex items-center gap-4">
-          <Plaque src={p.logo} alt="Kappiness logo" className="bg-white" imgClass="h-11" />
+          <Plaque src={p.logo} alt="Kappiness logo" className="bg-white" imgClass="h-16" />
         </div>
         <Title className="accent mt-4 fs-h3 text-[#164B72]">Kappiness</Title>
         <p className="eyebrow mt-3 text-[#183D31]/65">{p.focus}</p>
@@ -119,7 +119,7 @@ function Prabodhini({ i }) {
       <div className="flex flex-col px-5 py-12 sm:px-10 lg:col-span-6 lg:px-14 lg:py-10">
         <Index i={i} theme={p.theme} className="text-[#164B72]" />
         <div className="mt-4 flex items-center gap-4">
-          <Plaque src={p.logo} alt="Prabodhini logo" imgClass="h-12" className="px-2 py-1.5" />
+          <Plaque src={p.logo} alt="Prabodhini logo" imgClass="h-[72px]" className="px-2 py-1.5" />
           <Locator id="amboori" label={p.place} />
         </div>
         <Title className="mt-4 fs-h3 text-[#164B72]">Prabodhini</Title>
@@ -163,7 +163,7 @@ function YouthForAction({ i }) {
       <div className="relative grid h-full gap-10 px-5 py-12 sm:px-10 lg:grid-cols-12 lg:gap-10 lg:px-12 lg:py-10">
         <div className="flex flex-col lg:col-span-5">
           <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
-          <Plaque src={p.logo} alt="Youth for Action logo" imgClass="h-11" className="mt-4 px-2 py-1.5" />
+          <Plaque src={p.logo} alt="Youth for Action logo" imgClass="h-16" className="mt-4 px-2 py-1.5" />
           <Title className="mt-4 fs-h3">
             Youth for Action
           </Title>
@@ -203,7 +203,7 @@ function Ekatva({ i }) {
         <div className="lg:col-span-4">
           <Index i={i} theme={p.theme} className="text-[#164B72]" />
           <Title className="mt-5 fs-h3 uppercase">Ekatva</Title>
-          <Plaque src={p.logo} alt="EKATVA logo" imgClass="h-12" className="mt-5" />
+          <Plaque src={p.logo} alt="EKATVA logo" imgClass="h-[72px]" className="mt-5" />
         </div>
         <div className="lg:col-span-4">
           <p className="font-serif text-[clamp(1.05rem,1.25vw,1.25rem)] font-light leading-snug">{p.lede}</p>
@@ -232,7 +232,7 @@ function Navajeevana({ i }) {
       <Decor n="05" color="#E9D47E" numeral="left-[30%] bottom-[-8%]" rings="right-[-20%] bottom-[-30%]" dots="left-[38%] top-[6%]" />
       <div className="flex flex-col lg:col-span-6">
         <Index i={i} theme={p.theme} className="text-[#E9D47E]" />
-        <Plaque src={p.logo} alt="Navajeevana logo" imgClass="h-12" className="mt-4 px-2 py-1.5" />
+        <Plaque src={p.logo} alt="Navajeevana logo" imgClass="h-[72px]" className="mt-4 px-2 py-1.5" />
         <Title className="mt-4 fs-h3">Navajeevana</Title>
         <Locator id="wayanad" label="Thavinhal Panchayat" dark className="mt-5 self-start" />
         <p className="mt-4 max-w-xl font-serif text-[clamp(1.05rem,1.3vw,1.3rem)] font-light leading-snug">{p.lede}</p>
@@ -323,7 +323,7 @@ function Index5() {
             className="group grid grid-cols-[2rem_1fr_88px] items-center gap-x-4 gap-y-1 py-5 sm:grid-cols-[3rem_1.1fr_1.3fr_120px] sm:gap-x-6 lg:grid-cols-[3.5rem_1.05fr_1.25fr_0.9fr_150px_2.75rem] lg:py-6">
             <span className="self-start pt-2 text-[12px] font-semibold tabular-nums text-accent sm:self-center sm:pt-0">0{i + 1}</span>
             <span className="flex min-w-0 items-center gap-3">
-              <span className="hidden h-10 w-10 shrink-0 place-items-center overflow-hidden rounded-[6px] bg-white ring-1 ring-heading/10 sm:grid"><img src={p.logo} alt="" className="max-h-7 max-w-[32px] object-contain" /></span>
+              <span className="grid h-12 w-12 shrink-0 place-items-center overflow-hidden rounded-[10px] bg-white ring-1 ring-heading/10 shadow-[0_6px_16px_-10px_rgba(0,0,0,.4)] sm:h-16 sm:w-16"><img src={p.logo} alt="" className="max-h-9 max-w-[40px] object-contain sm:max-h-12 sm:max-w-[54px]" /></span>
               <span className="hd text-[clamp(1.7rem,2.4vw,2.3rem)] leading-none text-heading transition-transform duration-500 ease-out group-hover:translate-x-1.5">{p.name}</span>
             </span>
             <span className="col-start-2 text-[14px] leading-snug text-fg/75 sm:col-start-3 sm:row-start-1">{p.focus}<span className="mt-1 block text-[12.5px] text-fg/50 lg:hidden">{p.place || p.theme}</span></span>

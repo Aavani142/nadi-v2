@@ -2,7 +2,6 @@ import { useCallback, useEffect, useMemo, useRef, useState } from 'react'
 import { Link, useNavigate } from 'react-router-dom'
 import { useRevealed, useMedia, prefersReducedMotion } from '../lib/intro.js'
 import Dawn from './hero/Dawn.jsx'
-import { ScriptName, Tagline } from './hero/Opening.jsx'
 import { org } from '../data/nadi.js'
 import { gsap, useGsap } from '../lib/gsap.js'
 import { SceneDefs, Sky, FarHills, Banks, River, NearBank, GRAIN, Portrait } from './hero/RiverScene.jsx'
@@ -120,9 +119,18 @@ export default function NadiHero() {
     // scrolling holds the scene for one screen: the near bank and the words drift away, while
     // the page below rises over it like a sheet of paper
     // (the page below — pages/Home.jsx — is laid over the last screen of this hold, so it rises over the
-    // scene like a sheet of paper; its top corners are rounded by --nh-r and flatten as it arrives)
-    const root = document.documentElement
-    const hold = () => gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=100%', pin: true, scrub: 0.6, anticipatePin: 1, onKill: () => root.style.removeProperty('--nh-r') } })
+    // scene like a sheet of paper; its top corners are rounded and flatten as it arrives)
+    // the sheet's corners and shadow, written straight onto that one element
+    let sheet = null
+    const rise = { r: 1 }
+    const shape = () => {
+      sheet = sheet?.isConnected ? sheet : document.querySelector('.nh-sheet')
+      if (!sheet) return
+      const r = rise.r, c = `${(r * 50).toFixed(2)}% ${(r * 18).toFixed(2)}vw`
+      sheet.style.borderTopLeftRadius = c; sheet.style.borderTopRightRadius = c
+      sheet.style.boxShadow = `0 -20px 40px -16px rgba(20,24,48,${(r * 0.45).toFixed(3)})`
+    }
+    const hold = () => gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top top', end: '+=100%', pin: true, scrub: 0.6, anticipatePin: 1 } })
       .to('.nh-s0', { yPercent: 5, ease: 'none', duration: 1 }, 0)
       .to('.nh-s1', { yPercent: 8, ease: 'none', duration: 1 }, 0)
       .to('.nh-s2', { yPercent: 11, ease: 'none', duration: 1 }, 0)
@@ -130,7 +138,7 @@ export default function NadiHero() {
       .to('.nh-l4w', { yPercent: 30, ease: 'power1.in', duration: 0.6 }, 0)
       .to(['.nh-cue', '.nh-hint'], { opacity: 0, ease: 'none', duration: 0.05 }, 0)
       .to('.nh-head', { y: () => -window.innerHeight * 0.12, opacity: 0, ease: 'power1.in', duration: 0.45 }, 0)
-      .fromTo(root, { '--nh-r': 1 }, { '--nh-r': 0, ease: 'power1.in', duration: 1 }, 0)
+      .fromTo(rise, { r: 1 }, { r: 0, ease: 'power1.in', duration: 1, onUpdate: shape }, 0)
     // set up a moment after the hand-over (it measures the page), in an idle gap — or at once if
     // someone starts scrolling first
     let held = null
@@ -197,16 +205,16 @@ export default function NadiHero() {
       {/* (upright tablets: the palms' crowns reach up into the words, so the shade there is deeper and taller) */}
       <div aria-hidden="true" className={`nh-head pointer-events-none absolute inset-x-0 top-0 z-[2] ${portrait ? 'h-[62svh] sm:h-[70svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)] sm:bg-[radial-gradient(ellipse_70%_62%_at_50%_34%,rgba(22,34,62,.55),rgba(22,34,62,.22)_58%,transparent_80%)]' : 'h-[62svh] bg-[radial-gradient(ellipse_62%_70%_at_50%_26%,rgba(22,34,62,.42),rgba(22,34,62,.16)_55%,transparent_78%)]'}`} />
 
-      {/* the name, across the sky; what NADI is beneath it; two ways in */}
-      <div className="nh-head pointer-events-none absolute inset-x-0 top-[16svh] z-[3] flex justify-center px-[6vw] sm:top-[11svh]">
+      {/* the logo in the navigation already names NADI, so the sky carries what NADI stands for; the name
+          stays as the page's heading for screen readers and search */}
+      <div className="nh-head pointer-events-none absolute inset-x-0 top-[16svh] z-[3] flex justify-center px-[6vw] sm:top-[11svh] [@media(max-height:700px)_and_(min-width:640px)]:top-[15svh]">
         <div className="nh-head-in flex flex-col items-center">
-          <h1 className="nh-name [filter:drop-shadow(0_4px_18px_rgba(20,24,48,.28))]">
-            <span className="sr-only">NADI Foundation</span>
-            <ScriptName className={portrait ? '!w-[min(84vw,560px)]' : '!w-[min(84vw,700px,94svh)]'} />
-          </h1>
-          <div className="nh-meta -mt-[2.5%] flex flex-col items-center">
-            <Tagline className="![font-family:'Instrument_Serif',Georgia,serif] !font-normal !leading-[1.25] tracking-[0.012em] text-[#FBF6EC] [text-shadow:0_2px_14px_rgba(20,24,48,.45)] !text-[clamp(22px,2.3vw,32px)]" />
-            <p className="mt-4 max-w-[40ch] text-center text-[15px] leading-[1.7] text-white/[.88] [text-shadow:0_1px_10px_rgba(20,24,48,.5)] sm:mt-5 sm:max-w-[54ch] sm:text-[16px] [@media(max-height:640px)]:hidden">
+          <h1 className="sr-only">NADI Foundation</h1>
+          <p className="nh-name text-center font-normal leading-[0.98] tracking-[-0.015em] text-[#FBF6EC] [font-family:'Instrument_Serif',Georgia,serif] [text-shadow:0_2px_24px_rgba(16,24,44,.4)] text-[clamp(2.6rem,11.5vw,4.4rem)] sm:text-[clamp(3.4rem,6.4vw,6.4rem)] [@media(max-height:700px)_and_(min-width:640px)]:text-[clamp(2.8rem,8.6svh,4.6rem)]">
+            A river of change,<br /><span className="italic text-[#F6DCC2]">shaped by young people.</span>
+          </p>
+          <div className="nh-meta flex flex-col items-center">
+            <p className="mt-5 max-w-[40ch] text-center text-[15px] leading-[1.7] text-white/[.88] [text-shadow:0_1px_10px_rgba(20,24,48,.5)] sm:mt-5 sm:max-w-[54ch] sm:text-[16px] [@media(max-height:640px)]:hidden">
               {org.intro}
             </p>
             <div className="pointer-events-auto mt-7 flex flex-wrap justify-center gap-3 sm:mt-8 sm:gap-4" onClick={(e) => e.stopPropagation()}>

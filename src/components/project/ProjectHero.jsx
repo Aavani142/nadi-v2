@@ -46,7 +46,7 @@ function Sheet({ photo, className = '', aspect = 'aspect-[5/4]', sizes = '(min-w
 function Top({ p, center = false }) {
   return (
     <div className={`pj-in flex items-center gap-4 ${center ? 'justify-center' : 'justify-end'}`}>
-      <span className="inline-flex shrink-0 rounded-[10px] bg-white px-2 py-1 shadow-sm"><img src={p.logo} alt={`${p.name} logo`} className="h-8 w-auto" /></span>
+      <span className="inline-flex shrink-0 rounded-[10px] bg-white px-2 py-1 shadow-sm"><img src={p.logo} alt={`${p.name} logo`} className="h-12 w-auto sm:h-14" /></span>
     </div>
   )
 }

@@ -38,7 +38,7 @@ const TILT = [-2.2, 1.6, -0.8, 2.4, -1.6, 0.9, -2.8, 1.2]
 function Statement({ text }) {
   return (
     <>
-      <span className="mr-[0.03em] font-semibold text-[1.5em] leading-[0] text-accent">{text[0]}</span>
+      <span className="mr-[0.03em] font-semibold text-[1.32em] leading-[0.8] text-accent">{text[0]}</span>
       {text.slice(1)}
     </>
   )
@@ -49,36 +49,42 @@ export default function VisionMissionScroll({ id }) {
 
   useGsap(ref, () => {
     const q = gsap.utils.selector(ref.current)
-    const labels = q('.vm-label'), states = q('.vm-state'), bodies = q('.vm-body'), nums = q('.vm-num'), cols = q('.vm-col')
+    const cols = q('.vm-col')
+    // each chapter's pieces: its word, statement, line and number
+    const parts = CHAPTERS.map((_, i) => q(`[data-ch="${i}"]`))
 
-    gsap.set(labels, { yPercent: (i) => (i ? 60 : 0), autoAlpha: (i) => (i ? 0 : 1) })
-    gsap.set([...states, ...bodies, ...nums], { autoAlpha: (i, el) => (Number(el.dataset.i) ? 0 : 1) })
+    parts.forEach((els, i) => gsap.set(els, { autoAlpha: i ? 0 : 1, y: 0 }))
     gsap.set(cols, { yPercent: (i) => (i % 2 ? -30 : -4) })
 
-    // as the section rises into view: the prints are already drifting, the first word rises into place
+    // as the section rises into view: the prints are already drifting, the words rise into place
     gsap.timeline({ scrollTrigger: { trigger: ref.current, start: 'top bottom', end: 'top top', scrub: 0.6 } })
       .to(cols, { yPercent: (i) => (i % 2 ? -26 : -8), ease: 'none' }, 0)
-      .from(labels[0], { yPercent: 110, ease: 'power2.out', duration: 0.4 }, 0.5)
-      .from([states[0], bodies[0]], { autoAlpha: 0, y: 24, stagger: 0.08, duration: 0.3 }, 0.62)
+      .from('.vm-words', { y: 36, autoAlpha: 0, ease: 'power2.out', duration: 0.4 }, 0.5)
 
-    const tl = gsap.timeline({
-      defaults: { ease: 'none' },
-      scrollTrigger: { trigger: '.vm-pin', start: 'top top', end: () => `+=${window.innerHeight * (N - 0.4)}`, pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true },
-    })
-    // the whole way through, the columns slide past each other, alternate ones in opposite directions
-    tl.to(cols, { yPercent: (i) => (i % 2 ? -6 : -30), duration: N - 0.6 }, 0)
-    for (let i = 1; i < N; i++) {
-      const at = (i - 1) + 0.4
-      // the old word lifts away and fades, and the next rises into its place straight after: a short
-      // handover, never two half words at once and never a moment with nothing on the page
-      tl.to(labels[i - 1], { yPercent: -50, autoAlpha: 0, duration: 0.14, ease: 'power2.in' }, at)
-        .fromTo(labels[i], { yPercent: 50, autoAlpha: 0 }, { yPercent: 0, autoAlpha: 1, duration: 0.2, ease: 'power3.out', immediateRender: false }, at + 0.12)
-        .to([states[i - 1], bodies[i - 1]], { autoAlpha: 0, y: -14, duration: 0.14 }, at)
-        .fromTo([states[i], bodies[i]], { autoAlpha: 0, y: 18 }, { autoAlpha: 1, y: 0, duration: 0.18, stagger: 0.03, immediateRender: false }, at + 0.14)
-        .to(nums[i - 1], { autoAlpha: 0, duration: 0.01 }, at + 0.15)
-        .fromTo(nums[i], { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.01, immediateRender: false }, at + 0.15)
+    // the chapters change as whole moments, never tied frame-by-frame to the scroll: past a point the
+    // old chapter leaves and the new one arrives in a short, complete move, so the page can never rest
+    // on half a word or two statements at once
+    let cur = 0
+    const show = (idx) => {
+      if (idx === cur) return
+      const dir = idx > cur ? 1 : -1
+      cur = idx
+      parts.forEach((els, j) => {
+        if (j === idx) gsap.fromTo(els, { y: 22 * dir, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.55, delay: 0.14, ease: 'power3.out', stagger: 0.04, overwrite: true })
+        else gsap.to(els, { y: -16 * dir, autoAlpha: 0, duration: 0.26, ease: 'power2.in', overwrite: true })
+      })
     }
-    tl.to('.vm-progress', { scaleX: 1, duration: N - 0.6 }, 0)
+
+    // the whole way through, the columns slide past each other, alternate ones in opposite directions
+    gsap.timeline({
+      defaults: { ease: 'none' },
+      scrollTrigger: {
+        trigger: '.vm-pin', start: 'top top', end: () => `+=${window.innerHeight * (N - 0.4)}`, pin: true, scrub: 0.7, anticipatePin: 1, invalidateOnRefresh: true,
+        onUpdate: (self) => show(Math.min(N - 1, Math.floor(self.progress * N * 0.999 + 0.1))),
+      },
+    })
+      .to(cols, { yPercent: (i) => (i % 2 ? -6 : -30), duration: 1 }, 0)
+      .to('.vm-progress', { scaleX: 1, duration: 1 }, 0)
   })
 
   return (
@@ -107,32 +113,32 @@ export default function VisionMissionScroll({ id }) {
 
         {/* the words */}
         <div className="frame relative z-[1] flex h-full flex-col justify-end pb-[clamp(36px,7svh,80px)] lg:justify-center lg:pb-0">
-          <div className="lg:max-w-[46%]">
+          <div className="vm-words lg:max-w-[46%]">
             <div className="flex items-center gap-4">
               <p className="eyebrow text-accent">Who we are</p>
               <span aria-hidden="true" className="relative h-px w-[min(28vw,200px)] bg-heading/15"><span className="vm-progress absolute inset-0 origin-left scale-x-0 bg-accent" /></span>
             </div>
 
-            <div className="relative mt-3 overflow-hidden pb-[0.08em] lg:mt-5">
+            {/* each box is a stack: every chapter's text in the same cell, so the box is as tall as the
+                longest and nothing below is ever overlapped */}
+            <div className="mt-3 grid lg:mt-5">
               {CHAPTERS.map((c, i) => (
-                <p key={c.key} className={`vm-label hd leading-[0.92] text-heading text-[clamp(54px,7.6vw,128px)] ${i ? 'absolute inset-x-0 top-0' : ''}`}>{c.label}</p>
+                <p key={c.key} data-ch={i} className="hd leading-[0.98] text-heading text-[clamp(50px,7vw,118px)] [grid-area:1/1]">{c.label}</p>
               ))}
             </div>
 
-            <div className="relative mt-[clamp(8px,1.8svh,22px)] min-h-[3.3em] text-[clamp(26px,3.2vw,50px)] max-sm:min-h-[2.4em]">
+            {/* each chapter's statement with its line straight beneath, stacked in one cell */}
+            <div className="mt-[clamp(14px,2.4svh,28px)] grid">
               {CHAPTERS.map((c, i) => (
-                <p key={c.key} data-i={i} className="vm-state absolute inset-x-0 top-0 font-serif font-medium italic leading-[1.08] text-heading">
-                  <Statement text={c.statement} />
-                </p>
+                <div key={c.key} data-ch={i} className="[grid-area:1/1]">
+                  <p className="font-serif text-[clamp(24px,2.8vw,44px)] font-medium italic leading-[1.14] text-heading"><Statement text={c.statement} /></p>
+                  {c.body && <p className="mt-[clamp(10px,2svh,22px)] max-w-[32rem] text-[14px] leading-relaxed text-fg/70 sm:text-[15.5px] [@media(max-height:700px)]:hidden">{c.body}</p>}
+                </div>
               ))}
             </div>
 
-            <div className="relative mt-[clamp(6px,1.4svh,18px)] min-h-[7.4em] max-w-[32rem] sm:min-h-[5.2em] text-[14px] leading-relaxed sm:text-[15.5px] [@media(max-height:700px)]:hidden">
-              {CHAPTERS.map((c, i) => <p key={c.key} data-i={i} className="vm-body absolute inset-x-0 top-0 text-fg/70">{c.body}</p>)}
-            </div>
-
-            <p className="eyebrow mt-1 text-heading/50">
-              <span className="relative inline-block tabular-nums text-accent">{CHAPTERS.map((c, i) => <span key={c.key} data-i={i} className="vm-num absolute left-0 top-0">{pad(i + 1)}</span>)}<span className="invisible">00</span></span>
+            <p className="eyebrow mt-3 text-heading/50">
+              <span className="inline-grid tabular-nums text-accent">{CHAPTERS.map((c, i) => <span key={c.key} data-ch={i} className="[grid-area:1/1]">{pad(i + 1)}</span>)}</span>
               <span className="mx-2">/</span>{pad(N)}
             </p>
           </div>

@@ -70,7 +70,7 @@ export function ProjectDirectory() {
                 </div>
                 <div className="min-w-0">
                   <div className="flex items-center gap-3">
-                    <span className="inline-flex h-10 items-center rounded-[8px] border border-heading/10 bg-white px-1.5"><img src={p.logo} alt="" className="h-7 w-auto" /></span>
+                    <span className="inline-flex h-16 shrink-0 items-center rounded-[12px] border border-heading/10 bg-white px-2.5 shadow-[0_8px_20px_-14px_rgba(0,0,0,.45)] sm:h-[72px]"><img src={p.logo} alt="" className="h-12 w-auto max-w-[120px] object-contain sm:h-14" /></span>
                     <h3 className="display text-[clamp(1.6rem,2.4vw,2.1rem)] leading-none text-heading transition-colors group-hover:text-accent">{p.name}</h3>
                   </div>
                   <p className="mt-2 text-[14.5px] font-semibold text-fg/70">{p.focus}</p>
@@ -308,8 +308,8 @@ export function SectorBands() {
                     {withLogo.length > 0 && (
                       <ul className="mb-6 flex flex-wrap gap-2" aria-label={`${g.title}: logos`}>
                         {withLogo.map((n) => (
-                          <li key={n} title={n} className="grid h-14 w-20 place-items-center rounded-[10px] border border-heading/10 bg-white p-1.5">
-                            <img src={logoOf[n]} alt={n} loading="lazy" className="max-h-10 max-w-full object-contain grayscale transition hover:grayscale-0" />
+                          <li key={n} title={n} className="grid h-16 w-24 place-items-center rounded-[12px] border border-heading/10 bg-white p-2">
+                            <img src={logoOf[n]} alt={n} loading="lazy" className="max-h-12 max-w-full object-contain" />
                           </li>
                         ))}
                       </ul>

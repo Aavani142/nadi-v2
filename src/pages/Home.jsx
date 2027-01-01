@@ -107,12 +107,10 @@ export default function Home() {
   )
 }
 
-// the sheet's top corners: rounded while it rises over the landing, square once it is up (--nh-r: 1 → 0)
-const RISE = {
-  borderTopLeftRadius: 'calc(var(--nh-r, 0) * 50%) calc(var(--nh-r, 0) * 18vw)',
-  borderTopRightRadius: 'calc(var(--nh-r, 0) * 50%) calc(var(--nh-r, 0) * 18vw)',
-  boxShadow: '0 -20px 40px -16px rgba(20,24,48,calc(var(--nh-r, 0) * .45))',
-}
+// the sheet's top corners: rounded while it rises over the landing, square once it is up. NadiHero
+// flattens them as it scrolls, writing to this one element only (never the page root, which would
+// restyle the whole page on every frame)
+const RISE = { borderTopLeftRadius: '50% 18vw', borderTopRightRadius: '50% 18vw', boxShadow: '0 -20px 40px -16px rgba(20,24,48,.45)' }
 
 // the page below the landing, in the order it is built
 const REST = [
@@ -121,7 +119,7 @@ const REST = [
   // Still (reduced motion): no hold, so a seam instead.
   () => LANDING === 'sketch' || prefersReducedMotion()
     ? <><PaperSeam to={IVORY} seed={2} /><VisionMissionScroll id="vision" /></>
-    : <><div className="relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div></>,
+    : <><div className="nh-sheet relative z-[5] -mt-[100svh] overflow-hidden" style={RISE}><VisionMissionScroll id="vision" /></div></>,
   () => <><PaperSeam to={BLUE} seed={22} /><FocusSection /></>,
   () => <><PaperSeam to={IVORY} seed={17} /><InitiativesSection /></>,
   // the last initiative (Navajeevana) ends on night blue, so the map rises straight out of it
